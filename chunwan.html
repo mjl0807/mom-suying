@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>春晚回放 · 素英</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600&family=Noto+Sans+SC:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    :root {
+        --bg: #f8f5f0;
+        --cream: #f5efe8;
+        --sage: #8a9a7a;
+        --sage-l: #d4dfc8;
+        --sage-d: #5d6d4e;
+        --ink: #2c2c2c;
+        --warm: #d4b8a0;
+        --gold: #c9a96e;
+        --red: #b5342b;
+        --card: rgba(255,255,255,0.72);
+        --shadow: 0 8px 32px rgba(0,0,0,0.06);
+        --serif: "Noto Serif SC", Georgia, serif;
+        --sans: "Noto Sans SC", system-ui, sans-serif;
+    }
+    html { scroll-behavior: smooth; }
+    body {
+        font-family: var(--sans);
+        background: var(--bg);
+        color: var(--ink);
+        line-height: 1.8;
+        -webkit-font-smoothing: antialiased;
+    }
+    ::-webkit-scrollbar { width: 5px; }
+    ::-webkit-scrollbar-thumb { background: var(--sage-l); border-radius: 4px; }
+
+    nav {
+        position: sticky; top: 0; z-index: 50;
+        display: flex; align-items: center; justify-content: space-between;
+        padding: 16px 28px;
+        background: rgba(248,245,240,0.86);
+        backdrop-filter: blur(12px);
+        border-bottom: 1px solid rgba(138,154,122,0.16);
+    }
+    nav .logo { font-family: var(--serif); font-size: 1.05rem; letter-spacing: 0.06em; }
+    nav .logo span { color: var(--gold); }
+    nav a.back {
+        color: var(--sage-d); text-decoration: none; font-size: 0.9rem;
+        padding: 6px 14px; border: 1px solid var(--sage-l); border-radius: 999px;
+        transition: all .25s ease;
+    }
+    nav a.back:hover { background: var(--sage-l); }
+
+    .hero { text-align: center; padding: 44px 20px 26px; }
+    .hero .lantern { font-size: 1.6rem; letter-spacing: .4em; }
+    .hero h1 {
+        font-family: var(--serif); font-weight: 600;
+        font-size: clamp(1.7rem, 4.4vw, 2.6rem); letter-spacing: 0.08em;
+        margin: 10px 0 8px;
+    }
+    .hero h1 em { color: var(--red); font-style: normal; }
+    .hero p { color: #6d6a64; font-size: .95rem; font-weight: 300; }
+
+    .stage { max-width: 1040px; margin: 0 auto; padding: 0 16px; }
+    .player-shell {
+        position: relative; width: 100%; padding-top: 56.25%;
+        background: #1a1a1a; border-radius: 14px; overflow: hidden;
+        box-shadow: var(--shadow);
+    }
+    .player-shell iframe {
+        position: absolute; inset: 0; width: 100%; height: 100%; border: 0;
+    }
+    .now {
+        display: flex; flex-wrap: wrap; align-items: baseline; gap: 10px;
+        padding: 16px 4px 4px;
+    }
+    .now .yr { font-family: var(--serif); font-size: 1.3rem; color: var(--red); }
+    .now .len { font-size: .85rem; color: #8b8880; }
+    .now .tip { margin-left: auto; font-size: .82rem; color: #a09b92; }
+    .now .tip a { color: var(--sage-d); }
+
+    .chips {
+        display: flex; gap: 8px; overflow-x: auto; padding: 14px 4px 6px;
+        scrollbar-width: none;
+    }
+    .chips::-webkit-scrollbar { display: none; }
+    .chip {
+        flex: 0 0 auto; padding: 7px 16px; border-radius: 999px;
+        border: 1px solid var(--sage-l); background: rgba(255,255,255,0.6);
+        font-size: .88rem; color: var(--sage-d); cursor: pointer;
+        transition: all .2s ease; font-family: var(--sans);
+    }
+    .chip:hover { border-color: var(--sage); }
+    .chip.on { background: var(--sage-d); border-color: var(--sage-d); color: #fff; }
+
+    .grid {
+        display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+        gap: 14px; padding: 26px 0 60px;
+    }
+    .card {
+        background: var(--card); border: 1px solid rgba(201,169,110,0.22);
+        border-radius: 14px; padding: 18px 18px 16px; cursor: pointer;
+        transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease;
+        display: flex; flex-direction: column; gap: 6px;
+    }
+    .card:hover { transform: translateY(-3px); box-shadow: var(--shadow); border-color: var(--gold); }
+    .card.on { border-color: var(--red); box-shadow: 0 8px 26px rgba(181,52,43,0.12); }
+    .card .y { font-family: var(--serif); font-size: 1.15rem; letter-spacing: .04em; }
+    .card .d { font-size: .82rem; color: #8b8880; }
+    .card .n { font-size: .86rem; color: #5f5c57; font-weight: 300; line-height: 1.65; }
+    .card .play {
+        margin-top: 6px; font-size: .82rem; color: var(--red);
+        display: flex; align-items: center; gap: 4px;
+    }
+
+    footer {
+        text-align: center; padding: 30px 20px 44px;
+        font-size: .8rem; color: #a09b92; font-weight: 300;
+    }
+    footer .heart { color: var(--rose, #e0b4a4); }
+
+    @media (max-width: 560px) {
+        nav { padding: 13px 18px; }
+        .hero { padding: 30px 16px 18px; }
+        .grid { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; }
+        .card { padding: 14px; }
+        .now .tip { margin-left: 0; width: 100%; }
+    }
+</style>
+</head>
+<body>
+
+<nav>
+    <div class="logo">Mom<span>·</span>Suying</div>
+    <a class="back" href="/">← 返回首页</a>
+</nav>
+
+<header class="hero">
+    <div class="lantern">🏮 ✨ 🏮</div>
+    <h1>春晚<em>回放</em></h1>
+    <p>一整台四个多小时，想从哪一年看起</p>
+</header>
+
+<main class="stage">
+    <div class="player-shell">
+        <iframe id="player" allowfullscreen allow="autoplay; fullscreen" scrolling="no"></iframe>
+    </div>
+
+    <div class="now">
+        <span class="yr" id="nowYear">2026 年春晚</span>
+        <span class="len" id="nowLen">约 4 小时 46 分</span>
+        <span class="tip">看不了？<a id="altLink" href="#" target="_blank" rel="noopener">去 B 站点开 →</a></span>
+    </div>
+
+    <div class="chips" id="chips"></div>
+
+    <div class="grid" id="grid"></div>
+</main>
+
+<footer>
+    四十年了，每年最后一首还是《难忘今宵》 <span class="heart">♥</span>
+</footer>
+
+<script>
+const GALAS = [
+    { y: 2026, bv: "BV1gGcuzFE7G", len: "4 小时 46 分", note: "和懂你的人一起看春晚" },
+    { y: 2025, bv: "BV1qJfHY1EYh", len: "4 小时 43 分", note: "蛇年，王菲七年后再登台" },
+    { y: 2018, bv: "BV1RP6qYTExU", len: "4 小时 39 分", note: "黄渤陈伟霆张艺兴大型迪斯科" },
+    { y: 2017, bv: "BV1336qYaELu", len: "4 小时 50 分", note: "鹿晗陈伟霆合作首秀" },
+    { y: 2016, bv: "BV18a6mYZEwL", len: "4 小时 39 分", note: "TFBOYS 第一次上春晚" },
+    { y: 2014, bv: "BV1ba6mYZEZy", len: "4 小时 3 分", note: "《时间都去哪儿了》那一年" },
+    { y: 2013, bv: "BV1ua6mYZEDb", len: "4 小时 8 分", note: "杨坤张靓颖《一辈子朋友》" },
+    { y: 2004, bv: "BV1ParmYQEsA", len: "4 小时 11 分", note: "六小龄童《金猴闹春》" },
+    { y: 1998, bv: "BV1FW41117bi", len: "3 小时 24 分", note: "王菲那英《相约一九九八》" },
+    { y: 1991, bv: "BV1QW411k7KE", len: "3 小时 18 分", note: "春拂芬芳地，马奔锦绣程" },
+    { y: 1989, bv: "BV1aqrUYTEv9", len: "4 小时 17 分", note: "宋丹丹《懒汉相亲》首次亮相" }
+];
+
+const player   = document.getElementById("player");
+const nowYear  = document.getElementById("nowYear");
+const nowLen   = document.getElementById("nowLen");
+const altLink  = document.getElementById("altLink");
+const chipsBox = document.getElementById("chips");
+const gridBox  = document.getElementById("grid");
+
+function play(g) {
+    player.src = "//player.bilibili.com/player.html?bvid=" + g.bv +
+                 "&page=1&high_quality=1&danmaku=0&autoplay=1";
+    altLink.href = "https://www.bilibili.com/video/" + g.bv;
+    nowYear.textContent = g.y + " 年春晚";
+    nowLen.textContent = "约 " + g.len;
+    document.querySelectorAll(".chip").forEach(el => {
+        el.classList.toggle("on", +el.dataset.y === g.y);
+    });
+    document.querySelectorAll(".card").forEach(el => {
+        el.classList.toggle("on", +el.dataset.y === g.y);
+    });
+    if (window.innerWidth < 700) {
+        document.querySelector(".player-shell").scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+}
+
+GALAS.forEach(g => {
+    const chip = document.createElement("button");
+    chip.className = "chip";
+    chip.dataset.y = g.y;
+    chip.textContent = g.y;
+    chip.onclick = () => play(g);
+    chipsBox.appendChild(chip);
+
+    const card = document.createElement("div");
+    card.className = "card";
+    card.dataset.y = g.y;
+    card.innerHTML = '<div class="y">' + g.y + ' 年</div>' +
+                     '<div class="d">' + g.len + ' · 完整版</div>' +
+                     '<div class="n">' + g.note + '</div>' +
+                     '<div class="play">▶ 开始看</div>';
+    card.onclick = () => play(g);
+    gridBox.appendChild(card);
+});
+
+play(GALAS[0]);
+</script>
+</body>
+</html>
