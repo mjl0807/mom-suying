@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>春晚回放 · 素英</title>
+<title>春晚经典 · 精选回放 · 素英</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600&family=Noto+Sans+SC:wght@300;400;500&display=swap" rel="stylesheet">
 <style>
@@ -51,7 +51,7 @@
     }
     nav a.back:hover { background: var(--sage-l); }
 
-    .hero { text-align: center; padding: 44px 20px 26px; }
+    .hero { text-align: center; padding: 44px 20px 22px; }
     .hero .lantern { font-size: 1.6rem; letter-spacing: .4em; }
     .hero h1 {
         font-family: var(--serif); font-weight: 600;
@@ -60,6 +60,8 @@
     }
     .hero h1 em { color: var(--red); font-style: normal; }
     .hero p { color: #6d6a64; font-size: .95rem; font-weight: 300; }
+    .hero p b { color: var(--red); font-weight: 500; }
+    .hero .hint { margin-top: 6px; font-size: .84rem; color: #9b968d; }
 
     .stage { max-width: 1040px; margin: 0 auto; padding: 0 16px; }
     .player-shell {
@@ -70,17 +72,46 @@
     .player-shell iframe {
         position: absolute; inset: 0; width: 100%; height: 100%; border: 0;
     }
+
     .now {
-        display: flex; flex-wrap: wrap; align-items: baseline; gap: 10px;
-        padding: 16px 4px 4px;
+        display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 12px;
+        padding: 16px 4px 2px;
+    }
+    .now .no {
+        font-family: var(--serif); font-size: .82rem; color: #fff;
+        background: var(--red); border-radius: 999px; padding: 1px 9px;
+        letter-spacing: .08em;
     }
     .now .yr { font-family: var(--serif); font-size: 1.3rem; color: var(--red); }
+    .now .ttl { font-family: var(--serif); font-size: 1.3rem; letter-spacing: .03em; }
+    .now .cast { font-size: .88rem; color: #7d7a73; }
     .now .len { font-size: .85rem; color: #8b8880; }
     .now .tip { margin-left: auto; font-size: .82rem; color: #a09b92; }
     .now .tip a { color: var(--sage-d); }
 
+    .controls {
+        display: flex; flex-wrap: wrap; align-items: center; gap: 10px;
+        padding: 12px 4px 4px;
+    }
+    .controls button {
+        font-family: var(--sans); font-size: .88rem; color: var(--sage-d);
+        background: rgba(255,255,255,0.7); border: 1px solid var(--sage-l);
+        border-radius: 999px; padding: 7px 18px; cursor: pointer;
+        transition: all .2s ease;
+    }
+    .controls button:hover { background: var(--sage-l); }
+    .controls button.main { background: var(--sage-d); border-color: var(--sage-d); color: #fff; }
+    .controls button.main:hover { background: #4c5b40; }
+    .controls .auto {
+        display: inline-flex; align-items: center; gap: 6px;
+        font-size: .86rem; color: #7d7a73; cursor: pointer; user-select: none;
+    }
+    .controls .auto input { accent-color: var(--sage-d); width: 15px; height: 15px; }
+    .controls .count { margin-left: auto; font-size: .82rem; color: #a09b92; }
+    .controls .count b { color: var(--red); font-weight: 500; }
+
     .chips {
-        display: flex; gap: 8px; overflow-x: auto; padding: 14px 4px 6px;
+        display: flex; gap: 8px; overflow-x: auto; padding: 16px 4px 6px;
         scrollbar-width: none;
     }
     .chips::-webkit-scrollbar { display: none; }
@@ -94,37 +125,54 @@
     .chip.on { background: var(--sage-d); border-color: var(--sage-d); color: #fff; }
 
     .grid {
-        display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-        gap: 14px; padding: 26px 0 60px;
+        display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+        gap: 14px; padding: 20px 0 60px;
     }
     .card {
+        position: relative;
         background: var(--card); border: 1px solid rgba(201,169,110,0.22);
-        border-radius: 14px; padding: 18px 18px 16px; cursor: pointer;
+        border-radius: 14px; padding: 16px 18px 15px; cursor: pointer;
         transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease;
-        display: flex; flex-direction: column; gap: 6px;
+        display: flex; flex-direction: column; gap: 5px;
     }
     .card:hover { transform: translateY(-3px); box-shadow: var(--shadow); border-color: var(--gold); }
     .card.on { border-color: var(--red); box-shadow: 0 8px 26px rgba(181,52,43,0.12); }
-    .card .y { font-family: var(--serif); font-size: 1.15rem; letter-spacing: .04em; }
-    .card .d { font-size: .82rem; color: #8b8880; }
-    .card .n { font-size: .86rem; color: #5f5c57; font-weight: 300; line-height: 1.65; }
-    .card .play {
-        margin-top: 6px; font-size: .82rem; color: var(--red);
-        display: flex; align-items: center; gap: 4px;
+    .card .top { display: flex; align-items: center; gap: 8px; }
+    .card .no { font-size: .74rem; color: #b0a99d; letter-spacing: .08em; }
+    .card .tag {
+        font-size: .7rem; padding: 0 8px; border-radius: 999px; line-height: 1.7;
+        background: var(--cream); color: #8a8275;
     }
+    .card .tag.t-小品 { background: #f7e7e4; color: #a8503f; }
+    .card .tag.t-歌曲 { background: #e9efe3; color: #5d6d4e; }
+    .card .tag.t-舞蹈 { background: #f6eeda; color: #96793f; }
+    .card .tag.t-相声 { background: #efe9e1; color: #7b6a55; }
+    .card .tag.t-魔术 { background: #ece7f2; color: #6f5d86; }
+    .card .tag.t-终场 { background: #f7e3e0; color: #b5342b; }
+    .card .y { font-family: var(--serif); font-size: 1.05rem; color: #9b8a6a; letter-spacing: .04em; }
+    .card .n { font-family: var(--serif); font-size: 1.02rem; letter-spacing: .02em; }
+    .card .c { font-size: .8rem; color: #8b8880; }
+    .card .d { font-size: .8rem; color: #a9a49a; font-weight: 300; line-height: 1.6; }
+    .card .play {
+        margin-top: 4px; font-size: .82rem; color: var(--red);
+        display: flex; align-items: center; justify-content: space-between;
+    }
+    .card .play span:last-child { color: #a9a49a; font-size: .76rem; }
 
     footer {
         text-align: center; padding: 30px 20px 44px;
         font-size: .8rem; color: #a09b92; font-weight: 300;
     }
-    footer .heart { color: var(--rose, #e0b4a4); }
+    footer .heart { color: #e0b4a4; }
 
     @media (max-width: 560px) {
         nav { padding: 13px 18px; }
-        .hero { padding: 30px 16px 18px; }
-        .grid { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; }
-        .card { padding: 14px; }
+        .hero { padding: 30px 16px 16px; }
+        .grid { grid-template-columns: repeat(auto-fill, minmax(155px, 1fr)); gap: 10px; }
+        .card { padding: 13px 14px; }
+        .card .d { display: none; }
         .now .tip { margin-left: 0; width: 100%; }
+        .controls .count { margin-left: 0; width: 100%; }
     }
 </style>
 </head>
@@ -136,90 +184,204 @@
 </nav>
 
 <header class="hero">
-    <div class="lantern">🏮 ✨ 🏮</div>
-    <h1>春晚<em>回放</em></h1>
-    <p>一整台四个多小时，想从哪一年看起</p>
+    <div class="lantern">🏮</div>
+    <h1>春晚<em>经典</em></h1>
+    <p>历届最受欢迎的 <b>32</b> 个节目 · 挑着看，不用守着整台</p>
+    <p class="hint">共约 5 小时 26 分 · 那些年全家一起笑过、唱过的</p>
 </header>
 
 <main class="stage">
     <div class="player-shell">
-        <iframe id="player" allowfullscreen allow="autoplay; fullscreen" scrolling="no"></iframe>
+        <iframe id="player" allowfullscreen allow="autoplay; fullscreen; encrypted-media" scrolling="no"></iframe>
     </div>
 
     <div class="now">
-        <span class="yr" id="nowYear">2026 年春晚</span>
-        <span class="len" id="nowLen">约 4 小时 46 分</span>
+        <span class="no" id="nowNo">01</span>
+        <span class="yr" id="nowYear">1984</span>
+        <span class="ttl" id="nowTitle">吃面条</span>
+        <span class="cast" id="nowCast">陈佩斯 · 朱时茂</span>
+        <span class="len" id="nowLen">13:17</span>
         <span class="tip">看不了？<a id="altLink" href="#" target="_blank" rel="noopener">去 B 站点开 →</a></span>
     </div>
 
-    <div class="chips" id="chips"></div>
+    <div class="controls">
+        <button id="prevBtn">← 上一个</button>
+        <button id="nextBtn" class="main">下一个 →</button>
+        <label class="auto"><input type="checkbox" id="autoChk"> 自动连播</label>
+        <span class="count" id="count">第 <b>1</b> / 32 个</span>
+    </div>
 
+    <div class="chips" id="chips"></div>
     <div class="grid" id="grid"></div>
 </main>
 
 <footer>
-    四十年了，每年最后一首还是《难忘今宵》 <span class="heart">♥</span>
+    四十年了，每年最后一首还是《难忘今宵》 <span class="heart">♥</span><br>
+    视频为 B 站公开资源，在本页直接播放
 </footer>
 
 <script>
-const GALAS = [
-    { y: 2026, bv: "BV1gGcuzFE7G", len: "4 小时 46 分", note: "和懂你的人一起看春晚" },
-    { y: 2025, bv: "BV1qJfHY1EYh", len: "4 小时 43 分", note: "蛇年，王菲七年后再登台" },
-    { y: 2018, bv: "BV1RP6qYTExU", len: "4 小时 39 分", note: "黄渤陈伟霆张艺兴大型迪斯科" },
-    { y: 2017, bv: "BV1336qYaELu", len: "4 小时 50 分", note: "鹿晗陈伟霆合作首秀" },
-    { y: 2016, bv: "BV18a6mYZEwL", len: "4 小时 39 分", note: "TFBOYS 第一次上春晚" },
-    { y: 2014, bv: "BV1ba6mYZEZy", len: "4 小时 3 分", note: "《时间都去哪儿了》那一年" },
-    { y: 2013, bv: "BV1ua6mYZEDb", len: "4 小时 8 分", note: "杨坤张靓颖《一辈子朋友》" },
-    { y: 2004, bv: "BV1ParmYQEsA", len: "4 小时 11 分", note: "六小龄童《金猴闹春》" },
-    { y: 1998, bv: "BV1FW41117bi", len: "3 小时 24 分", note: "王菲那英《相约一九九八》" },
-    { y: 1991, bv: "BV1QW411k7KE", len: "3 小时 18 分", note: "春拂芬芳地，马奔锦绣程" },
-    { y: 1989, bv: "BV1aqrUYTEv9", len: "4 小时 17 分", note: "宋丹丹《懒汉相亲》首次亮相" }
+const PROGRAMS = [
+    { y: 1984, t: "吃面条", c: "陈佩斯 · 朱时茂", k: "小品", bv: "BV17R4y167S4", dur: 797,
+      note: "中国小品的开山一口面，从此吃了四十年。" },
+    { y: 1984, t: "我的中国心", c: "张明敏", k: "歌曲", bv: "BV1P3411Y7Hd", dur: 218,
+      note: "那一年的春晚，一首歌唱哭了整个中国。" },
+    { y: 1984, t: "宇宙牌香烟", c: "马季", k: "相声", bv: "BV1sv4y1G7Qh", dur: 493,
+      note: "马季一开口，全国都记住了这个牌子。" },
+    { y: 1986, t: "羊肉串", c: "陈佩斯 · 朱时茂", k: "小品", bv: "BV1G4411t76E", dur: 851,
+      note: "无实物表演的天花板，一串假羊肉香了三十年。" },
+    { y: 1987, t: "冬天里的一把火", c: "费翔", k: "歌曲", bv: "BV1jR4y1773M", dur: 212,
+      note: "费翔一转身，全国观众的冬天都热了。" },
+    { y: 1987, t: "虎口遐想", c: "姜昆 · 唐杰忠", k: "相声", bv: "BV1AEfUYwET1", dur: 973,
+      note: "掉进老虎洞里，还能想出一台人生大戏。" },
+    { y: 1990, t: "相亲", c: "赵本山 · 黄晓娟", k: "小品", bv: "BV1aq4y1e7v3", dur: 1035,
+      note: "赵本山第一次上春晚，掌声雷动。" },
+    { y: 1990, t: "主角与配角", c: "陈佩斯 · 朱时茂", k: "小品", bv: "BV1Kt411S77j", dur: 1012,
+      note: "配角一抢戏，主角就没了。" },
+    { y: 1995, t: "如此包装", c: "赵丽蓉 · 巩汉林", k: "小品", bv: "BV1ue4y1F7UP", dur: 749,
+      note: "探戈就是趟啊趟着走，一句话笑了一代人。" },
+    { y: 1996, t: "打工奇遇", c: "赵丽蓉 · 巩汉林 · 金珠", k: "小品", bv: "BV1jx41187BY", dur: 875,
+      note: "货真价实四个大字，赵丽蓉写进了春晚史。" },
+    { y: 1998, t: "相约一九九八", c: "王菲 · 那英", k: "歌曲", bv: "BV14s411e7iV", dur: 241,
+      note: "两个声音，一个时代。" },
+    { y: 1999, t: "昨天今天明天", c: "赵本山 · 宋丹丹 · 崔永元", k: "小品", bv: "BV1MmC6YLEy2", dur: 1185,
+      note: "改革春风吹满地，白云黑土最经典。" },
+    { y: 1999, t: "常回家看看", c: "陈红 等", k: "歌曲", bv: "BV1454y1Q7Gh", dur: 274,
+      note: "一句常回家看看，唱进了多少人的行李里。" },
+    { y: 2000, t: "钟点工", c: "赵本山 · 宋丹丹", k: "小品", bv: "BV1m8zeBMEwK", dur: 753,
+      note: "唠十块钱的嗑，成了全国流行语。" },
+    { y: 2001, t: "卖拐", c: "赵本山 · 范伟 · 高秀敏", k: "小品", bv: "BV1vbzFYhETb", dur: 956,
+      note: "忽悠三部曲之首，年年被翻出来重看。" },
+    { y: 2002, t: "卖车", c: "赵本山 · 范伟 · 高秀敏", k: "小品", bv: "BV1cLzFY3Ekg", dur: 1302,
+      note: "拐卖完了卖车，范伟的腿就没好过。" },
+    { y: 2005, t: "千手观音", c: "中国残疾人艺术团", k: "舞蹈", bv: "BV1QW411e7Ey", dur: 353,
+      note: "无声世界里长出的奇迹，春晚史上最震撼的四分钟。" },
+    { y: 2005, t: "天路", c: "韩红", k: "歌曲", bv: "BV1bNVV6WE1L", dur: 179,
+      note: "一条天路，唱到云端。" },
+    { y: 2006, t: "吉祥三宝", c: "布仁巴雅尔一家", k: "歌曲", bv: "BV1aL411G7mH", dur: 187,
+      note: "一家三口，唱成了全国的年味。" },
+    { y: 2006, t: "说事儿", c: "赵本山 · 宋丹丹 · 崔永元", k: "小品", bv: "BV1fx411b7xv", dur: 1173,
+      note: "白云要出书，黑土只想说实话。" },
+    { y: 2008, t: "青花瓷", c: "周杰伦", k: "歌曲", bv: "BV1Pq4y1Q7YZ", dur: 226,
+      note: "天青色等烟雨，而我在等你。" },
+    { y: 2009, t: "不差钱", c: "赵本山 · 小沈阳 · 丫蛋", k: "小品", bv: "BV1NDUAYjEAw", dur: 1903,
+      note: "那一夜之后，全国都记住了小沈阳。" },
+    { y: 2009, t: "魔手神彩", c: "刘谦", k: "魔术", bv: "BV1SfzuB3E5y", dur: 551,
+      note: "一枚硬币两根橡皮筋，全国观众集体找答案。" },
+    { y: 2010, t: "传奇", c: "王菲", k: "歌曲", bv: "BV1oG4y1r7UZ", dur: 239,
+      note: "只是因为在人群中多看了你一眼。" },
+    { y: 2012, t: "因为爱情", c: "陈奕迅 · 王菲", k: "歌曲", bv: "BV1Ze411F7nK", dur: 216,
+      note: "两个人一首歌，唱完一段人生。" },
+    { y: 2012, t: "雀之恋", c: "杨丽萍 · 王迪", k: "舞蹈", bv: "BV1Lb411n7VZ", dur: 298,
+      note: "两只孔雀，把春天跳活了。" },
+    { y: 2014, t: "时间都去哪儿了", c: "王铮亮", k: "歌曲", bv: "BV1te411N7iM", dur: 221,
+      note: "唱给妈妈的歌，听一次红一次眼眶。" },
+    { y: 2014, t: "扶不扶", c: "沈腾 · 马丽", k: "小品", bv: "BV1Js411p7e9", dur: 886,
+      note: "人倒了可以扶，人心倒了就扶不起来了。" },
+    { y: 2022, t: "只此青绿", c: "孟庆旸 等", k: "舞蹈", bv: "BV1CZ4y1d7hs", dur: 357,
+      note: "千里江山，一步一青绿。" },
+    { y: 2023, t: "是妈妈是女儿", c: "黄绮珊 · 希林娜依高", k: "歌曲", bv: "BV1UM411t7sq", dur: 350,
+      note: "妈妈也是第一次当妈妈。" },
+    { y: 2025, t: "世界赠予我的", c: "王菲", k: "歌曲", bv: "BV1kKrXBWEXA", dur: 240,
+      note: "王菲一开口，除夕夜就安静了。" },
+    { y: 0,    t: "难忘今宵", c: "李谷一 与 总台春晚", k: "终场", bv: "BV1HD4y1n7gH", dur: 258,
+      note: "四十年，每年最后一首都是它。明年春来再相邀。" }
 ];
 
+const KINDS = ["全部", "小品", "歌曲", "舞蹈", "相声", "魔术", "终场"];
+
 const player   = document.getElementById("player");
+const nowNo    = document.getElementById("nowNo");
 const nowYear  = document.getElementById("nowYear");
+const nowTitle = document.getElementById("nowTitle");
+const nowCast  = document.getElementById("nowCast");
 const nowLen   = document.getElementById("nowLen");
 const altLink  = document.getElementById("altLink");
 const chipsBox = document.getElementById("chips");
 const gridBox  = document.getElementById("grid");
+const countEl  = document.getElementById("count");
+const autoChk  = document.getElementById("autoChk");
 
-function play(g) {
-    player.src = "//player.bilibili.com/player.html?bvid=" + g.bv +
+let cur = 0;
+let filter = "全部";
+let timer = null;
+let startedAt = 0;
+
+const fmt = s => Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0");
+const no2 = i => String(i + 1).padStart(2, "0");
+
+function play(i, scroll) {
+    cur = (i + PROGRAMS.length) % PROGRAMS.length;
+    const p = PROGRAMS[cur];
+
+    player.src = "https://player.bilibili.com/player.html?bvid=" + p.bv +
                  "&page=1&high_quality=1&danmaku=0&autoplay=1";
-    altLink.href = "https://www.bilibili.com/video/" + g.bv;
-    nowYear.textContent = g.y + " 年春晚";
-    nowLen.textContent = "约 " + g.len;
-    document.querySelectorAll(".chip").forEach(el => {
-        el.classList.toggle("on", +el.dataset.y === g.y);
-    });
+    altLink.href = "https://www.bilibili.com/video/" + p.bv;
+
+    nowNo.textContent    = no2(cur);
+    nowYear.textContent  = p.y ? p.y : "历年";
+    nowTitle.textContent = p.t;
+    nowCast.textContent  = p.c;
+    nowLen.textContent   = fmt(p.dur);
+    countEl.innerHTML    = "第 <b>" + (cur + 1) + "</b> / " + PROGRAMS.length + " 个";
+
     document.querySelectorAll(".card").forEach(el => {
-        el.classList.toggle("on", +el.dataset.y === g.y);
+        el.classList.toggle("on", +el.dataset.i === cur);
     });
-    if (window.innerWidth < 700) {
+
+    startedAt = Date.now();
+    schedule();
+    if (scroll && window.innerWidth < 700) {
         document.querySelector(".player-shell").scrollIntoView({ behavior: "smooth", block: "start" });
     }
 }
 
-GALAS.forEach(g => {
-    const chip = document.createElement("button");
-    chip.className = "chip";
-    chip.dataset.y = g.y;
-    chip.textContent = g.y;
-    chip.onclick = () => play(g);
-    chipsBox.appendChild(chip);
+function schedule() {
+    clearTimeout(timer);
+    if (!autoChk.checked) return;
+    const p = PROGRAMS[cur];
+    const left = (p.dur + 12) * 1000 - (Date.now() - startedAt);
+    timer = setTimeout(() => play(cur + 1, false), Math.max(15000, left));
+}
 
-    const card = document.createElement("div");
-    card.className = "card";
-    card.dataset.y = g.y;
-    card.innerHTML = '<div class="y">' + g.y + ' 年</div>' +
-                     '<div class="d">' + g.len + ' · 完整版</div>' +
-                     '<div class="n">' + g.note + '</div>' +
-                     '<div class="play">▶ 开始看</div>';
-    card.onclick = () => play(g);
-    gridBox.appendChild(card);
-});
+function renderChips() {
+    chipsBox.innerHTML = "";
+    KINDS.forEach(k => {
+        const b = document.createElement("button");
+        b.className = "chip" + (k === filter ? " on" : "");
+        b.textContent = k;
+        b.onclick = () => { filter = k; renderChips(); renderGrid(); };
+        chipsBox.appendChild(b);
+    });
+}
 
-play(GALAS[0]);
+function renderGrid() {
+    gridBox.innerHTML = "";
+    PROGRAMS.forEach((p, i) => {
+        if (filter !== "全部" && p.k !== filter) return;
+        const card = document.createElement("div");
+        card.className = "card" + (i === cur ? " on" : "");
+        card.dataset.i = i;
+        card.innerHTML =
+            '<div class="top"><span class="no">' + no2(i) + '</span>' +
+            '<span class="tag t-' + p.k + '">' + p.k + '</span></div>' +
+            '<div class="y">' + (p.y ? p.y + " 年" : "历年") + '</div>' +
+            '<div class="n">' + p.t + '</div>' +
+            '<div class="c">' + p.c + '</div>' +
+            '<div class="d">' + p.note + '</div>' +
+            '<div class="play"><span>▶ 开始看</span><span>' + fmt(p.dur) + '</span></div>';
+        card.onclick = () => play(i, true);
+        gridBox.appendChild(card);
+    });
+}
+
+document.getElementById("prevBtn").onclick = () => play(cur - 1, true);
+document.getElementById("nextBtn").onclick = () => play(cur + 1, true);
+autoChk.onchange = schedule;
+
+renderChips();
+renderGrid();
+play(0, false);
 </script>
 </body>
 </html>

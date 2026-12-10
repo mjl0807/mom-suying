@@ -234,7 +234,7 @@
                     <div class="cat"><h3>🎪 综艺</h3><div class="strip">${e.variety.map(t => favCard(t, L.film(t))).join('')}</div></div>
                     <div class="cat"><h3>🎵 歌曲</h3><div class="strip">${e.song.map(([t,s]) => card(t, s, L.song(t))).join('')}</div></div>
                     <div class="cat"><h3>📖 杂志</h3><div class="strip">${e.mag.map(m => card(m, null, L.mag(m))).join('')}</div></div>
-                    <div class="cat"><h3>🎊 春晚节目单<span class="note">点年份展开</span></h3><div class="gala-list">${e.years.map(y => galaBlock(y)).join('')}</div></div>
+                    <div class="cat"><h3>🎊 春晚节目单<span class="note">点年份展开</span><a href="/chunwan.html" style="float:right;font-size:.78rem;color:#b5342b;text-decoration:none;font-weight:400;letter-spacing:0;">精选回放 →</a></h3><div class="gala-list">${e.years.map(y => galaBlock(y)).join('')}</div></div>
                     <div class="cat"><h3>📰 年度新闻</h3><div class="strip">${e.news.map(([y, it]) => yrCard(y, it)).join('')}</div></div>
                 </section>
             `).join('');
