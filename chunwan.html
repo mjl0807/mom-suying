@@ -149,6 +149,7 @@
     .card .tag.t-相声 { background: #efe9e1; color: #7b6a55; }
     .card .tag.t-魔术 { background: #ece7f2; color: #6f5d86; }
     .card .tag.t-终场 { background: #f7e3e0; color: #b5342b; }
+    .card .tag.t-私藏 { background: #eee8f3; color: #7a5f92; }
     .card .y { font-family: var(--serif); font-size: 1.05rem; color: #9b8a6a; letter-spacing: .04em; }
     .card .n { font-family: var(--serif); font-size: 1.02rem; letter-spacing: .02em; }
     .card .c { font-size: .8rem; color: #8b8880; }
@@ -186,8 +187,8 @@
 <header class="hero">
     <div class="lantern">🏮</div>
     <h1>春晚<em>经典</em></h1>
-    <p>历届最受欢迎的 <b>32</b> 个节目 · 挑着看，不用守着整台</p>
-    <p class="hint">共约 5 小时 26 分 · 那些年全家一起笑过、唱过的</p>
+    <p>历届最受欢迎的 <b>41</b> 个春晚节目 + <b>4</b> 首私藏 · 挑着看，不用守着整台</p>
+    <p class="hint">共约 6 小时 12 分 · 那些年全家一起笑过、唱过的</p>
 </header>
 
 <main class="stage">
@@ -264,31 +265,57 @@ const PROGRAMS = [
       note: "白云要出书，黑土只想说实话。" },
     { y: 2008, t: "青花瓷", c: "周杰伦", k: "歌曲", bv: "BV1Pq4y1Q7YZ", dur: 226,
       note: "天青色等烟雨，而我在等你。" },
+    { y: 2008, t: "中国话", c: "S.H.E", k: "歌曲", bv: "BV1hJ5t6PEp4", dur: 240,
+      note: "三个女生把绕口令唱成歌，那年全民都在练嘴皮子。" },
     { y: 2009, t: "不差钱", c: "赵本山 · 小沈阳 · 丫蛋", k: "小品", bv: "BV1NDUAYjEAw", dur: 1903,
       note: "那一夜之后，全国都记住了小沈阳。" },
     { y: 2009, t: "魔手神彩", c: "刘谦", k: "魔术", bv: "BV1SfzuB3E5y", dur: 551,
       note: "一枚硬币两根橡皮筋，全国观众集体找答案。" },
+    { y: 2009, t: "本草纲目", c: "周杰伦 · 宋祖英", k: "歌曲", bv: "BV1oJ411m7ZP", dur: 172,
+      note: "一首歌，把中药柜唱成了全民健身操。" },
     { y: 2010, t: "传奇", c: "王菲", k: "歌曲", bv: "BV1oG4y1r7UZ", dur: 239,
       note: "只是因为在人群中多看了你一眼。" },
     { y: 2012, t: "因为爱情", c: "陈奕迅 · 王菲", k: "歌曲", bv: "BV1Ze411F7nK", dur: 216,
       note: "两个人一首歌，唱完一段人生。" },
     { y: 2012, t: "雀之恋", c: "杨丽萍 · 王迪", k: "舞蹈", bv: "BV1Lb411n7VZ", dur: 298,
       note: "两只孔雀，把春天跳活了。" },
+    { y: 2013, t: "中国味道", c: "凤凰传奇", k: "歌曲", bv: "BV1P6fbYLEpy", dur: 140,
+      note: "最炫民族风的另一面，一开口就是年味。" },
+    { y: 2013, t: "SHERO", c: "S.H.E", k: "歌曲", bv: "BV1tf4y1V7CQ", dur: 172,
+      note: "十二年了，她们还在台上唱女英雄。" },
     { y: 2014, t: "时间都去哪儿了", c: "王铮亮", k: "歌曲", bv: "BV1te411N7iM", dur: 221,
       note: "唱给妈妈的歌，听一次红一次眼眶。" },
     { y: 2014, t: "扶不扶", c: "沈腾 · 马丽", k: "小品", bv: "BV1Js411p7e9", dur: 886,
       note: "人倒了可以扶，人心倒了就扶不起来了。" },
+    { y: 2018, t: "告白气球", c: "周杰伦 · 蔡威泽", k: "歌曲", bv: "BV1mW41147CD", dur: 229,
+      note: "魔术加情歌，周董把春晚唱成了婚礼现场。" },
+    { y: 2021, t: "灯火里的中国", c: "张也 · 周深", k: "歌曲", bv: "BV1pV411Y7bT", dur: 237,
+      note: "周深一开口，万家灯火都亮了。" },
     { y: 2022, t: "只此青绿", c: "孟庆旸 等", k: "舞蹈", bv: "BV1CZ4y1d7hs", dur: 357,
       note: "千里江山，一步一青绿。" },
     { y: 2023, t: "是妈妈是女儿", c: "黄绮珊 · 希林娜依高", k: "歌曲", bv: "BV1UM411t7sq", dur: 350,
       note: "妈妈也是第一次当妈妈。" },
+    { y: 2024, t: "上春山", c: "魏晨 · 魏大勋 · 白敬亭", k: "歌曲", bv: "BV11x4y117zC", dur: 149,
+      note: "2024 年最出圈的一座春山，轻快得让人想出门走走。" },
     { y: 2025, t: "世界赠予我的", c: "王菲", k: "歌曲", bv: "BV1kKrXBWEXA", dur: 240,
       note: "王菲一开口，除夕夜就安静了。" },
+    { y: 2025, t: "孤勇者", c: "陈奕迅", k: "歌曲", bv: "BV1NpFseNEYz", dur: 219,
+      note: "谁说站在光里的才算英雄。" },
+    { y: 2025, t: "栋梁", c: "凤凰传奇", k: "歌曲", bv: "BV18hFxemEWx", dur: 205,
+      note: "唢呐一响，年味就有了骨架。" },
+    { y: 0,    t: "她来听我的演唱会", c: "张学友", k: "私藏", bv: "BV1GP4y1f7CQ", dur: 338,
+      note: "没上过春晚，但这一首够听半辈子。" },
+    { y: 0,    t: "终身美丽", c: "郑秀文", k: "私藏", bv: "BV1KK411V77S", dur: 224,
+      note: "粤语里最温柔的自我和解，万人大合唱。" },
+    { y: 0,    t: "追梦人", c: "凤飞飞", k: "私藏", bv: "BV14A411W7vE", dur: 232,
+      note: "深夜会单曲循环的那一个，一响就回到从前。" },
+    { y: 0,    t: "奢香夫人", c: "凤凰传奇", k: "私藏", bv: "BV1cJ4m1L7ex", dur: 243,
+      note: "最近循环最多的一首，乌蒙山连着山外山。" },
     { y: 0,    t: "难忘今宵", c: "李谷一 与 总台春晚", k: "终场", bv: "BV1HD4y1n7gH", dur: 258,
       note: "四十年，每年最后一首都是它。明年春来再相邀。" }
 ];
 
-const KINDS = ["全部", "小品", "歌曲", "舞蹈", "相声", "魔术", "终场"];
+const KINDS = ["全部", "小品", "歌曲", "舞蹈", "相声", "魔术", "私藏", "终场"];
 
 const player   = document.getElementById("player");
 const nowNo    = document.getElementById("nowNo");
