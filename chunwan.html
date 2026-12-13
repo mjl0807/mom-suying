@@ -208,7 +208,7 @@
     <div class="controls">
         <button id="prevBtn">← 上一个</button>
         <button id="nextBtn" class="main">下一个 →</button>
-        <label class="auto"><input type="checkbox" id="autoChk"> 自动连播</label>
+        <label class="auto"><input type="checkbox" id="autoChk" checked> 自动连播</label>
         <span class="count" id="count">第 <b>1</b> / 32 个</span>
     </div>
 
@@ -404,7 +404,11 @@ function renderGrid() {
 
 document.getElementById("prevBtn").onclick = () => play(cur - 1, true);
 document.getElementById("nextBtn").onclick = () => play(cur + 1, true);
-autoChk.onchange = schedule;
+autoChk.onchange = () => { try { localStorage.setItem("cwAuto", autoChk.checked ? "1" : "0"); } catch (e) {} schedule(); };
+try {
+    const saved = localStorage.getItem("cwAuto");
+    if (saved === "0") autoChk.checked = false;
+} catch (e) {}
 
 renderChips();
 renderGrid();
