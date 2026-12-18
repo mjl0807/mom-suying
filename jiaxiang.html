@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>妈妈的家乡 · 河套 · Mom Suying</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600&family=Noto+Sans+SC:wght@300;400;500&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        :root {
+            --bg: #f8f5f0;
+            --cream: #f5efe8;
+            --sage: #8a9a7a;
+            --sage-l: #d4dfc8;
+            --sage-d: #5d6d4e;
+            --ink: #2c2c2c;
+            --warm: #d4b8a0;
+            --gold: #c9a96e;
+            --rose: #e0b4a4;
+            --card: rgba(255,255,255,0.7);
+            --shadow: 0 8px 32px rgba(0,0,0,0.06);
+            --serif: "Noto Serif SC", Georgia, serif;
+            --sans: "Noto Sans SC", system-ui, sans-serif;
+        }
+        html { scroll-behavior: smooth; }
+        body {
+            font-family: var(--sans);
+            font-weight: 400;
+            background: linear-gradient(180deg, #e8f0e0 0%, #f0ede5 40%, #f5efe8 70%, #f0ebe2 100%);
+            background-attachment: fixed;
+            color: var(--ink);
+            line-height: 1.9;
+            min-height: 100vh;
+        }
+        ::-webkit-scrollbar { width: 5px; }
+        ::-webkit-scrollbar-thumb { background: var(--sage-l); border-radius: 4px; }
+
+        nav {
+            position: fixed; top: 0; left: 0; width: 100%;
+            padding: 16px 36px;
+            display: flex; justify-content: space-between; align-items: center;
+            z-index: 100;
+            background: rgba(248,245,240,0.88);
+            backdrop-filter: blur(14px);
+            border-bottom: 1px solid rgba(138,154,122,0.12);
+        }
+        nav .logo {
+            font-family: var(--serif);
+            font-size: 1.05rem;
+            color: var(--sage-d);
+            letter-spacing: 3px;
+        }
+        nav .logo span { color: var(--gold); }
+        nav ul { display: flex; gap: 24px; list-style: none; }
+        nav ul a {
+            text-decoration: none; color: var(--ink);
+            font-size: 0.85rem; letter-spacing: 1px;
+            transition: color 0.25s;
+        }
+        nav ul a:hover { color: var(--sage-d); }
+
+        .hero {
+            text-align: center;
+            padding: 130px 24px 36px;
+        }
+        .hero h1 {
+            font-family: var(--serif);
+            font-size: clamp(2rem, 6vw, 3rem);
+            font-weight: 600;
+            color: var(--sage-d);
+            letter-spacing: 6px;
+        }
+        .hero .emoji { font-size: 1.1em; }
+        .hero p {
+            color: var(--sage);
+            margin-top: 12px;
+            letter-spacing: 3px;
+            font-weight: 300;
+            font-size: 0.9rem;
+        }
+
+        section {
+            max-width: 860px;
+            margin: 0 auto;
+            padding: 20px 24px 44px;
+        }
+        .group-title {
+            font-family: var(--serif);
+            font-size: 1.15rem;
+            color: var(--sage-d);
+            letter-spacing: 3px;
+            margin: 34px 0 16px;
+            padding-bottom: 8px;
+            border-bottom: 1px solid var(--sage-l);
+        }
+        .group-title .emoji { font-size: 1em; }
+        .group-tip {
+            font-size: 0.78rem;
+            color: var(--warm);
+            letter-spacing: 1px;
+            margin: -8px 0 16px;
+        }
+        .prose {
+            font-size: 0.95rem;
+            color: #3a3a3a;
+            letter-spacing: 0.4px;
+        }
+        .prose p { margin-bottom: 14px; }
+        .prose b { color: var(--sage-d); font-weight: 500; }
+
+        .quote {
+            margin: 22px auto;
+            padding: 18px 24px;
+            background: rgba(255,255,255,0.55);
+            border-left: 3px solid var(--gold);
+            border-radius: 0 12px 12px 0;
+            font-family: var(--serif);
+            color: var(--sage-d);
+            font-size: 1.02rem;
+            letter-spacing: 1px;
+        }
+        .quote .src {
+            display: block;
+            margin-top: 8px;
+            font-family: var(--sans);
+            font-size: 0.74rem;
+            color: var(--warm);
+            letter-spacing: 1px;
+        }
+
+        .phrase-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 14px;
+        }
+        .phrase-card {
+            position: relative;
+            background: var(--card);
+            border: 1px solid var(--sage-l);
+            border-radius: 12px;
+            padding: 16px 18px;
+            box-shadow: var(--shadow);
+        }
+        .phrase-card .say {
+            font-family: var(--serif);
+            font-size: 1.1rem;
+            color: var(--sage-d);
+            line-height: 1.6;
+        }
+        .phrase-card .note {
+            font-size: 0.78rem;
+            color: var(--sage);
+            margin-top: 7px;
+            letter-spacing: 1px;
+        }
+        .phrase-card .note::before { content: '· '; color: var(--warm); }
+
+        .back-home {
+            text-align: center;
+            padding: 10px 0 70px;
+        }
+        .back-home a {
+            display: inline-block;
+            padding: 10px 30px;
+            background: var(--sage);
+            color: #fff;
+            border-radius: 8px;
+            text-decoration: none;
+            letter-spacing: 2px;
+            font-size: 0.88rem;
+        }
+        .back-home a:hover { opacity: 0.88; }
+        .source-note {
+            text-align: center;
+            font-size: 0.75rem;
+            color: var(--warm);
+            letter-spacing: 1px;
+            padding-bottom: 18px;
+        }
+        .source-note a { color: var(--sage); }
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="logo">Mom<span>·</span>Suying</div>
+        <ul>
+            <li><a href="/">← 返回首页</a></li>
+        </ul>
+    </nav>
+
+    <div class="hero">
+        <h1><span class="emoji">🌾</span> 妈妈的家乡</h1>
+        <p>河套平原 · 巴彦淖尔 · 妈妈工作生活的地方</p>
+    </div>
+
+    <section>
+        <div class="group-title"><span class="emoji">🗺️</span> 黄河弯上的米粮川</div>
+        <div class="prose">
+            <p>妈妈是<b>巴盟</b>人——现在叫巴彦淖尔市，在内蒙古西部，黄河“几字弯”的顶端。黄河北岸那一大片平原，就是<b>河套平原</b>：渠水纵横，麦浪连天，素有“塞上江南”的说法。这一方水土养出的面食、羊肉和一碗碗热腾腾的饭，后来全成了妈妈手里的手艺。</p>
+            <p>“<b>巴彦淖尔</b>”是蒙古语，“巴彦”是富饶，“淖尔”是湖泊；“<b>乌拉特</b>”意思是能工巧匠。这些地名和这片土地上的话一样，汉蒙两族你来我往，搅在了一起。</p>
+            <p>妈妈在<b>巴彦淖尔市财校</b>工作，后来学校并入<b>河套大学</b>。她在后勤做面食，凌晨三四点就起来和面发面，赶在师生们早饭前把一笼笼馒头、花卷、点心蒸出来。河套人爱吃面，妈妈也把面做到了骨子里——她的中式糕点、河北烙盒子、手擀面，都是那段日子一点点揉出来的。</p>
+        </div>
+
+        <div class="quote">
+            一个河套人可以说“把桌子舁过来”，可以说“外面日脏得不行”，可以说“贼忽拉你这两天去哪了”，也可以说“一圪捻捻就够了”。
+            <span class="src">—— 四个词，四种来历：古语、词缀、蒙语借词、口语自创</span>
+        </div>
+
+        <div class="group-title"><span class="emoji">❄️</span> 风搅雪：汉语里搅着蒙古语</div>
+        <div class="group-tip">巴盟话最鲜明的味道，是蒙汉长期生活在一起沉淀下来的那一层</div>
+        <div class="prose" style="margin-bottom:14px;">
+            <p>当地人把这种汉语中搅着蒙古语的语言风貌叫“<b>风搅雪</b>”。借词不只是被借过来，还被汉语的构词法重新“驯化”了一遍：</p>
+        </div>
+        <div class="phrase-grid">
+            <div class="phrase-card">
+                <div class="say">圐圙</div>
+                <div class="note">蒙古语“库伦”，围起来的草场或场地。村名里有它，房前屋后的菜园、柴草栏也叫它；“画个圐圙”是画个圈，“炸油圐圙”是炸面圈儿</div>
+            </div>
+            <div class="phrase-card">
+                <div class="say">忽拉盖 · 贼忽拉</div>
+                <div class="note">本义是贼。如今关系近的人久别重逢，一句“贼忽拉，你这几天去哪了”，贬义词反倒成了亲昵的招呼</div>
+            </div>
+            <div class="phrase-card">
+                <div class="say">把式</div>
+                <div class="note">源自蒙古语“巴克希”（老师），在巴盟话里夸种地、手艺上的能工巧匠</div>
+            </div>
+            <div class="phrase-card">
+                <div class="say">叨啦</div>
+                <div class="note">闲聊、聊天，使用频率极高</div>
+            </div>
+            <div class="phrase-card">
+                <div class="say">直忽筒</div>
+                <div class="note">形容人直来直去。“忽筒”是蒙古语“井”，井当然是直的</div>
+            </div>
+            <div class="phrase-card">
+                <div class="say">活倒肚 · 哈木儿</div>
+                <div class="note">活倒肚指肚子；哈木儿是“哈日莫格”（白刺灌木）按巴盟口音改造后的说法</div>
+            </div>
+        </div>
+        <div class="prose" style="margin-top:16px;">
+            <p>蒙古语的语序习惯也沉进了巴盟话的句子里：<b>“你地也不种，羊也不养，生活也不刨闹，咋能过上好光景了？”</b> 一句话里，把要说的对象都摆在前头，最后才落到动词上。</p>
+        </div>
+
+        <div class="group-title"><span class="emoji">📜</span> 老话里存着古汉语</div>
+        <div class="group-tip">这些词在普通话里早退居书本，在河套人嘴里还活得好好的</div>
+        <div class="phrase-grid">
+            <div class="phrase-card">
+                <div class="say">舁</div>
+                <div class="note">读 yú，两人或多人一起用手抬。《说文》：“舁，共举也。”——“把桌子舁过来”</div>
+            </div>
+            <div class="phrase-card">
+                <div class="say">肆筵</div>
+                <div class="note">设席、摆宴。语出《诗经·大雅·行苇》“肆筵设席”</div>
+            </div>
+            <div class="phrase-card">
+                <div class="say">圪羝</div>
+                <div class="note">公羊。“羝”在《说文》里是“牡羊也”，前面加个“圪”头，古义完整留着</div>
+            </div>
+            <div class="phrase-card">
+                <div class="say">营生</div>
+                <div class="note">活儿、生计。做营生就是干活，好营生就是好活儿</div>
+            </div>
+            <div class="phrase-card">
+                <div class="say">仰尘</div>
+                <div class="note">天花板。明代《园冶》就写着“仰尘，即古天花板也”</div>
+            </div>
+            <div class="phrase-card">
+                <div class="say">失笑</div>
+                <div class="note">忍不住发笑，带着“不该笑但没忍住”的意味</div>
+            </div>
+            <div class="phrase-card">
+                <div class="say">扥 · 沤 · 弥</div>
+                <div class="note">扥是用力拉拽；沤是长时间浸泡或堆积发酵；弥是满、遍布</div>
+            </div>
+        </div>
+        <div class="prose" style="margin-top:16px;">
+            <p>连读音里都带着古意：巴盟话保留入声，“黑”“鸽”“圪”“日”都读得短促；清代钱大昕说的“古无舌上音”也还活着——<b>“下”读 hà</b>，“放下”说“放hà”。</p>
+        </div>
+
+        <div class="group-title"><span class="emoji">🌱</span> 满口“圪”字</div>
+        <div class="group-tip">一个巴盟人三句话里，就可能出现一个“圪”</div>
+        <div class="phrase-grid">
+            <div class="phrase-card">
+                <div class="say">圪塄 · 圪梁 · 圪洞 · 圪台</div>
+                <div class="note">土埂、土岭、土坑、平整处——空间都被“圪”分出了细类</div>
+            </div>
+            <div class="phrase-card">
+                <div class="say">圪崂 · 圪拉 · 圪尖 · 圪卜</div>
+                <div class="note">墙角、缝隙、突出处、凹下处</div>
+            </div>
+            <div class="phrase-card">
+                <div class="say">圪蹴 · 圪躺 · 圪眯 · 圪溜</div>
+                <div class="note">蹲下、小憩、小睡、散步</div>
+            </div>
+            <div class="phrase-card">
+                <div class="say">圪支 · 圪且 · 圪怂 · 圪谄</div>
+                <div class="note">坚持、将就、吝啬、撒娇</div>
+            </div>
+            <div class="phrase-card">
+                <div class="say">一圪捻捻 · 一圪蛋</div>
+                <div class="note">一点点、一堆/一块——“一圪捻捻就够了”</div>
+            </div>
+            <div class="phrase-card">
+                <div class="say">圪膝盖 · 圪嘟</div>
+                <div class="note">膝盖、拳头；额头叫绷娄头，腋窝叫圪烙哧</div>
+            </div>
+        </div>
+
+        <div class="group-title"><span class="emoji">💬</span> 日常词库</div>
+        <div class="phrase-grid">
+            <div class="phrase-card">
+                <div class="say">日脏</div>
+                <div class="note">脏。“日”是入声词缀，还能构成日悬、日能、日灵、日害、日紧</div>
+            </div>
+            <div class="phrase-card">
+                <div class="say">袭人 · 嬲</div>
+                <div class="note">袭人指漂亮、招人喜欢；嬲指了不起、牛</div>
+            </div>
+            <div class="phrase-card">
+                <div class="say">闹不叽迷 · 欢欢儿介</div>
+                <div class="note">搞不清楚；赶紧的</div>
+            </div>
+            <div class="phrase-card">
+                <div class="say">悄儿 · 戳火 · 心红</div>
+                <div class="note">安静、别出声；生气、让人光火；一心向往、激动</div>
+            </div>
+            <div class="phrase-card">
+                <div class="say">孩 · 胰子</div>
+                <div class="note">鞋；肥皂</div>
+            </div>
+        </div>
+
+        <div class="group-title"><span class="emoji">🎭</span> 串串话与二人台</div>
+        <div class="prose" style="margin-bottom:12px;">
+            <p><b>串串话</b>是流行在内蒙古西部的民间口头艺术，对句、押韵，韵脚是巴盟方音的韵：</p>
+        </div>
+        <div class="quote">
+            吃米不如吃面，走亲不如住店。<br>
+            豆腐筋来粉条条白，黄灿灿的油糕端上来。<br>
+            立夏麦咧嘴，不能缺了水。<br>
+            立夏吃苦菜，眼明心凉快。
+            <span class="src">—— 河套人的饮食、农事和生活态度，都编在方音里</span>
+        </div>
+        <div class="prose">
+            <p><b>二人台</b>是河套土生土长的地方小戏，唱腔、数板、道白全以巴盟方言为基础。方言不是配角，它本身就是这戏剧的结构。</p>
+        </div>
+
+        <div class="group-title"><span class="emoji">🌾</span> 词还在，档案就没有合上</div>
+        <div class="prose">
+            <p>巴盟话的词汇像一份层层叠起来的语言档案：底层是走西口移民带来的晋语，封存着古书里才见得到的词；表层是蒙汉相处几百年沉下来的借词和语序；贯穿其间的，是“圪”头词和数不清的日常口语，把河套人的生活切分得细细的。</p>
+            <p>妈妈说话时，这些词还在。她嘴里的一句“日脏”、一声“圪蹴”、一句“营生”，就是这片土地留给她的口音，也是她留给我们的回声。</p>
+        </div>
+    </section>
+
+    <div class="source-note">内容据《巴盟话：一部层累在河套平原上的语言档案》（旧戍子，2026-12-09）整理</div>
+
+    <div class="back-home">
+        <a href="/">← 返回首页</a>
+    </div>
+</body>
+</html>
