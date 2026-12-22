@@ -156,6 +156,65 @@
         }
         .phrase-card .note::before { content: '· '; color: var(--warm); }
 
+        .memory-card {
+            display: flex;
+            gap: 18px;
+            align-items: flex-start;
+            background: var(--card);
+            border: 1px solid var(--sage-l);
+            border-radius: 14px;
+            padding: 14px;
+            box-shadow: var(--shadow);
+            text-decoration: none;
+            color: inherit;
+            transition: transform 0.25s, box-shadow 0.25s;
+        }
+        .memory-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 36px rgba(0,0,0,0.1);
+        }
+        .memory-card .thumb {
+            flex: 0 0 132px;
+            border-radius: 10px;
+            overflow: hidden;
+            background: var(--sage-l);
+        }
+        .memory-card .thumb img { display: block; width: 100%; height: auto; }
+        .memory-card .meta { padding: 4px 2px; }
+        .memory-card .title {
+            font-family: var(--serif);
+            font-size: 1.12rem;
+            color: var(--sage-d);
+            letter-spacing: 1px;
+            line-height: 1.6;
+        }
+        .memory-card .tags {
+            font-size: 0.78rem;
+            color: var(--sage);
+            margin-top: 6px;
+            letter-spacing: 1px;
+        }
+        .memory-card .date {
+            font-size: 0.74rem;
+            color: var(--warm);
+            margin-top: 10px;
+            letter-spacing: 1px;
+        }
+        .memory-card .go {
+            display: inline-block;
+            margin-top: 12px;
+            font-size: 0.78rem;
+            color: var(--sage-d);
+            border: 1px solid var(--sage-l);
+            border-radius: 20px;
+            padding: 3px 12px;
+            letter-spacing: 1px;
+        }
+        @media (max-width: 520px) {
+            .memory-card { flex-direction: column; }
+            .memory-card .thumb { flex: none; width: 160px; }
+        }
+
         .back-home {
             text-align: center;
             padding: 10px 0 70px;
@@ -351,6 +410,18 @@
             <p>巴盟话的词汇像一份层层叠起来的语言档案：底层是走西口移民带来的晋语，封存着古书里才见得到的词；表层是蒙汉相处几百年沉下来的借词和语序；贯穿其间的，是“圪”头词和数不清的日常口语，把河套人的生活切分得细细的。</p>
             <p>妈妈说话时，这些词还在。她嘴里的一句“日脏”、一声“圪蹴”、一句“营生”，是河套在她身上留下的口音；而对我来说，这就是家的声音。</p>
         </div>
+
+        <div class="group-title"><span class="emoji">🎞️</span> 童年记忆</div>
+        <div class="group-tip">视频号「临河墨姐大字报」里，藏着老临河的街景和旧时光</div>
+        <a class="memory-card" href="https://weixin.qq.com/sph/AOUwXr7VtG" target="_blank" rel="noopener">
+            <div class="thumb"><img src="images/childhood-baihuo.jpg" alt="临河人记忆里的百货大楼"></div>
+            <div class="meta">
+                <div class="title">临河人记忆里的百货大楼</div>
+                <div class="tags">#临河同城 #河套老城回忆 #临河地标</div>
+                <div class="date">2026年7月17日 · 视频号「临河墨姐大字报」</div>
+                <div class="go">去视频号观看 →</div>
+            </div>
+        </a>
     </section>
 
     <div class="source-note">内容据《巴盟话：一部层累在河套平原上的语言档案》（旧戍子，2026-12-09）整理</div>
