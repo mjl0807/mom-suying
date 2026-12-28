@@ -1,0 +1,947 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%230b5d3b'/%3E%3Ctext x='50' y='68' font-size='58' text-anchor='middle'%3E%F0%9F%8C%B1%3C/text%3E%3C/svg%3E">
+<title>HKU Legal System · Trap-Focused Test</title>
+<style>
+  :root{
+    --bg:#f4f6f3; --card:#ffffff; --ink:#15201b; --muted:#6b7a72;
+    --line:#e2e8e3; --green:#0b5d3b; --green-soft:#e6f0ea; --gold:#b08a3e;
+    --red:#b3261e; --red-soft:#fbeceb; --ok:#1f7a4d; --ok-soft:#e8f6ee;
+    --shadow:0 10px 30px rgba(21,32,27,.07);
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+    line-height:1.62;font-size:16px}
+  body{padding:0 14px 60px}
+  .wrap{max-width:820px;margin:0 auto}
+  .topbar{display:flex;align-items:center;gap:10px;padding:16px 2px 10px;color:var(--muted);font-size:13px;letter-spacing:.02em}
+  .topbar .mark{width:26px;height:26px;border-radius:8px;background:var(--green);color:#fff;display:flex;align-items:center;justify-content:center;font-size:14px}
+  .topbar b{color:var(--ink);font-weight:600}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow);padding:22px}
+  @media(max-width:520px){.card{padding:17px;border-radius:18px}}
+  h1{font-size:26px;line-height:1.28;margin:6px 0 8px;letter-spacing:-.01em}
+  h2{font-size:18px;margin:0 0 10px}
+  p{margin:8px 0}
+  .sub{color:var(--muted);font-size:14px}
+  .pill{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:3px 10px;font-size:12px;border:1px solid var(--line);background:#fbfcfb;color:var(--muted)}
+  .pill.trap{background:#fdf5e7;border-color:#f0dfbd;color:#8a641f}
+  .pill.ok{background:var(--ok-soft);border-color:#cfe9d9;color:var(--ok)}
+  .pill.bad{background:var(--red-soft);border-color:#f2cfcc;color:var(--red)}
+  .home-hero{padding:26px 24px 22px}
+  @media(max-width:520px){.home-hero{padding:20px 17px}}
+  .kicker{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--green);font-weight:700}
+  .stats{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0 4px}
+  .stat{flex:1 1 120px;background:#fafbf9;border:1px solid var(--line);border-radius:14px;padding:10px 12px}
+  .stat b{display:block;font-size:19px;line-height:1.2}
+  .stat span{font-size:12px;color:var(--muted)}
+  .section-label{font-size:12px;letter-spacing:.08em;color:var(--muted);text-transform:uppercase;margin:18px 0 8px;font-weight:600}
+  .chips{display:flex;flex-wrap:wrap;gap:8px}
+  .chip{border:1px solid var(--line);background:#fff;border-radius:999px;padding:7px 13px;font-size:13px;cursor:pointer;color:#33433b;user-select:none;transition:.15s}
+  .chip.on{background:var(--green);border-color:var(--green);color:#fff}
+  .chip small{opacity:.65;margin-left:4px}
+  .row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:14px;padding-top:14px;border-top:1px dashed var(--line)}
+  .switch{display:flex;align-items:center;gap:8px;font-size:14px;color:#3b4a42;cursor:pointer;user-select:none}
+  .switch input{width:18px;height:18px;accent-color:var(--green)}
+  .btn{appearance:none;border:0;border-radius:14px;padding:12px 18px;font-size:15px;font-weight:600;cursor:pointer;font-family:inherit}
+  .btn.primary{background:var(--green);color:#fff;box-shadow:0 6px 16px rgba(11,93,59,.22)}
+  .btn.ghost{background:#fff;border:1px solid var(--line);color:#2f3f37}
+  .btn.wide{width:100%}
+  .btn:disabled{opacity:.45;cursor:default;box-shadow:none}
+  .btnrow{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+  details.traps{margin-top:18px;border-top:1px dashed var(--line);padding-top:14px}
+  details.traps summary{cursor:pointer;font-weight:600;color:#2b3a32;font-size:14px}
+  details.traps ol{margin:10px 0 0;padding-left:20px;font-size:14px;color:#3c4a42}
+  details.traps li{margin:6px 0}
+  /* quiz */
+  .qhead{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:13px;color:var(--muted)}
+  .bar{height:6px;background:#e9eee9;border-radius:999px;overflow:hidden;margin:10px 0 0}
+  .bar i{display:block;height:100%;background:linear-gradient(90deg,#0b5d3b,#3f8f68);border-radius:999px;transition:width .25s}
+  .qmeta{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0 10px}
+  .qtext{font-size:19px;line-height:1.5;font-weight:600;letter-spacing:-.005em;margin:0 0 6px}
+  @media(max-width:520px){.qtext{font-size:17.5px}}
+  .hint{font-size:13px;color:var(--muted);margin:4px 0 14px}
+  .opts{display:flex;flex-direction:column;gap:9px}
+  .opt{display:flex;gap:11px;align-items:flex-start;text-align:left;width:100%;background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:12px 14px;font-size:15.5px;line-height:1.45;cursor:pointer;font-family:inherit;color:var(--ink);transition:.12s}
+  .opt .letter{flex:0 0 24px;height:24px;border-radius:8px;background:#f1f4f1;color:#5c6b63;font-size:12.5px;font-weight:700;display:flex;align-items:center;justify-content:center;margin-top:1px}
+  .opt.sel{border-color:var(--green);background:#f3f8f4}
+  .opt.sel .letter{background:var(--green);color:#fff}
+  .opt.correct{border-color:#7cc3a0;background:var(--ok-soft)}
+  .opt.correct .letter{background:var(--ok);color:#fff}
+  .opt.wrong{border-color:#e4a19b;background:var(--red-soft)}
+  .opt.wrong .letter{background:var(--red);color:#fff}
+  .opt[disabled]{cursor:default}
+  .explain{margin-top:16px;border-radius:16px;padding:15px 16px;background:#f8faf8;border:1px solid var(--line)}
+  .explain .verdict{display:flex;align-items:center;gap:8px;font-weight:700;margin-bottom:8px;font-size:15px}
+  .explain .verdict.good{color:var(--ok)}
+  .explain .verdict.bad{color:var(--red)}
+  .explain .lab{font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:700;margin:12px 0 4px}
+  .explain .trapbox{background:#fdf7ea;border:1px solid #f0e2c4;border-radius:12px;padding:10px 12px;font-size:14.5px;color:#5f4a1d;margin-top:10px}
+  .ansline{font-size:14px;color:#403f3b;margin:6px 0 0}
+  textarea{width:100%;min-height:130px;border:1.5px solid var(--line);border-radius:14px;padding:12px 13px;font-family:inherit;font-size:15px;line-height:1.6;resize:vertical;background:#fff;color:var(--ink)}
+  textarea:focus{outline:none;border-color:#8ab5a0}
+  .model{margin-top:12px}
+  .model ul{margin:6px 0 0;padding-left:20px}
+  .model li{margin:7px 0;font-size:14.5px}
+  /* result */
+  .score{font-size:52px;font-weight:800;letter-spacing:-.03em;line-height:1}
+  .score small{font-size:20px;font-weight:600;color:var(--muted)}
+  .review{margin-top:16px;display:flex;flex-direction:column;gap:10px}
+  .ritem{border:1px solid var(--line);border-radius:14px;padding:12px 14px;background:#fff}
+  .ritem .rq{font-weight:600;font-size:15px;margin-bottom:6px}
+  .ritem .re{font-size:13.5px;color:#4a5852}
+  .footnote{margin-top:22px;font-size:12px;color:#8a948f;text-align:center}
+  .hidden{display:none}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar"><div class="mark">🌱</div><span><b>小苗</b> · HKU 复习工具</span></div>
+  <div id="app"></div>
+  <div class="footnote">Content checked against the Basic Law text and basic common law principles · for self-testing only, not legal advice</div>
+</div>
+
+<script>
+const QUESTIONS = [
+  /* ---------- A. Constitutional & History ---------- */
+  {
+    id: "q1", cat: "Constitutional & History", type: "tf",
+    q: "The New Territories were ceded to Britain under the Treaty of Nanking.",
+    opts: ["True", "False"], answer: 1,
+    exp: "Hong Kong Island was ceded in 1842 by the Treaty of Nanking; the Kowloon Peninsula (south of Boundary Street) and Stonecutters Island were ceded in 1860 by the Convention of Peking; the New Territories and over 200 islands were leased for 99 years in 1898 under the Convention for the Extension of Hong Kong Territory, expiring on 30 June 1997.",
+    trap: "Cession vs lease is a classic scoring trap. Note also that Chinese customary law is preserved for New Territories land under the New Territories Ordinance (Cap 97) — often forgotten."
+  },
+  {
+    id: "q2", cat: "Constitutional & History", type: "single",
+    q: "The direct basis for the continuation of pre-existing laws after 1997 is:",
+    opts: ["The Sino-British Joint Declaration", "Article 8 of the Basic Law", "Article 160 of the Basic Law", "The Hong Kong Reunification Ordinance 1997"], answer: 1,
+    exp: "Article 8: the common law, rules of equity, ordinances, subordinate legislation and customary law are maintained, except for any that contravene the Basic Law or are subsequently amended by the Legislature. Article 160 is the NPCSC mechanism for adopting (or declaring in contravention) pre-existing laws; the Reunification Ordinance handled adaptation.",
+    trap: "Article 8 (maintenance) vs Article 160 (adoption and vetting) do different jobs. High scorers often cite the wrong Article."
+  },
+  {
+    id: "q3", cat: "Constitutional & History", type: "single",
+    q: "Under Article 2 of the Basic Law, the Hong Kong Special Administrative Region enjoys:",
+    opts: ["Full autonomy", "A high degree of autonomy, and executive, legislative and independent judicial power, including that of final adjudication", "All powers except defence", "Residual powers granted by the Central Authorities"], answer: 1,
+    exp: "Article 2: the NPC authorises the HKSAR to exercise a high degree of autonomy and to enjoy executive, legislative and independent judicial power, including that of final adjudication, in accordance with the Basic Law. Article 12: the HKSAR is a local administrative region directly under the Central People's Government.",
+    trap: "Full autonomy is the wrong phrase. But independent judicial power and final adjudication are genuinely conferred by Article 19 — do not mark them wrong just because they sound strong."
+  },
+  {
+    id: "q4", cat: "Constitutional & History", type: "multi",
+    q: "Which of the following are correct about Article 18 of the Basic Law?",
+    opts: [
+      "National laws may be applied in Hong Kong only if listed in Annex III",
+      "Annex III laws are applied locally by promulgation or legislation by the Region",
+      "Annex III is confined to defence, foreign affairs and matters outside the limits of the Region's autonomy",
+      "The Central People's Government may order the application of relevant national laws in a state of war or emergency",
+      "All national laws apply automatically in Hong Kong"
+    ], answer: [0, 1, 2, 3],
+    exp: "Article 18(2): national laws shall not be applied except those listed in Annex III; 18(3): Annex III laws are applied by promulgation or local legislation and are confined to defence, foreign affairs and matters outside autonomy; 18(4): in a state of war or turmoil/emergency endangering national unity or security, the Central People's Government may issue an order applying relevant national laws.",
+    trap: "Under 18(4) the actor is the Central People's Government, not the NPCSC; adding to or deleting from Annex III is for the NPCSC (after consulting the Basic Law Committee and the SAR Government)."
+  },
+  {
+    id: "q5", cat: "Constitutional & History", type: "multi",
+    q: "Which of the following are correct about the amendment procedure in Article 159?",
+    opts: [
+      "The power of amendment is vested in the National People's Congress",
+      "Amendment bills may be proposed by the NPCSC, the State Council or the HKSAR",
+      "An amendment bill from the HKSAR requires the consent of two-thirds of the deputies from the Region, two-thirds of all LegCo members, and the Chief Executive",
+      "LegCo may amend the Basic Law on its own by a two-thirds majority",
+      "No amendment may contravene the established basic policies of the PRC regarding Hong Kong"
+    ], answer: [0, 1, 2, 4],
+    exp: "Article 159: amendment power belongs to the NPC; bills may be proposed by the NPCSC, the State Council and the HKSAR; a HKSAR bill needs 2/3 of the Region's NPC deputies, 2/3 of all LegCo members and the CE's consent, then is submitted through the Region's NPC delegation; the Basic Law Committee studies it first; no amendment may contravene the established basic policies.",
+    trap: "Don't confuse Article 159 (amendment) with Article 158 (interpretation); and it is two-thirds of the Hong Kong NPC deputies, not of all NPC deputies."
+  },
+  {
+    id: "q6", cat: "Constitutional & History", type: "tf",
+    q: "Article 160 provides that pre-1997 laws which contravene the Basic Law are declared not to be adopted by the HKSAR Legislative Council.",
+    opts: ["True", "False"], answer: 1,
+    exp: "Article 160: pre-existing laws are adopted except those which the NPCSC declares to be in contravention of the Basic Law; laws later found to contravene are amended or cease to have force under the Basic Law's procedures. LegCo's role comes later, through amendment under Article 8.",
+    trap: "Who makes the non-adoption declaration is a frequent detail question: the NPCSC, not LegCo or the SAR Government."
+  },
+
+  /* ---------- B. Sources of Law ---------- */
+  {
+    id: "q7", cat: "Sources of Law", type: "single",
+    q: "Which of the following is NOT a source of law in the HKSAR?",
+    opts: ["Common law and equity", "Ordinances enacted by the Legislative Council", "National laws listed in Annex III", "The PRC Civil Code"], answer: 3,
+    exp: "Article 18(1): the laws in force are the Basic Law, the laws previously in force under Article 8, and laws enacted by the Region's legislature; 18(2): only Annex III national laws apply. The PRC Civil Code is not among them.",
+    trap: "The PRC Constitution applies to Hong Kong as the national constitution, but the local sources-of-law list is governed by Article 18. Do not write that all mainland laws apply, or that the Constitution has no application at all."
+  },
+  {
+    id: "q8", cat: "Sources of Law", type: "multi",
+    q: "Which of the following are correct about the position of common law and equity in Hong Kong?",
+    opts: [
+      "Where common law and equity conflict, equity prevails",
+      "Equitable remedies (e.g. injunction, specific performance) are discretionary",
+      "Hong Kong courts may refer to precedents of other common law jurisdictions",
+      "Decisions of the UK Supreme Court are binding on Hong Kong courts",
+      "Equity follows the law"
+    ], answer: [0, 1, 2, 4],
+    exp: "Article 8 maintains the common law and rules of equity; equity prevails, its remedies are discretionary and subject to the maxims; Article 84: courts apply the laws applicable under Article 18 and 'may refer to precedents of other common law jurisdictions'.",
+    trap: "Article 84 says may refer, not must. After 1997, Privy Council and UK Supreme Court decisions are persuasive only — a shared common law heritage does not make them binding."
+  },
+  {
+    id: "q9", cat: "Sources of Law", type: "tf",
+    q: "An 'Ordinance' in Hong Kong may be enacted either by the Legislative Council or by the Chief Executive in Council.",
+    opts: ["True", "False"], answer: 1,
+    exp: "Ordinances are enacted by LegCo (Article 73(1)). The Chief Executive in Council, secretaries or statutory bodies make subordinate legislation (regulations, rules, by-laws) under an enabling Ordinance; Article 56 requires the CE to consult the Executive Council before making subordinate legislation.",
+    trap: "The CE in Council is a subordinate-law-making body, not the legislature; subordinate legislation cannot exceed the powers conferred by the parent Ordinance."
+  },
+  {
+    id: "q10", cat: "Sources of Law", type: "single",
+    q: "Which of the following is correct about the supervision of subordinate legislation?",
+    opts: [
+      "LegCo has no power to amend or repeal subordinate legislation",
+      "Courts cannot review subordinate legislation for ultra vires",
+      "Subordinate legislation must be published in the Gazette and may, under the parent Ordinance, be amended or repealed by LegCo through positive or negative vetting",
+      "Subordinate legislation is made by the HKSAR courts"
+    ], answer: 2,
+    exp: "Subordinate legislation must be gazetted; the parent Ordinance usually provides for negative vetting (made first, then tabled) or positive vetting (approved first); LegCo may amend or repeal it under that procedure; courts may review whether it is ultra vires.",
+    trap: "'LegCo can only reject, never amend' is wrong (it depends on the parent Ordinance); 'courts cannot review' is also wrong."
+  },
+  {
+    id: "q11", cat: "Sources of Law", type: "tf",
+    q: "Article 9 of the Basic Law provides: 'In addition to the Chinese language, English may also be used as an official language by the executive authorities, legislature and judiciary of the HKSAR.'",
+    opts: ["True", "False"], answer: 0,
+    exp: "That is the actual wording of Article 9. Separately, the equal authenticity of the Chinese and English texts of bilingual legislation comes from the Official Languages Ordinance (Cap 5); courts interpret both texts together.",
+    trap: "Two common errors: (1) saying Chinese is the only official language; (2) saying Article 9 itself makes both texts equally authentic. Article 9 only says English 'may also be used'."
+  },
+  {
+    id: "q12", cat: "Sources of Law", type: "tf",
+    q: "Under Article 158(4), the NPCSC must consult the Committee for the Basic Law of the HKSAR before giving an interpretation of the Basic Law.",
+    opts: ["True", "False"], answer: 0,
+    exp: "Article 158(4): the NPCSC shall consult its Committee for the Basic Law of the HKSAR before giving an interpretation. The Committee includes members from the mainland and from Hong Kong.",
+    trap: "Often misstated as consulting LegCo or the SAR Government; the body is the Basic Law Committee."
+  },
+
+  /* ---------- C. Precedent ---------- */
+  {
+    id: "q13", cat: "Precedent", type: "single",
+    q: "Which of the following is correct about ratio decidendi and obiter dicta?",
+    opts: [
+      "Both bind lower courts",
+      "The ratio is the legal principle necessary for the decision and binds courts that are bound by the precedent",
+      "Obiter dicta have no persuasive value at all",
+      "The ratio is whatever the judge expressly labels as such in the judgment"
+    ], answer: 1,
+    exp: "The ratio is the legal principle distilled from the material facts and the necessity of the decision; obiter dicta are persuasive only. To identify the ratio, ask whether the decision would still stand without the principle, not whether the judge called it 'obiter'.",
+    trap: "High scorers often treat everything a judge says as ratio; also note that where there are multiple judgments, the ratio must be distilled from the majority."
+  },
+  {
+    id: "q14", cat: "Precedent", type: "tf",
+    q: "'Distinguishing' means that a higher court overrules an earlier decision of a lower court.",
+    opts: ["True", "False"], answer: 1,
+    exp: "Distinguishing is identifying a material difference in fact between the present case and the earlier precedent, so its ratio does not apply. Overruling is a later court holding an earlier principle wrong; reversing is an appellate court changing the decision in the same case; per incuriam is ignoring a relevant statute or binding precedent.",
+    trap: "Overrule / reverse / distinguish / per incuriam come up every year; be able to give one example of each."
+  },
+  {
+    id: "q15", cat: "Precedent", type: "single",
+    q: "Is the Court of Final Appeal (CFA) bound by its own previous decisions?",
+    opts: [
+      "Strictly bound; it cannot depart",
+      "Not bound at all; it may change freely",
+      "No strict horizontal bindingness, but it will depart only for cogent reasons such as the earlier decision being plainly wrong",
+      "Only in criminal cases may it depart"
+    ], answer: 2,
+    exp: "The CFA is the final appellate court and is not strictly bound by its own decisions; in practice it follows a cautious approach akin to the 1966 Practice Statement, departing only when convinced that an earlier decision is plainly wrong or for other compelling reasons.",
+    trap: "Do not apply the CFA rule to the Court of Appeal: the CA is bound by its own decisions, subject only to the Young v Bristol Aeroplane exceptions."
+  },
+  {
+    id: "q16", cat: "Precedent", type: "multi",
+    q: "The Hong Kong Court of Appeal may depart from its own earlier decisions in which of the following situations?",
+    opts: [
+      "There are two conflicting CA decisions and it must choose between them",
+      "The earlier decision was per incuriam (a relevant statute or binding precedent was overlooked)",
+      "The earlier decision has been impliedly overruled by a later CFA decision",
+      "The judge personally disagrees with the conclusion",
+      "The earlier decision was made on an earlier date"
+    ], answer: [0, 1, 2],
+    exp: "Young v Bristol Aeroplane exceptions: conflicting decisions; per incuriam; and impliedly overruled by a superior court (here, the CFA). The CA cannot refuse to follow its own decision merely because it thinks it is wrong.",
+    trap: "'Earlier' and 'disagreement' are not grounds; and the Hong Kong CA is bound by CFA decisions and cannot decline to follow them."
+  },
+  {
+    id: "q17", cat: "Precedent", type: "tf",
+    q: "After 1997, Hong Kong courts remain bound by precedents of the Privy Council.",
+    opts: ["True", "False"], answer: 1,
+    exp: "Article 82 vests the power of final adjudication in the CFA. Pre-1997 Privy Council decisions, UK Supreme Court decisions and other common law precedents are persuasive only (Article 84: 'may refer').",
+    trap: "A shared common law heritage does not equal binding authority; this is the classic error of treating common law as one unified body of English law."
+  },
+
+  /* ---------- D. Courts & Judiciary ---------- */
+  {
+    id: "q18", cat: "Courts & Judiciary", type: "single",
+    q: "Which of the following is correct about the jury system in Hong Kong?",
+    opts: [
+      "The District Court may sit with a jury in serious criminal cases",
+      "Jury verdicts must be unanimous",
+      "In the most serious criminal cases in the Court of First Instance the jury is normally 7, and the judge may order 9",
+      "The prosecution may appeal against an acquittal by the jury"
+    ], answer: 2,
+    exp: "Jury Ordinance (Cap 3): the most serious offences (murder, rape, armed robbery etc.) are tried in the CFI before 7 jurors, or 9 if the judge so orders; a coroner's inquest jury is 5; majority verdicts are accepted (at least 5:2 for a 7-person jury); the prosecution cannot appeal an acquittal but may apply for review of sentence.",
+    trap: "The District Court and Magistrates' Courts have no juries; civil defamation/malicious prosecution cases may elect a jury; 'must be unanimous' is a common error."
+  },
+  {
+    id: "q19", cat: "Courts & Judiciary", type: "tf",
+    q: "Under Article 63, the Department of Justice of the HKSAR controls criminal prosecutions, free from any interference.",
+    opts: ["True", "False"], answer: 0,
+    exp: "Article 63: the Department of Justice shall control criminal prosecutions, free from any interference. Prosecutions are handled by the DoJ (Prosecutions Division), not decided by the CE or the Executive Council in individual cases.",
+    trap: "The Secretary for Justice is not the head of the judiciary (that is the Chief Justice); do not conflate prosecutorial independence (Art 63) with judicial independence (Art 85)."
+  },
+  {
+    id: "q20", cat: "Courts & Judiciary", type: "multi",
+    q: "Which of the following are correct about the appointment and removal of judges (Articles 88–90)?",
+    opts: [
+      "Judges are appointed by the Chief Executive on the recommendation of an independent commission (the Judicial Officers Recommendation Commission)",
+      "A judge may be removed only for inability to discharge duties or for misbehaviour",
+      "For the removal of a judge other than the Chief Justice, the CE acts on the recommendation of a tribunal of not fewer than 3 local judges appointed by the Chief Justice",
+      "The Chief Justice and the Chief Judge of the High Court must be Chinese citizens and permanent residents with no right of abode in any foreign country",
+      "CFA judges are appointed by the CE alone, without LegCo endorsement"
+    ], answer: [0, 1, 2, 3],
+    exp: "Article 88: appointment by the CE on the recommendation of an independent commission; Article 89: removal only for inability or misbehaviour — for ordinary judges, a tribunal of not fewer than 3 local judges appointed by the CJ; for the CJ himself, a tribunal of not fewer than 5 local judges appointed by the CE; Article 90: appointment/removal of CFA judges and the Chief Judge of the High Court requires LegCo endorsement and reporting to the NPCSC for the record.",
+    trap: "The two Article 89 tribunals (3 judges appointed by the CJ / 5 judges appointed by the CE) are easy to mix up; the Article 90 extra requirements apply only to CFA judges and the Chief Judge of the High Court, not to all judges."
+  },
+  {
+    id: "q21", cat: "Courts & Judiciary", type: "single",
+    q: "The most direct Basic Law basis for courts exercising judicial power independently and free from any interference is:",
+    opts: ["Article 19", "Article 85", "Article 63", "Article 88"], answer: 1,
+    exp: "Article 85: the courts exercise judicial power independently, free from any interference; members of the judiciary are immune from legal action in the performance of their judicial functions. Article 19 is independent judicial power (including final adjudication) and acts of state; Article 63 is prosecutorial independence; Article 88 is appointment.",
+    trap: "Judicial independence → Art 85; power of final adjudication → Art 82; independent judicial power → Art 19(1). Do not swap them."
+  },
+  {
+    id: "q22", cat: "Courts & Judiciary", type: "tf",
+    q: "Under Article 19(3), Hong Kong courts have no jurisdiction over acts of state such as defence and foreign affairs; where a question of fact on such matters arises, the court must obtain a certificate from the Chief Executive, which is binding on the courts.",
+    opts: ["True", "False"], answer: 0,
+    exp: "Article 19(3): courts have no jurisdiction over acts of state such as defence and foreign affairs; they must obtain a CE certificate on questions of fact, which binds the court; before issuing it, the CE must obtain a certifying document from the Central People's Government.",
+    trap: "High scorers omit the last point (the CE must first obtain a CPG certifying document); others wrongly assume courts decide for themselves whether something is an act of state."
+  },
+  {
+    id: "q23", cat: "Courts & Judiciary", type: "tf",
+    q: "Article 19(2) provides that the jurisdiction of Hong Kong courts is subject to the restrictions previously in force under the legal system and principles of Hong Kong.",
+    opts: ["True", "False"], answer: 0,
+    exp: "Article 19(2): the courts have jurisdiction over all cases in the Region, but the restrictions on jurisdiction imposed by the legal system and principles previously in force are maintained; Article 19(3) separately states the absolute bar on acts of state.",
+    trap: "19(2) preserves pre-existing jurisdictional limits; 19(3) is the acts-of-state bar. They operate at different levels and are not interchangeable."
+  },
+  {
+    id: "q24", cat: "Courts & Judiciary", type: "tf",
+    q: "Neither the District Court nor the Magistrates' Courts sit with a jury in criminal trials.",
+    opts: ["True", "False"], answer: 0,
+    exp: "Juries sit only in the Court of First Instance for serious criminal cases and in some coroners' inquests; the District Court and Magistrates' Courts are presided over by a judge or magistrate sitting alone.",
+    trap: "'Every criminal trial has a jury' is a common misconception; also remember that civil defamation cases may elect a jury."
+  },
+
+  /* ---------- E. Basic Law Interpretation ---------- */
+  {
+    id: "q25", cat: "Basic Law Interpretation", type: "multi",
+    q: "Which of the following are correct about a reference under Article 158(3)?",
+    opts: [
+      "It must be made before the court makes its final judgment which is not appealable",
+      "It applies only to provisions concerning affairs for which the Central People's Government is responsible, or the relationship between the Central Authorities and the Region",
+      "It requires that the interpretation will affect the judgment in the case",
+      "Every question about any provision of the Basic Law must be referred to the NPCSC",
+      "The reference is made to the NPCSC through the Court of Final Appeal"
+    ], answer: [0, 1, 2, 4],
+    exp: "Article 158(3): where a court, in adjudicating a case, needs to interpret a provision concerning CPG affairs or the central-region relationship, and the interpretation will affect the judgment, it shall, before making its final non-appealable judgment, seek an interpretation from the NPCSC through the CFA. The NPCSC's interpretation must be followed; judgments previously rendered are not affected.",
+    trap: "All three conditions are required (which category of provision + need to interpret + effect on the judgment); timing is 'before final, non-appealable judgment'; provisions within autonomy are interpreted by the courts themselves (158(2))."
+  },
+  {
+    id: "q26", cat: "Basic Law Interpretation", type: "single",
+    q: "The first case in which the CFA made a reference to the NPCSC under Article 158(3) was:",
+    opts: ["Ng Ka Ling v Director of Immigration (1999)", "Lau Kong Yung v Director of Immigration (1999)", "Democratic Republic of the Congo v FG Hemisphere Associates (2011)", "Director of Immigration v Chong Fung Yuen (2001)"], answer: 2,
+    exp: "Congo (2011) was the first judicial reference by the CFA under Article 158(3); it concerned state immunity and the NPCSC gave its interpretation in August 2011. The 1999 right-of-abode interpretation was sought by the State Council, not by a court under 158(3); Chong Fung Yuen required no reference.",
+    trap: "Conflating the first NPCSC interpretation (1999) with the first Article 158(3) judicial reference (2011) is the classic high-scorer trap."
+  },
+  {
+    id: "q27", cat: "Basic Law Interpretation", type: "tf",
+    q: "In Ng Ka Ling, the CFA asserted that it had jurisdiction to review whether an NPCSC interpretation was consistent with the Basic Law; that position could no longer be maintained after the 1999 NPCSC interpretation.",
+    opts: ["True", "False"], answer: 0,
+    exp: "In Ng Ka Ling (1999) the CFA asserted a power to examine the conformity of NPCSC acts with the Basic Law. The NPCSC interpretation of 26 June 1999 made clear that the courts' power to interpret derives from NPCSC authorisation and that NPCSC interpretations are binding; that assertion has not since been relied upon.",
+    trap: "Ng Ka Ling has two legs: the substantive right-of-abode rulings (partly overturned in 1999) and the 'review power' passage (also rejected). Citing only half loses marks."
+  },
+  {
+    id: "q28", cat: "Basic Law Interpretation", type: "single",
+    q: "Which statement best describes the effect of an NPCSC interpretation of the Basic Law?",
+    opts: [
+      "It operates only prospectively and does not apply to pending cases",
+      "It reopens and re-decides all cases already decided",
+      "It binds the SAR courts; per Lau Kong Yung it is declaratory and retrospective to 1 July 1997, but judgments previously rendered are not affected",
+      "It has the same status as the Basic Law, but courts may refuse to apply it"
+    ], answer: 2,
+    exp: "Article 158(3) last sentence: judgments previously rendered shall not be affected. Lau Kong Yung (1999) held that an NPCSC interpretation is declaratory of the true meaning of the law and has retrospective effect from 1 July 1997, without affecting judgments already made.",
+    trap: "'Retrospective' and 'without affecting decided cases' coexist. Writing 'prospective only' loses the mark."
+  },
+  {
+    id: "q29", cat: "Basic Law Interpretation", type: "tf",
+    q: "Hong Kong courts may review whether an Ordinance is consistent with the Basic Law and declare the inconsistent part invalid.",
+    opts: ["True", "False"], answer: 0,
+    exp: "Article 11(2): no law enacted by the SAR legislature shall contravene the Basic Law. In Ng Ka Ling the CFA confirmed that courts have jurisdiction to conduct such review and may declare the offending part invalid or inapplicable; they cannot 'repeal' an Ordinance.",
+    trap: "Use the right verb: declare invalid / refuse to apply — not repeal. Also this is incidental review in a specific case, not abstract review."
+  },
+  {
+    id: "q30", cat: "Basic Law Interpretation", type: "tf",
+    q: "Under Article 158(2), the HKSAR courts interpret provisions of the Basic Law within the limits of the Region's autonomy on their own, under an authorisation from the NPCSC.",
+    opts: ["True", "False"], answer: 0,
+    exp: "Article 158(1): the power of interpretation is vested in the NPCSC; (2): the NPCSC authorises the SAR courts to interpret, on their own, the provisions within the limits of the Region's autonomy; (3): other provisions must be referred where the conditions are met.",
+    trap: "'Interpret on their own' is not an inherent power — it is an authorised one. That distinction is a nice point in essay answers."
+  },
+
+  /* ---------- F. Rights & Rule of Law ---------- */
+  {
+    id: "q31", cat: "Rights & Rule of Law", type: "multi",
+    q: "Which of the following are correct about the Hong Kong Bill of Rights Ordinance (Cap 383) and Article 39?",
+    opts: [
+      "The Bill of Rights localises the ICCPR provisions as applied to Hong Kong",
+      "Article 39 requires the ICCPR, the ICESCR and international labour conventions to remain in force and be implemented through SAR laws",
+      "The Bill of Rights includes ICESCR economic, social and cultural rights",
+      "Restrictions on rights must be prescribed by law and must not contravene Article 39",
+      "The Bill of Rights is the only source of human rights protection in Hong Kong"
+    ], answer: [0, 1, 3],
+    exp: "The Bill of Rights localises the ICCPR; ICESCR rights are implemented through local laws on education, housing, social welfare etc., not through the BOR; Article 39(2): rights may be restricted only as prescribed by law and such restrictions must not contravene 39(1). Basic Law Chapter III, the covenants and local statutes together form the framework.",
+    trap: "ICCPR vs ICESCR is a frequent mix-up; also the BOR binds the Government and public authorities, not private parties generally — often overlooked."
+  },
+  {
+    id: "q32", cat: "Rights & Rule of Law", type: "tf",
+    q: "Courts apply a rights-friendly presumption when interpreting statutes, but clear and unambiguous statutory language can displace that presumption.",
+    opts: ["True", "False"], answer: 0,
+    exp: "Courts adopt rights-friendly interpretation and a presumption against unclear abridgement of fundamental rights; but the presumption is an interpretive tool and cannot override clear statutory language (subject to Article 39's limitation requirements).",
+    trap: "High scorers write 'the rights presumption always prevails and can override statute' — that confuses an interpretive presumption with constitutional invalidation. They are different stages."
+  },
+  {
+    id: "q33", cat: "Rights & Rule of Law", type: "single",
+    q: "Dicey's conception of the rule of law does NOT include:",
+    opts: [
+      "No one may be punished except for a breach of law established by ordinary courts",
+      "Equality before the law",
+      "Individual rights protected by ordinary courts under the common law",
+      "Entrenching fundamental rights comprehensively in a written constitution or bill of rights"
+    ], answer: 3,
+    exp: "Dicey's three elements: absence of arbitrary power; equality before the law; rights secured by the ordinary courts and ordinary law. He opposed codifying rights in a written bill and championed parliamentary sovereignty. Hong Kong's present model (Basic Law + BOR) differs from Dicey's.",
+    trap: "Projecting Hong Kong's current framework back onto Dicey is a common error; equally, Dicey's parliamentary sovereignty does not exist under the SAR constitutional order."
+  },
+
+  /* ---------- G. Legislature ---------- */
+  {
+    id: "q34", cat: "Legislature", type: "multi",
+    q: "Which of the following are correct about members' bills (Article 74) and the enactment of bills (Article 76)?",
+    opts: [
+      "Bills relating to public expenditure, political structure or the operation of the government may not be introduced by members individually or jointly",
+      "Bills relating to government policies require the written consent of the Chief Executive",
+      "Members may propose amendments to any bill without restriction",
+      "Government bills are introduced by the government",
+      "A bill passed by LegCo takes effect only after it is signed and promulgated by the Chief Executive"
+    ], answer: [0, 1, 3, 4],
+    exp: "Article 74: members may introduce bills not relating to public expenditure, political structure or the operation of the government; bills relating to government policies need the CE's written consent. Article 76: a bill takes effect only after signature and promulgation by the CE.",
+    trap: "'Members can introduce any bill' is wrong; and the three prohibited subject areas are separate from the 'government policy' consent requirement — many answers give only one."
+  },
+  {
+    id: "q35", cat: "Legislature", type: "single",
+    q: "After the CE returns a bill to LegCo and LegCo passes it again by a two-thirds majority of all members, what happens next?",
+    opts: [
+      "The bill automatically becomes law",
+      "The CE must sign within one month, or dissolve LegCo under Article 50",
+      "It must be referred to the NPCSC",
+      "A referendum must be held"
+    ], answer: 1,
+    exp: "Article 49: the CE may return a bill within three months; if LegCo passes the original bill again by not less than a two-thirds majority of all members, the CE must sign and promulgate within one month, or act under Article 50 (dissolution, after consulting the Executive Council, once per term).",
+    trap: "'Automatic effect' is wrong; Article 50 says may dissolve, not must; Article 52 is where a must-resign rule appears."
+  },
+  {
+    id: "q36", cat: "Legislature", type: "tf",
+    q: "If LegCo is dissolved after the CE has twice refused to sign a bill, and the new LegCo again passes the original bill by a two-thirds majority while the CE still refuses to sign, the CE must resign.",
+    opts: ["True", "False"], answer: 0,
+    exp: "Article 52(2): where LegCo is dissolved because the CE has twice refused to sign a bill, and the new LegCo again passes the original bill by a two-thirds majority of all members but the CE still refuses to sign, the CE must resign; Article 52(3) deals with the budget/important bill scenario.",
+    trap: "Article 50 (may dissolve) → Article 52 (must resign) is a sequence; many answers write 'may' for both."
+  },
+
+  /* ---------- H. Tribunals & Legal Profession ---------- */
+  {
+    id: "q37", cat: "Tribunals & Legal Profession", type: "multi",
+    q: "Which of the following are correct about tribunals in Hong Kong?",
+    opts: [
+      "The Labour Tribunal and the Small Claims Tribunal generally do not allow legal representation",
+      "The Lands Tribunal deals with New Territories land, rates, tenancy and compensation matters",
+      "Tribunal decisions are subject to judicial review by the courts",
+      "Tribunal decisions are not subject to any appeal or review",
+      "All tribunal proceedings require lawyers to appear"
+    ], answer: [0, 1, 2],
+    exp: "The Labour Tribunal and Small Claims Tribunal are low-cost, informal forums where lawyers generally do not appear; the Lands Tribunal handles statutory land matters; tribunals form part of the judicial architecture and are subject to judicial review and statutory appeal routes.",
+    trap: "'Tribunals are outside court supervision' is wrong; but note they are not the 'courts' enumerated in Article 81, and their procedure is more flexible."
+  },
+  {
+    id: "q38", cat: "Tribunals & Legal Profession", type: "tf",
+    q: "Hong Kong has a fused legal profession, so a lawyer may appear in all courts.",
+    opts: ["True", "False"], answer: 1,
+    exp: "Hong Kong has a split profession: solicitors (Law Society of Hong Kong) and barristers (Hong Kong Bar Association); barristers have rights of audience in the High Court and above, while solicitors mainly appear in Magistrates' Courts, tribunals and handle non-contentious work; both are regulated under the Legal Practitioners Ordinance (Cap 159).",
+    trap: "'Solicitors can appear in all courts' is wrong; and do not assume one regulator — the Law Society and the Bar Association are separate."
+  },
+
+  /* ---------- Short Answers ---------- */
+  {
+    id: "s1", cat: "Short Answers", type: "short",
+    q: "Define overruling, reversing, distinguishing and per incuriam, and identify which Hong Kong court may apply the per incuriam exception.",
+    model: [
+      "Overruling: a later court, in a different case, holds that the legal principle of an earlier decision is wrong; that principle ceases to be good law.",
+      "Reversing: an appellate court changes the decision of a lower court in the same appeal (same parties, same case).",
+      "Distinguishing: because the material facts of the present case differ materially from the precedent, the precedent's ratio does not apply.",
+      "Per incuriam: the decision was made in ignorance of a relevant statute or binding precedent, and is manifestly wrong.",
+      "Hong Kong: the Court of Appeal may depart from its own decisions under the Young v Bristol Aeroplane exceptions (including per incuriam); the CFI and below are bound by the CA and CFA."
+    ],
+    trap: "Give one sentence per concept, then CA + Young v Bristol Aeroplane. Do not define overruling as 'a higher court overturning a lower court'."
+  },
+  {
+    id: "s2", cat: "Short Answers", type: "short",
+    q: "For an Article 158(3) reference: what are the conditions, the timing and the procedure? Why is Congo important?",
+    model: [
+      "Condition 1: the provision concerns affairs for which the Central People's Government is responsible, or the relationship between the Central Authorities and the Region.",
+      "Condition 2: the interpretation will affect the judgment in the case.",
+      "Timing: before making the final judgment which is not appealable.",
+      "Procedure: the SAR court seeks the interpretation from the NPCSC through the CFA; the NPCSC's interpretation must be followed; judgments previously rendered are not affected.",
+      "Congo (2011): the first Article 158(3) reference by the CFA, concerning state immunity; it shows that even where foreign relations are engaged, the court must refer the question to the NPCSC instead of deciding finally on its own."
+    ],
+    trap: "List all three conditions; do not omit 'affects the judgment'; and do not write 'after final judgment'."
+  },
+  {
+    id: "s3", cat: "Short Answers", type: "short",
+    q: "Does the HKSAR enjoy 'full autonomy'? Explain with reference to Articles 2, 12, 18 and 19.",
+    model: [
+      "No. Articles 2 and 12: the HKSAR exercises a high degree of autonomy and is a local administrative region directly under the Central People's Government.",
+      "Articles 13 and 14: foreign affairs and defence are the responsibility of the Central Authorities; Article 19(3): courts have no jurisdiction over acts of state.",
+      "Article 18: only Annex III national laws apply locally; in war or emergency the Central Government may order relevant national laws to apply.",
+      "Articles 158 and 159: interpretation belongs to the NPCSC; amendment belongs to the NPC.",
+      "Conclusion: autonomy is 'high' and 'in accordance with the Basic Law'; the Central Authorities retain sovereign powers. Using 'full autonomy' loses marks."
+    ],
+    trap: "Use high degree of autonomy precisely; and acknowledge that 'independent judicial power and final adjudication' (Article 19) are real — do not deny them in order to deny 'full autonomy'."
+  },
+  {
+    id: "s4", cat: "Short Answers", type: "short",
+    q: "Outline the sources of law in Hong Kong and the status of Chinese customary law.",
+    model: [
+      "Article 18(1): the Basic Law + pre-existing laws under Article 8 + SAR legislation; Article 18(2): Annex III national laws.",
+      "Article 8: common law, rules of equity, ordinances, subordinate legislation and customary law continue (except those contravening the Basic Law and subject to amendment by LegCo).",
+      "History: Hong Kong Island ceded 1842, Kowloon ceded 1860, New Territories leased 1898; English law was received from 1843.",
+      "Chinese customary law: applies principally to New Territories land (New Territories Ordinance, Cap 97; Article 40 protects the lawful traditional rights and interests of indigenous inhabitants) — not to the whole of Hong Kong.",
+      "Article 84: courts may refer to other common law precedents; post-1997 foreign precedents are persuasive only."
+    ],
+    trap: "Do not equate customary law with PRC law; and do not say it applies throughout Hong Kong. 'New Territories land + indigenous inhabitants' are the key marking words."
+  }
+];
+
+const CATS = [...new Set(QUESTIONS.map(q => q.cat))];
+const STORE_KEY = "hku-hls-en-best-v1";
+
+const state = {
+  screen: "home",
+  cats: new Set(CATS),
+  shuffle: true,
+  ids: [],
+  i: 0,
+  res: {},
+  chosen: [],
+  revealed: false,
+  startAt: 0,
+  elapsed: 0,
+  timer: null
+};
+
+const app = document.getElementById("app");
+const LETTERS = ["A", "B", "C", "D", "E", "F"];
+const TYPE_LABEL = { single: "Single choice", multi: "Multiple answers", tf: "True / False", short: "Short answer" };
+
+function esc(s) {
+  return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+}
+function byId(id) { return QUESTIONS.find(q => q.id === id); }
+function shuffleArr(a) {
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+function fmtTime(sec) {
+  const m = Math.floor(sec / 60), s = sec % 60;
+  return String(m).padStart(2, "0") + ":" + String(s).padStart(2, "0");
+}
+function best() {
+  try { return JSON.parse(localStorage.getItem(STORE_KEY) || "null"); } catch (e) { return null; }
+}
+function saveBest(pct, correct, total) {
+  const b = best();
+  if (!b || pct > b.pct) {
+    try { localStorage.setItem(STORE_KEY, JSON.stringify({ pct, correct, total, at: Date.now() })); } catch (e) {}
+  }
+}
+
+/* ---------- HOME ---------- */
+function renderHome() {
+  stopTimer();
+  state.screen = "home";
+  const b = best();
+  const trapCount = QUESTIONS.filter(q => q.type !== "short").length;
+  app.innerHTML = `
+    <div class="card home-hero">
+      <div class="kicker">HKU · LLB / Legal System</div>
+      <h1>Hong Kong Legal System<br>Trap-Focused Test</h1>
+      <p class="sub">Built around the places where even strong candidates drop marks: article numbers, who does what, timing, procedure, and paired concepts. Not a memory dump — practice at not losing marks on details.</p>
+      <div class="stats">
+        <div class="stat"><b>${QUESTIONS.length}</b><span>questions (${QUESTIONS.filter(q => q.type === "short").length} short answers)</span></div>
+        <div class="stat"><b>${trapCount}</b><span>objective questions, instant marking</span></div>
+        <div class="stat"><b>${b ? b.pct + "%" : "—"}</b><span>best accuracy</span></div>
+      </div>
+
+      <div class="section-label">Choose topics</div>
+      <div class="chips" id="chips">
+        ${CATS.map(c => `<button class="chip on" data-cat="${esc(c)}">${esc(c)}<small>${QUESTIONS.filter(q => q.cat === c).length}</small></button>`).join("")}
+      </div>
+
+      <div class="row">
+        <label class="switch"><input type="checkbox" id="shuffle" checked> Shuffle question order</label>
+        <span class="sub" id="countHint"></span>
+      </div>
+
+      <div class="btnrow">
+        <button class="btn primary wide" id="startBtn">Start test</button>
+      </div>
+
+      <details class="traps">
+        <summary>Top 10 mark-losing traps (tap to review)</summary>
+        <ol>
+          <li>Art 8 (continuation) vs Art 160 (NPCSC declares laws not adopted) — do not mix their functions.</li>
+          <li>High degree of autonomy ≠ full autonomy; but independent judicial power and final adjudication (Art 19) are real.</li>
+          <li>Art 158(3): three conditions — central-affairs or central-region provision + need to interpret + affects the judgment; timing is before final, non-appealable judgment.</li>
+          <li>The first Art 158(3) reference is Congo (2011), not the 1999 right-of-abode interpretation (requested by the State Council).</li>
+          <li>Art 158(3)'s 'judgments previously rendered shall not be affected' coexists with Lau Kong Yung retrospectivity — do not write 'prospective only'.</li>
+          <li>Art 159 amendment: 2/3 HK NPC deputies + 2/3 LegCo + CE consent; LegCo cannot amend on its own.</li>
+          <li>Art 74: members cannot introduce bills on public expenditure/political structure/operation of government; government-policy bills need the CE's written consent.</li>
+          <li>Art 89: 3-judge tribunal appointed by the CJ for ordinary judges; 5-judge tribunal appointed by the CE for the CJ. Art 90 adds LegCo endorsement.</li>
+          <li>Jury: CFI 7 or 9; coroner 5; majority verdicts allowed; no prosecution appeal against acquittal (but sentence review is possible).</li>
+          <li>Post-1997 UK Privy Council/UKSC precedents are persuasive only (Art 84 'may refer'); shared common law ≠ binding authority.</li>
+        </ol>
+      </details>
+    </div>
+  `;
+
+  const chips = [...document.querySelectorAll("#chips .chip")];
+  const hint = document.getElementById("countHint");
+  const update = () => {
+    chips.forEach(c => c.classList.toggle("on", state.cats.has(c.dataset.cat)));
+    const n = QUESTIONS.filter(q => state.cats.has(q.cat)).length;
+    hint.textContent = n ? n + " selected" : "Select at least one topic";
+    document.getElementById("startBtn").disabled = n === 0;
+  };
+  chips.forEach(c => c.addEventListener("click", () => {
+    const cat = c.dataset.cat;
+    if (state.cats.has(cat)) state.cats.delete(cat); else state.cats.add(cat);
+    update();
+  }));
+  document.getElementById("shuffle").addEventListener("change", e => { state.shuffle = e.target.checked; });
+  document.getElementById("startBtn").addEventListener("click", () => startQuiz());
+  update();
+}
+
+function startQuiz(onlyIds) {
+  let ids;
+  if (onlyIds && onlyIds.length) {
+    ids = onlyIds.slice();
+  } else {
+    ids = QUESTIONS.filter(q => state.cats.has(q.cat)).map(q => q.id);
+    if (state.shuffle) ids = shuffleArr(ids);
+  }
+  state.ids = ids;
+  state.i = 0;
+  state.res = {};
+  state.chosen = [];
+  state.revealed = false;
+  state.startAt = Date.now();
+  state.elapsed = 0;
+  startTimer();
+  renderQuiz();
+}
+
+/* ---------- TIMER ---------- */
+function startTimer() {
+  stopTimer();
+  state.timer = setInterval(() => {
+    state.elapsed = Math.floor((Date.now() - state.startAt) / 1000);
+    const el = document.getElementById("clock");
+    if (el) el.textContent = fmtTime(state.elapsed);
+  }, 1000);
+}
+function stopTimer() { if (state.timer) { clearInterval(state.timer); state.timer = null; } }
+
+/* ---------- QUIZ ---------- */
+function renderQuiz() {
+  state.screen = "quiz";
+  const q = byId(state.ids[state.i]);
+  const prev = state.res[q.id];
+  state.chosen = prev ? prev.chosen.slice() : [];
+  state.revealed = !!prev;
+
+  const total = state.ids.length;
+  const answered = Object.keys(state.res).length;
+  const pct = total ? Math.round(answered / total * 100) : 0;
+
+  let body = "";
+  if (q.type === "short") {
+    body = `
+      <textarea id="shortInput" placeholder="Jot down your key points (bullet points are fine)"></textarea>
+      <div class="btnrow">
+        <button class="btn primary" id="revealBtn">Show model answer</button>
+      </div>
+      <div id="modelBox"></div>
+    `;
+  } else {
+    body = `
+      <div class="opts" id="opts">
+        ${q.opts.map((o, idx) => `<button class="opt" data-i="${idx}"><span class="letter">${q.type === "tf" ? (idx === 0 ? "T" : "F") : LETTERS[idx]}</span><span>${esc(o)}</span></button>`).join("")}
+      </div>
+      <div class="btnrow">
+        <button class="btn primary" id="confirmBtn" ${state.revealed ? "disabled" : ""}>Submit answer</button>
+        <button class="btn ghost" id="skipBtn">Don't know — show answer</button>
+      </div>
+      <div id="explainBox"></div>
+    `;
+  }
+
+  app.innerHTML = `
+    <div class="card">
+      <div class="qhead">
+        <span>Question ${state.i + 1} / ${total}</span>
+        <span>⏱ <span id="clock">${fmtTime(state.elapsed)}</span> · answered ${answered}/${total}</span>
+      </div>
+      <div class="bar"><i style="width:${pct}%"></i></div>
+      <div class="qmeta">
+        <span class="pill">${esc(q.cat)}</span>
+        <span class="pill">${TYPE_LABEL[q.type]}</span>
+        <span class="pill trap">High-frequency trap</span>
+      </div>
+      <p class="qtext">${esc(q.q)}</p>
+      ${q.type === "multi" ? '<p class="hint">Multiple answers: select all correct options. Full credit only if the set is exactly right.</p>' : ""}
+      ${body}
+    </div>
+  `;
+
+  if (q.type === "short") {
+    if (prev) {
+      document.getElementById("shortInput").value = prev.text || "";
+      showModel(q, prev);
+    }
+    document.getElementById("revealBtn").addEventListener("click", () => {
+      const text = document.getElementById("shortInput").value;
+      state.res[q.id] = { chosen: [], correct: null, text, revealed: true };
+      showModel(q, state.res[q.id]);
+      renderProgressOnly();
+    });
+  } else {
+    const optsEl = document.getElementById("opts");
+    if (q.type === "multi") {
+      optsEl.querySelectorAll(".opt").forEach(b => {
+        b.addEventListener("click", () => {
+          if (state.revealed) return;
+          const i = +b.dataset.i;
+          if (state.chosen.includes(i)) state.chosen = state.chosen.filter(x => x !== i);
+          else state.chosen.push(i);
+          optsEl.querySelectorAll(".opt").forEach(x => x.classList.toggle("sel", state.chosen.includes(+x.dataset.i)));
+        });
+      });
+    } else {
+      optsEl.querySelectorAll(".opt").forEach(b => {
+        b.addEventListener("click", () => {
+          if (state.revealed) return;
+          state.chosen = [+b.dataset.i];
+          optsEl.querySelectorAll(".opt").forEach(x => x.classList.toggle("sel", state.chosen.includes(+x.dataset.i)));
+        });
+      });
+    }
+    if (state.revealed) paintAnswer(q);
+    document.getElementById("confirmBtn").addEventListener("click", () => {
+      if (!state.chosen.length) return;
+      submitAnswer(q);
+    });
+    document.getElementById("skipBtn").addEventListener("click", () => {
+      state.chosen = [];
+      submitAnswer(q, true);
+    });
+  }
+}
+
+function correctSet(q) {
+  return q.type === "multi" ? q.answer.slice().sort() : [q.answer];
+}
+function submitAnswer(q, skipped) {
+  let ok;
+  if (skipped) ok = false;
+  else if (q.type === "multi") {
+    const a = state.chosen.slice().sort(), b = q.answer.slice().sort();
+    ok = a.length === b.length && a.every((v, i) => v === b[i]);
+  } else {
+    ok = state.chosen[0] === q.answer;
+  }
+  state.res[q.id] = { chosen: state.chosen.slice(), correct: ok };
+  state.revealed = true;
+  paintAnswer(q);
+  const cb = document.getElementById("confirmBtn");
+  if (cb) cb.disabled = true;
+  const sb = document.getElementById("skipBtn");
+  if (sb) sb.hidden = true;
+  renderProgressOnly();
+}
+function paintAnswer(q) {
+  const r = state.res[q.id];
+  const optsEl = document.getElementById("opts");
+  if (!optsEl) return;
+  const cs = correctSet(q);
+  optsEl.querySelectorAll(".opt").forEach(b => {
+    const i = +b.dataset.i;
+    b.disabled = true;
+    b.classList.remove("sel");
+    if (cs.includes(i)) b.classList.add("correct");
+    if (r && r.chosen.includes(i) && !cs.includes(i)) b.classList.add("wrong");
+    if (r && r.chosen.includes(i) && cs.includes(i)) b.classList.add("correct");
+  });
+  const box = document.getElementById("explainBox");
+  if (!box) return;
+  const ok = r && r.correct;
+  const ansTxt = q.type === "tf"
+    ? cs.map(i => q.opts[i]).join("　")
+    : q.type === "multi"
+      ? cs.map(i => LETTERS[i] + ". " + q.opts[i]).join("　")
+      : LETTERS[cs[0]] + ". " + q.opts[cs[0]];
+  box.innerHTML = `
+    <div class="explain">
+      <div class="verdict ${ok ? "good" : "bad"}">${ok ? "✓ Correct" : (r && r.chosen.length ? "✗ Incorrect" : "○ Answer shown")}</div>
+      <div class="ansline"><b>Correct answer: </b>${esc(ansTxt)}</div>
+      <div class="lab">Explanation</div>
+      <p>${esc(q.exp)}</p>
+      <div class="trapbox"><b>Trap: </b>${esc(q.trap)}</div>
+    </div>
+    <div class="btnrow">
+      <button class="btn primary wide" id="nextBtn">${state.i + 1 < state.ids.length ? "Next question →" : "See results"}</button>
+    </div>
+  `;
+  document.getElementById("nextBtn").addEventListener("click", nextQuestion);
+}
+function showModel(q, rec) {
+  const box = document.getElementById("modelBox");
+  if (!box) return;
+  box.innerHTML = `
+    <div class="explain model">
+      <div class="lab">Model answer — key points</div>
+      <ul>${q.model.map(m => `<li>${esc(m)}</li>`).join("")}</ul>
+      <div class="trapbox"><b>Trap: </b>${esc(q.trap)}</div>
+      <div class="lab">Self-assessment (short answers are not auto-marked)</div>
+      <div class="btnrow">
+        <button class="btn ghost" id="selfOk">I covered this</button>
+        <button class="btn ghost" id="selfNo">I missed this</button>
+      </div>
+    </div>
+  `;
+  const rv = document.getElementById("revealBtn");
+  if (rv) rv.disabled = true;
+  document.getElementById("selfOk").addEventListener("click", () => {
+    state.res[q.id].correct = true;
+    state.res[q.id].self = true;
+    renderProgressOnly();
+    finishInQuiz();
+  });
+  document.getElementById("selfNo").addEventListener("click", () => {
+    state.res[q.id].correct = false;
+    state.res[q.id].self = true;
+    renderProgressOnly();
+    finishInQuiz();
+  });
+}
+function finishInQuiz() {
+  const box = document.getElementById("modelBox");
+  if (!box) return;
+  box.insertAdjacentHTML("beforeend", `
+    <div class="btnrow">
+      <button class="btn primary wide" id="nextBtn2">${state.i + 1 < state.ids.length ? "Next question →" : "See results"}</button>
+    </div>
+  `);
+  document.getElementById("nextBtn2").addEventListener("click", nextQuestion);
+}
+function renderProgressOnly() {
+  const total = state.ids.length;
+  const answered = Object.keys(state.res).length;
+  const el = document.querySelector(".qhead span:last-child");
+  if (el) el.innerHTML = `⏱ <span id="clock">${fmtTime(state.elapsed)}</span> · answered ${answered}/${total}`;
+  const bar = document.querySelector(".bar i");
+  if (bar) bar.style.width = Math.round(answered / total * 100) + "%";
+}
+function nextQuestion() {
+  if (state.i + 1 < state.ids.length) {
+    state.i++;
+    state.chosen = [];
+    state.revealed = false;
+    renderQuiz();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  } else {
+    renderResult();
+  }
+}
+
+/* ---------- RESULT ---------- */
+function renderResult() {
+  stopTimer();
+  state.screen = "result";
+  const total = state.ids.length;
+  let correct = 0, wrongIds = [], skippedShort = 0;
+  state.ids.forEach(id => {
+    const r = state.res[id];
+    const q = byId(id);
+    if (r && r.correct === true) correct++;
+    else if (r && r.correct === false) wrongIds.push(id);
+    else if (!r) { wrongIds.push(id); }
+    if (q.type === "short" && (!r || r.correct === null)) skippedShort++;
+  });
+  const answered = state.ids.filter(id => state.res[id]).length;
+  const pct = total ? Math.round(correct / total * 100) : 0;
+  saveBest(pct, correct, total);
+
+  const band = pct >= 90 ? "Details are solid — now work on essay structure." : pct >= 75 ? "Framework is fine; losses are mostly article numbers and who-does-what." : pct >= 60 ? "Concepts are there, but trap accuracy needs work — retry the wrong ones." : "Build a three-column table (Article / actor / procedure) and redo the set.";
+
+  app.innerHTML = `
+    <div class="card">
+      <div class="kicker">Result</div>
+      <div class="score">${pct}<small>%</small></div>
+      <p class="sub">${correct} / ${total} correct · time ${fmtTime(state.elapsed)} · answered ${answered}${skippedShort ? " · short answers not self-marked: " + skippedShort : ""}</p>
+      <p>${band}</p>
+      ${wrongIds.length ? `
+        <div class="section-label">Review (${wrongIds.length})</div>
+        <div class="review">
+          ${wrongIds.map(id => {
+            const q = byId(id);
+            let ansTxt = "";
+            if (q.type === "short") ansTxt = "Key point: " + q.model[0];
+            else if (q.type === "tf") ansTxt = "Correct answer: " + q.opts[q.answer];
+            else if (q.type === "multi") ansTxt = "Correct answer: " + q.answer.map(i => LETTERS[i]).join(", ");
+            else ansTxt = "Correct answer: " + LETTERS[q.answer] + ". " + q.opts[q.answer];
+            return `<div class="ritem">
+              <div class="rq">${esc(q.q)}</div>
+              <div class="re">${esc(ansTxt)}</div>
+              <div class="re" style="color:#8a641f">Trap: ${esc(q.trap)}</div>
+            </div>`;
+          }).join("")}
+        </div>
+      ` : `<p class="sub" style="margin-top:12px">All correct — no wrong answers. 🎉</p>`}
+      <div class="btnrow">
+        ${wrongIds.length ? `<button class="btn primary" id="retryWrong">Retry wrong ones (${wrongIds.length})</button>` : ""}
+        <button class="btn ghost" id="againBtn">Start again</button>
+        <button class="btn ghost" id="homeBtn">Back to topics</button>
+      </div>
+    </div>
+  `;
+  const rw = document.getElementById("retryWrong");
+  if (rw) rw.addEventListener("click", () => startQuiz(wrongIds));
+  document.getElementById("againBtn").addEventListener("click", () => startQuiz());
+  document.getElementById("homeBtn").addEventListener("click", renderHome);
+}
+
+renderHome();
+
+</script>
+</body>
+</html>
