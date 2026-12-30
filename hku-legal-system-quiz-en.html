@@ -108,11 +108,16 @@
 const QUESTIONS = [
   /* ---------- A. Constitutional & History ---------- */
   {
-    id: "q1", cat: "Constitutional & History", type: "tf",
-    q: "The New Territories were ceded to Britain under the Treaty of Nanking.",
-    opts: ["True", "False"], answer: 1,
-    exp: "Hong Kong Island was ceded in 1842 by the Treaty of Nanking; the Kowloon Peninsula (south of Boundary Street) and Stonecutters Island were ceded in 1860 by the Convention of Peking; the New Territories and over 200 islands were leased for 99 years in 1898 under the Convention for the Extension of Hong Kong Territory, expiring on 30 June 1997.",
-    trap: "Cession vs lease is a classic scoring trap. Note also that Chinese customary law is preserved for New Territories land under the New Territories Ordinance (Cap 97) — often forgotten."
+    id: "q1", cat: "Constitutional & History", type: "single",
+    q: "Which of the following pairings of territory and treaty/arrangement is correct?",
+    opts: [
+      "Hong Kong Island — Convention of Peking 1860",
+      "Kowloon peninsula — Treaty of Nanking 1842",
+      "New Territories and outlying islands — Convention of Peking 1898, under a 99-year lease",
+      "New Territories — ceded to Britain in perpetuity by the Treaty of Nanking"
+    ], answer: 2,
+    exp: "Treaty of Nanking (signed 1842, ratified 1843) ceded Hong Kong Island to Britain in perpetuity; the Convention of Peking 1860 ceded the Kowloon peninsula in perpetuity; the Convention of Peking 1898 leased the New Territories and outlying islands for 99 years (expiring 30 June 1997).",
+    trap: "Three different instruments: 1842 Hong Kong Island, 1860 Kowloon, 1898 New Territories lease."
   },
   {
     id: "q2", cat: "Constitutional & History", type: "single",
@@ -129,37 +134,42 @@ const QUESTIONS = [
     trap: "Full autonomy is the wrong phrase. But independent judicial power and final adjudication are genuinely conferred by Article 19 — do not mark them wrong just because they sound strong."
   },
   {
-    id: "q4", cat: "Constitutional & History", type: "multi",
-    q: "Which of the following are correct about Article 18 of the Basic Law?",
+    id: "q4", cat: "Constitutional & History", type: "single",
+    q: "Which of the following statements about Article 18 of the Basic Law is NOT correct?",
     opts: [
       "National laws may be applied in Hong Kong only if listed in Annex III",
       "Annex III laws are applied locally by promulgation or legislation by the Region",
       "Annex III is confined to defence, foreign affairs and matters outside the limits of the Region's autonomy",
       "The Central People's Government may order the application of relevant national laws in a state of war or emergency",
       "All national laws apply automatically in Hong Kong"
-    ], answer: [0, 1, 2, 3],
-    exp: "Article 18(2): national laws shall not be applied except those listed in Annex III; 18(3): Annex III laws are applied by promulgation or local legislation and are confined to defence, foreign affairs and matters outside autonomy; 18(4): in a state of war or turmoil/emergency endangering national unity or security, the Central People's Government may issue an order applying relevant national laws.",
+    ], answer: 4,
+    exp: "Article 18(2): national laws shall not be applied except those listed in Annex III; 18(3): Annex III laws are applied by promulgation or local legislation and are confined to defence, foreign affairs and matters outside autonomy; 18(4): in a state of war or turmoil/emergency, the Central People's Government may order the application of relevant national laws. National laws do not apply automatically.",
     trap: "Under 18(4) the actor is the Central People's Government, not the NPCSC; adding to or deleting from Annex III is for the NPCSC (after consulting the Basic Law Committee and the SAR Government)."
   },
   {
-    id: "q5", cat: "Constitutional & History", type: "multi",
-    q: "Which of the following are correct about the amendment procedure in Article 159?",
+    id: "q5", cat: "Constitutional & History", type: "single",
+    q: "Which of the following statements about the amendment procedure in Article 159 is NOT correct?",
     opts: [
       "The power of amendment is vested in the National People's Congress",
       "Amendment bills may be proposed by the NPCSC, the State Council or the HKSAR",
       "An amendment bill from the HKSAR requires the consent of two-thirds of the deputies from the Region, two-thirds of all LegCo members, and the Chief Executive",
       "LegCo may amend the Basic Law on its own by a two-thirds majority",
       "No amendment may contravene the established basic policies of the PRC regarding Hong Kong"
-    ], answer: [0, 1, 2, 4],
-    exp: "Article 159: amendment power belongs to the NPC; bills may be proposed by the NPCSC, the State Council and the HKSAR; a HKSAR bill needs 2/3 of the Region's NPC deputies, 2/3 of all LegCo members and the CE's consent, then is submitted through the Region's NPC delegation; the Basic Law Committee studies it first; no amendment may contravene the established basic policies.",
+    ], answer: 3,
+    exp: "Article 159: amendment power belongs to the NPC; bills may be proposed by the NPCSC, the State Council and the HKSAR; a HKSAR bill needs 2/3 of the Region's NPC deputies, 2/3 of all LegCo members and the CE's consent; no amendment may contravene the established basic policies. LegCo has no power to amend the Basic Law on its own.",
     trap: "Don't confuse Article 159 (amendment) with Article 158 (interpretation); and it is two-thirds of the Hong Kong NPC deputies, not of all NPC deputies."
   },
   {
-    id: "q6", cat: "Constitutional & History", type: "tf",
-    q: "Article 160 provides that pre-1997 laws which contravene the Basic Law are declared not to be adopted by the HKSAR Legislative Council.",
-    opts: ["True", "False"], answer: 1,
-    exp: "Article 160: pre-existing laws are adopted except those which the NPCSC declares to be in contravention of the Basic Law; laws later found to contravene are amended or cease to have force under the Basic Law's procedures. LegCo's role comes later, through amendment under Article 8.",
-    trap: "Who makes the non-adoption declaration is a frequent detail question: the NPCSC, not LegCo or the SAR Government."
+    id: "q6", cat: "Constitutional & History", type: "single",
+    q: "Under Article 160 of the Basic Law, pre-1997 laws which contravene the Basic Law are:",
+    opts: [
+      "Automatically repealed by the HKSAR Legislative Council",
+      "Declared not to be adopted by the NPCSC",
+      "Amended by the Central People's Government",
+      "Void because they were never validly enacted"
+    ], answer: 1,
+    exp: "Article 160: upon the establishment of the HKSAR, the laws previously in force shall be adopted except those which the NPCSC declares to be in contravention of the Basic Law; if any such laws are later discovered, they shall be amended or cease to have force in accordance with the prescribed procedure.",
+    trap: "The declaring body is the NPCSC, not the HKSAR Legislative Council."
   },
 
   /* ---------- B. Sources of Law ---------- */
@@ -171,24 +181,29 @@ const QUESTIONS = [
     trap: "The PRC Constitution applies to Hong Kong as the national constitution, but the local sources-of-law list is governed by Article 18. Do not write that all mainland laws apply, or that the Constitution has no application at all."
   },
   {
-    id: "q8", cat: "Sources of Law", type: "multi",
-    q: "Which of the following are correct about the position of common law and equity in Hong Kong?",
+    id: "q8", cat: "Sources of Law", type: "single",
+    q: "Which of the following statements about common law and equity in Hong Kong is NOT correct?",
     opts: [
       "Where common law and equity conflict, equity prevails",
       "Equitable remedies (e.g. injunction, specific performance) are discretionary",
       "Hong Kong courts may refer to precedents of other common law jurisdictions",
       "Decisions of the UK Supreme Court are binding on Hong Kong courts",
       "Equity follows the law"
-    ], answer: [0, 1, 2, 4],
-    exp: "Article 8 maintains the common law and rules of equity; equity prevails, its remedies are discretionary and subject to the maxims; Article 84: courts apply the laws applicable under Article 18 and 'may refer to precedents of other common law jurisdictions'.",
+    ], answer: 3,
+    exp: "Article 8 maintains the common law and rules of equity; equity prevails, its remedies are discretionary and subject to the maxims; Article 84: courts apply the laws applicable under Article 18 and may refer to precedents of other common law jurisdictions. Post-1997 UK Supreme Court decisions are persuasive only.",
     trap: "Article 84 says may refer, not must. After 1997, Privy Council and UK Supreme Court decisions are persuasive only — a shared common law heritage does not make them binding."
   },
   {
-    id: "q9", cat: "Sources of Law", type: "tf",
-    q: "An 'Ordinance' in Hong Kong may be enacted either by the Legislative Council or by the Chief Executive in Council.",
-    opts: ["True", "False"], answer: 1,
-    exp: "Ordinances are enacted by LegCo (Article 73(1)). The Chief Executive in Council, secretaries or statutory bodies make subordinate legislation (regulations, rules, by-laws) under an enabling Ordinance; Article 56 requires the CE to consult the Executive Council before making subordinate legislation.",
-    trap: "The CE in Council is a subordinate-law-making body, not the legislature; subordinate legislation cannot exceed the powers conferred by the parent Ordinance."
+    id: "q9", cat: "Sources of Law", type: "single",
+    q: "In Hong Kong, an 'Ordinance' (primary legislation) may be enacted by:",
+    opts: [
+      "The Legislative Council",
+      "The Chief Executive in Council",
+      "The Department of Justice",
+      "A magistrate"
+    ], answer: 0,
+    exp: "Primary legislation (ordinances) is enacted by the Legislative Council under Article 73(1) of the Basic Law. The Chief Executive in Council makes subsidiary legislation; the Department of Justice drafts bills; magistrates exercise judicial power.",
+    trap: "'Ordinance' is not made by the Chief Executive in Council — that body makes subsidiary legislation (e.g. regulations, orders)."
   },
   {
     id: "q10", cat: "Sources of Law", type: "single",
@@ -203,18 +218,28 @@ const QUESTIONS = [
     trap: "'LegCo can only reject, never amend' is wrong (it depends on the parent Ordinance); 'courts cannot review' is also wrong."
   },
   {
-    id: "q11", cat: "Sources of Law", type: "tf",
-    q: "Article 9 of the Basic Law provides: 'In addition to the Chinese language, English may also be used as an official language by the executive authorities, legislature and judiciary of the HKSAR.'",
-    opts: ["True", "False"], answer: 0,
-    exp: "That is the actual wording of Article 9. Separately, the equal authenticity of the Chinese and English texts of bilingual legislation comes from the Official Languages Ordinance (Cap 5); courts interpret both texts together.",
-    trap: "Two common errors: (1) saying Chinese is the only official language; (2) saying Article 9 itself makes both texts equally authentic. Article 9 only says English 'may also be used'."
+    id: "q11", cat: "Sources of Law", type: "single",
+    q: "Which Article of the Basic Law provides that, in addition to Chinese, English may also be used as an official language by the executive authorities, legislature and judiciary of the HKSAR?",
+    opts: [
+      "Article 8",
+      "Article 9",
+      "Article 18",
+      "Article 28"
+    ], answer: 1,
+    exp: "Article 9 of the Basic Law: in addition to the Chinese language, English may also be used as an official language by the executive authorities, legislature and judiciary. Section 3(1) of the Official Languages Ordinance (Cap 5) declares English and Chinese to be the official languages and s 3(2) gives them equal status.",
+    trap: "Article 8 is about continuation of laws; Article 18 about laws in force; Article 28 about personal freedom."
   },
   {
-    id: "q12", cat: "Sources of Law", type: "tf",
-    q: "Under Article 158(4), the NPCSC must consult the Committee for the Basic Law of the HKSAR before giving an interpretation of the Basic Law.",
-    opts: ["True", "False"], answer: 0,
-    exp: "Article 158(4): the NPCSC shall consult its Committee for the Basic Law of the HKSAR before giving an interpretation. The Committee includes members from the mainland and from Hong Kong.",
-    trap: "Often misstated as consulting LegCo or the SAR Government; the body is the Basic Law Committee."
+    id: "q12", cat: "Sources of Law", type: "single",
+    q: "Under Article 158(4), before the NPCSC gives an interpretation of the Basic Law, it must consult:",
+    opts: [
+      "The HKSAR Government",
+      "The Committee for the Basic Law of the HKSAR",
+      "The Court of Final Appeal",
+      "The Legislative Council"
+    ], answer: 1,
+    exp: "Article 158(4): the NPCSC shall consult the Committee for the Basic Law of the HKSAR before giving an interpretation of the Basic Law.",
+    trap: "The Committee for the Basic Law is the consulted body; the CFA is not, and the NPCSC is not bound to follow the CFA's views."
   },
 
   /* ---------- C. Precedent ---------- */
@@ -231,11 +256,16 @@ const QUESTIONS = [
     trap: "High scorers often treat everything a judge says as ratio; also note that where there are multiple judgments, the ratio must be distilled from the majority."
   },
   {
-    id: "q14", cat: "Precedent", type: "tf",
-    q: "'Distinguishing' means that a higher court overrules an earlier decision of a lower court.",
-    opts: ["True", "False"], answer: 1,
-    exp: "Distinguishing is identifying a material difference in fact between the present case and the earlier precedent, so its ratio does not apply. Overruling is a later court holding an earlier principle wrong; reversing is an appellate court changing the decision in the same case; per incuriam is ignoring a relevant statute or binding precedent.",
-    trap: "Overrule / reverse / distinguish / per incuriam come up every year; be able to give one example of each."
+    id: "q14", cat: "Precedent", type: "single",
+    q: "Which of the following correctly describes 'distinguishing'?",
+    opts: [
+      "A higher court holds that the legal principle in an earlier case was wrong",
+      "A court declines to follow an earlier precedent because the material facts of the present case differ",
+      "A court refuses to follow a decision given per incuriam",
+      "An appellate court changes the outcome of the same case on appeal"
+    ], answer: 1,
+    exp: "Distinguishing: the court treats an earlier precedent as inapplicable because the material facts of the present case differ. Overruling: a later court with the power to do so declares the earlier legal principle wrong. Reversing: an appellate court changes the outcome of the same case. Per incuriam: a decision given in ignorance or forgetfulness of binding authority.",
+    trap: "Distinguishing avoids the precedent without disapproving it; overruling is disapproval by a court with the power to overrule."
   },
   {
     id: "q15", cat: "Precedent", type: "single",
@@ -250,24 +280,29 @@ const QUESTIONS = [
     trap: "Do not apply the CFA rule to the Court of Appeal: the CA is bound by its own decisions, subject only to the Young v Bristol Aeroplane exceptions."
   },
   {
-    id: "q16", cat: "Precedent", type: "multi",
-    q: "The Hong Kong Court of Appeal may depart from its own earlier decisions in which of the following situations?",
+    id: "q16", cat: "Precedent", type: "single",
+    q: "Which of the following is NOT a ground on which the Hong Kong Court of Appeal may depart from its own earlier decision?",
     opts: [
       "There are two conflicting CA decisions and it must choose between them",
-      "The earlier decision was per incuriam (a relevant statute or binding precedent was overlooked)",
-      "The earlier decision has been impliedly overruled by a later CFA decision",
+      "The earlier decision was given per incuriam (a relevant statute or binding precedent was overlooked)",
+      "The earlier decision cannot stand with a later decision of a higher court",
       "The judge personally disagrees with the conclusion",
-      "The earlier decision was made on an earlier date"
-    ], answer: [0, 1, 2],
-    exp: "Young v Bristol Aeroplane exceptions: conflicting decisions; per incuriam; and impliedly overruled by a superior court (here, the CFA). The CA cannot refuse to follow its own decision merely because it thinks it is wrong.",
-    trap: "'Earlier' and 'disagreement' are not grounds; and the Hong Kong CA is bound by CFA decisions and cannot decline to follow them."
+      "The earlier decision is plainly wrong"
+    ], answer: 3,
+    exp: "Young v Bristol Aeroplane exceptions: conflicting decisions; per incuriam; and a decision that cannot stand with a later decision of a higher court. Cheung Lai Wah confirmed the rule continues in Hong Kong; Solicitor (24/07) v Law Society confirmed the Court of Appeal may depart where satisfied the earlier decision is plainly wrong. Personal disagreement is never a ground.",
+    trap: "'Earlier date' and 'personal disagreement' are not grounds; and the Hong Kong CA is bound by CFA decisions and cannot decline to follow them."
   },
   {
-    id: "q17", cat: "Precedent", type: "tf",
-    q: "After 1997, Hong Kong courts remain bound by precedents of the Privy Council.",
-    opts: ["True", "False"], answer: 1,
-    exp: "Article 82 vests the power of final adjudication in the CFA. Pre-1997 Privy Council decisions, UK Supreme Court decisions and other common law precedents are persuasive only (Article 84: 'may refer').",
-    trap: "A shared common law heritage does not equal binding authority; this is the classic error of treating common law as one unified body of English law."
+    id: "q17", cat: "Precedent", type: "single",
+    q: "After 1 July 1997, which of the following remains binding on Hong Kong courts?",
+    opts: [
+      "Decisions of the Privy Council handed down after 1 July 1997",
+      "Pre-1997 Privy Council decisions on appeal from Hong Kong, unless they contravene the Basic Law or have been amended by legislation",
+      "Decisions of the House of Lords",
+      "Decisions of the UK Supreme Court"
+    ], answer: 1,
+    exp: "Solicitor (24/07) v Law Society of Hong Kong [2008] 2 HKLRD 576: pre-1997 Privy Council decisions on appeal from Hong Kong continue to bind Hong Kong courts by effect of Articles 8 and 18, unless they contravene the Basic Law or have been amended by legislation. Privy Council decisions made after 1 July 1997 are not binding; nor are House of Lords or UK Supreme Court decisions (Article 84: may refer).",
+    trap: "Note the distinction between pre-1997 PC decisions on appeal from Hong Kong (binding), other PC decisions (persuasive), and post-1997 PC/UKSC decisions (persuasive only)."
   },
 
   /* ---------- D. Courts & Judiciary ---------- */
@@ -284,22 +319,27 @@ const QUESTIONS = [
     trap: "The District Court and Magistrates' Courts have no juries; civil defamation/malicious prosecution cases may elect a jury; 'must be unanimous' is a common error."
   },
   {
-    id: "q19", cat: "Courts & Judiciary", type: "tf",
-    q: "Under Article 63, the Department of Justice of the HKSAR controls criminal prosecutions, free from any interference.",
-    opts: ["True", "False"], answer: 0,
-    exp: "Article 63: the Department of Justice shall control criminal prosecutions, free from any interference. Prosecutions are handled by the DoJ (Prosecutions Division), not decided by the CE or the Executive Council in individual cases.",
-    trap: "The Secretary for Justice is not the head of the judiciary (that is the Chief Justice); do not conflate prosecutorial independence (Art 63) with judicial independence (Art 85)."
+    id: "q19", cat: "Courts & Judiciary", type: "single",
+    q: "Under Article 63 of the Basic Law, criminal prosecutions in the HKSAR are controlled by:",
+    opts: [
+      "The Department of Justice, free from any interference",
+      "The Chief Executive",
+      "The Legislative Council",
+      "The NPCSC"
+    ], answer: 0,
+    exp: "Article 63: the Department of Justice of the HKSAR shall control criminal prosecutions, free from any interference.",
+    trap: "The Secretary for Justice decides whether to prosecute (Article 63); the CE and LegCo do not direct prosecutions."
   },
   {
-    id: "q20", cat: "Courts & Judiciary", type: "multi",
-    q: "Which of the following are correct about the appointment and removal of judges (Articles 88–90)?",
+    id: "q20", cat: "Courts & Judiciary", type: "single",
+    q: "Which of the following statements about the appointment and removal of judges (Articles 88–90) is NOT correct?",
     opts: [
       "Judges are appointed by the Chief Executive on the recommendation of an independent commission (the Judicial Officers Recommendation Commission)",
       "A judge may be removed only for inability to discharge duties or for misbehaviour",
       "For the removal of a judge other than the Chief Justice, the CE acts on the recommendation of a tribunal of not fewer than 3 local judges appointed by the Chief Justice",
       "The Chief Justice and the Chief Judge of the High Court must be Chinese citizens and permanent residents with no right of abode in any foreign country",
       "CFA judges are appointed by the CE alone, without LegCo endorsement"
-    ], answer: [0, 1, 2, 3],
+    ], answer: 4,
     exp: "Article 88: appointment by the CE on the recommendation of an independent commission; Article 89: removal only for inability or misbehaviour — for ordinary judges, a tribunal of not fewer than 3 local judges appointed by the CJ; for the CJ himself, a tribunal of not fewer than 5 local judges appointed by the CE; Article 90: appointment/removal of CFA judges and the Chief Judge of the High Court requires LegCo endorsement and reporting to the NPCSC for the record.",
     trap: "The two Article 89 tribunals (3 judges appointed by the CJ / 5 judges appointed by the CE) are easy to mix up; the Article 90 extra requirements apply only to CFA judges and the Chief Judge of the High Court, not to all judges."
   },
@@ -311,39 +351,54 @@ const QUESTIONS = [
     trap: "Judicial independence → Art 85; power of final adjudication → Art 82; independent judicial power → Art 19(1). Do not swap them."
   },
   {
-    id: "q22", cat: "Courts & Judiciary", type: "tf",
-    q: "Under Article 19(3), Hong Kong courts have no jurisdiction over acts of state such as defence and foreign affairs; where a question of fact on such matters arises, the court must obtain a certificate from the Chief Executive, which is binding on the courts.",
-    opts: ["True", "False"], answer: 0,
-    exp: "Article 19(3): courts have no jurisdiction over acts of state such as defence and foreign affairs; they must obtain a CE certificate on questions of fact, which binds the court; before issuing it, the CE must obtain a certifying document from the Central People's Government.",
-    trap: "High scorers omit the last point (the CE must first obtain a CPG certifying document); others wrongly assume courts decide for themselves whether something is an act of state."
+    id: "q22", cat: "Courts & Judiciary", type: "single",
+    q: "Under Article 19(3), where a question of fact concerning an act of state (such as defence or foreign affairs) arises in proceedings, the court must obtain a certificate from:",
+    opts: [
+      "The Chief Executive",
+      "The NPCSC",
+      "The Court of Final Appeal",
+      "The Secretary for Justice"
+    ], answer: 0,
+    exp: "Article 19(3): Hong Kong courts have no jurisdiction over acts of state such as defence and foreign affairs; where a question of fact concerning such matters arises, the court must obtain a certificate from the Chief Executive, which is binding on the court.",
+    trap: "The certifying authority is the Chief Executive, not the NPCSC or the Secretary for Justice."
   },
   {
-    id: "q23", cat: "Courts & Judiciary", type: "tf",
-    q: "Article 19(2) provides that the jurisdiction of Hong Kong courts is subject to the restrictions previously in force under the legal system and principles of Hong Kong.",
-    opts: ["True", "False"], answer: 0,
-    exp: "Article 19(2): the courts have jurisdiction over all cases in the Region, but the restrictions on jurisdiction imposed by the legal system and principles previously in force are maintained; Article 19(3) separately states the absolute bar on acts of state.",
-    trap: "19(2) preserves pre-existing jurisdictional limits; 19(3) is the acts-of-state bar. They operate at different levels and are not interchangeable."
+    id: "q23", cat: "Courts & Judiciary", type: "single",
+    q: "Article 19(2) provides that the jurisdiction of Hong Kong courts is subject to:",
+    opts: [
+      "The restrictions previously in force under the legal system and principles of Hong Kong",
+      "The prior approval of the NPCSC in every case",
+      "The discretion of the Chief Executive",
+      "Only Article 158 of the Basic Law"
+    ], answer: 0,
+    exp: "Article 19(2): the jurisdiction of the courts of the HKSAR shall be subject to the restrictions previously in force under the legal system and principles of Hong Kong.",
+    trap: "Article 19(2) is about pre-existing restrictions on jurisdiction; Article 19(3) separately excludes acts of state."
   },
   {
-    id: "q24", cat: "Courts & Judiciary", type: "tf",
-    q: "Neither the District Court nor the Magistrates' Courts sit with a jury in criminal trials.",
-    opts: ["True", "False"], answer: 0,
-    exp: "Juries sit only in the Court of First Instance for serious criminal cases and in some coroners' inquests; the District Court and Magistrates' Courts are presided over by a judge or magistrate sitting alone.",
-    trap: "'Every criminal trial has a jury' is a common misconception; also remember that civil defamation cases may elect a jury."
+    id: "q24", cat: "Courts & Judiciary", type: "single",
+    q: "Which of the following is correct about juries in Hong Kong?",
+    opts: [
+      "The District Court sits with a jury in serious criminal cases",
+      "The Magistrates' Courts and the District Court do not sit with a jury in criminal trials",
+      "All CFI criminal trials are heard by a single judge without a jury",
+      "Coroner's inquests never use a jury"
+    ], answer: 1,
+    exp: "Jury trials are held in the Court of First Instance (7 or 9 jurors); the District Court and Magistrates' Courts do not sit with a jury in criminal trials; a coroner's inquest is usually held with a jury of 5 persons.",
+    trap: "'All criminal trials have a jury' is wrong; CFI criminal trials do sit with a jury, and coroner's inquests may too."
   },
 
   /* ---------- E. Basic Law Interpretation ---------- */
   {
-    id: "q25", cat: "Basic Law Interpretation", type: "multi",
-    q: "Which of the following are correct about a reference under Article 158(3)?",
+    id: "q25", cat: "Basic Law Interpretation", type: "single",
+    q: "Which of the following statements about a reference under Article 158(3) is NOT correct?",
     opts: [
       "It must be made before the court makes its final judgment which is not appealable",
       "It applies only to provisions concerning affairs for which the Central People's Government is responsible, or the relationship between the Central Authorities and the Region",
       "It requires that the interpretation will affect the judgment in the case",
       "Every question about any provision of the Basic Law must be referred to the NPCSC",
       "The reference is made to the NPCSC through the Court of Final Appeal"
-    ], answer: [0, 1, 2, 4],
-    exp: "Article 158(3): where a court, in adjudicating a case, needs to interpret a provision concerning CPG affairs or the central-region relationship, and the interpretation will affect the judgment, it shall, before making its final non-appealable judgment, seek an interpretation from the NPCSC through the CFA. The NPCSC's interpretation must be followed; judgments previously rendered are not affected.",
+    ], answer: 3,
+    exp: "Article 158(3): where a court, in adjudicating a case, needs to interpret a provision concerning CPG affairs or the central-region relationship, and the interpretation will affect the judgment, it shall, before making its final non-appealable judgment, seek an interpretation from the NPCSC through the CFA. The NPCSC's interpretation must be followed; judgments previously rendered are not affected. Provisions within the Region's autonomy are interpreted by the courts themselves under Article 158(2).",
     trap: "All three conditions are required (which category of provision + need to interpret + effect on the judgment); timing is 'before final, non-appealable judgment'; provisions within autonomy are interpreted by the courts themselves (158(2))."
   },
   {
@@ -354,11 +409,16 @@ const QUESTIONS = [
     trap: "Conflating the first NPCSC interpretation (1999) with the first Article 158(3) judicial reference (2011) is the classic high-scorer trap."
   },
   {
-    id: "q27", cat: "Basic Law Interpretation", type: "tf",
-    q: "In Ng Ka Ling, the CFA asserted that it had jurisdiction to review whether an NPCSC interpretation was consistent with the Basic Law; that position could no longer be maintained after the 1999 NPCSC interpretation.",
-    opts: ["True", "False"], answer: 0,
-    exp: "In Ng Ka Ling (1999) the CFA asserted a power to examine the conformity of NPCSC acts with the Basic Law. The NPCSC interpretation of 26 June 1999 made clear that the courts' power to interpret derives from NPCSC authorisation and that NPCSC interpretations are binding; that assertion has not since been relied upon.",
-    trap: "Ng Ka Ling has two legs: the substantive right-of-abode rulings (partly overturned in 1999) and the 'review power' passage (also rejected). Citing only half loses marks."
+    id: "q27", cat: "Basic Law Interpretation", type: "single",
+    q: "In Ng Ka Ling v Director of Immigration, the Court of Final Appeal asserted that:",
+    opts: [
+      "It had jurisdiction to review whether an NPCSC interpretation was consistent with the Basic Law",
+      "The NPCSC had no power to interpret the Basic Law",
+      "The 1999 NPCSC interpretation was automatically void",
+      "It would refer every question on the Basic Law to the NPCSC"
+    ], answer: 0,
+    exp: "In Ng Ka Ling v Director of Immigration (1999) 2 HKCFAR 4 the CFA asserted that it had jurisdiction to review whether an NPCSC interpretation was consistent with the Basic Law; that position could no longer be maintained after the 1999 NPCSC interpretation.",
+    trap: "Ng Ka Ling did not deny the NPCSC's power to interpret; it claimed a power to review the consistency of an interpretation with the Basic Law."
   },
   {
     id: "q28", cat: "Basic Law Interpretation", type: "single",
@@ -373,40 +433,54 @@ const QUESTIONS = [
     trap: "'Retrospective' and 'without affecting decided cases' coexist. Writing 'prospective only' loses the mark."
   },
   {
-    id: "q29", cat: "Basic Law Interpretation", type: "tf",
-    q: "Hong Kong courts may review whether an Ordinance is consistent with the Basic Law and declare the inconsistent part invalid.",
-    opts: ["True", "False"], answer: 0,
-    exp: "Article 11(2): no law enacted by the SAR legislature shall contravene the Basic Law. In Ng Ka Ling the CFA confirmed that courts have jurisdiction to conduct such review and may declare the offending part invalid or inapplicable; they cannot 'repeal' an Ordinance.",
-    trap: "Use the right verb: declare invalid / refuse to apply — not repeal. Also this is incidental review in a specific case, not abstract review."
+    id: "q29", cat: "Basic Law Interpretation", type: "single",
+    q: "Which of the following is correct about judicial review of legislation in Hong Kong?",
+    opts: [
+      "Hong Kong courts may review whether an Ordinance is consistent with the Basic Law and declare the inconsistent part invalid",
+      "Hong Kong courts have no power to review legislation",
+      "Hong Kong courts may review subsidiary legislation only, not ordinances",
+      "Only the NPCSC may declare an Ordinance invalid"
+    ], answer: 0,
+    exp: "Hong Kong courts may review whether an Ordinance is consistent with the Basic Law and declare the inconsistent part invalid; Article 11 provides that no law enacted by the LegCo shall contravene the Basic Law, and Article 158(2) gives the courts the power of interpretation within the limits of the Region's autonomy.",
+    trap: "This power of review does not extend to reviewing NPCSC interpretations; and it applies to both ordinances and subsidiary legislation."
   },
   {
-    id: "q30", cat: "Basic Law Interpretation", type: "tf",
-    q: "Under Article 158(2), the HKSAR courts interpret provisions of the Basic Law within the limits of the Region's autonomy on their own, under an authorisation from the NPCSC.",
-    opts: ["True", "False"], answer: 0,
-    exp: "Article 158(1): the power of interpretation is vested in the NPCSC; (2): the NPCSC authorises the SAR courts to interpret, on their own, the provisions within the limits of the Region's autonomy; (3): other provisions must be referred where the conditions are met.",
-    trap: "'Interpret on their own' is not an inherent power — it is an authorised one. That distinction is a nice point in essay answers."
+    id: "q30", cat: "Basic Law Interpretation", type: "single",
+    q: "Under Article 158(2), the courts of the HKSAR interpret provisions of the Basic Law:",
+    opts: [
+      "On their own, within the limits of the Region's autonomy, under an authorisation from the NPCSC",
+      "Only after obtaining the NPCSC's consent in each case",
+      "Only in criminal cases",
+      "By referring every question to the Committee for the Basic Law"
+    ], answer: 0,
+    exp: "Article 158(2): the courts of the HKSAR shall be authorised to interpret, on their own, the provisions of the Basic Law which are within the limits of the Region's autonomy.",
+    trap: "Article 158(2) covers autonomy provisions (courts interpret themselves); Article 158(3) covers central-affairs/central-region provisions (reference to the NPCSC)."
   },
 
   /* ---------- F. Rights & Rule of Law ---------- */
   {
-    id: "q31", cat: "Rights & Rule of Law", type: "multi",
-    q: "Which of the following are correct about the Hong Kong Bill of Rights Ordinance (Cap 383) and Article 39?",
+    id: "q31", cat: "Rights & Rule of Law", type: "single",
+    q: "Which of the following statements about the Hong Kong Bill of Rights Ordinance (Cap 383) and Article 39 is correct?",
     opts: [
-      "The Bill of Rights localises the ICCPR provisions as applied to Hong Kong",
-      "Article 39 requires the ICCPR, the ICESCR and international labour conventions to remain in force and be implemented through SAR laws",
-      "The Bill of Rights includes ICESCR economic, social and cultural rights",
-      "Restrictions on rights must be prescribed by law and must not contravene Article 39",
-      "The Bill of Rights is the only source of human rights protection in Hong Kong"
-    ], answer: [0, 1, 3],
-    exp: "The Bill of Rights localises the ICCPR; ICESCR rights are implemented through local laws on education, housing, social welfare etc., not through the BOR; Article 39(2): rights may be restricted only as prescribed by law and such restrictions must not contravene 39(1). Basic Law Chapter III, the covenants and local statutes together form the framework.",
+      "The Bill of Rights Ordinance localises the ICCPR provisions as applied to Hong Kong",
+      "The Bill of Rights Ordinance includes the ICESCR economic, social and cultural rights",
+      "The Bill of Rights Ordinance is the only source of human rights protection in Hong Kong",
+      "Article 39 does not require the ICCPR to remain in force in Hong Kong"
+    ], answer: 0,
+    exp: "The Bill of Rights localises the ICCPR; ICESCR rights are implemented through local laws on education, housing, social welfare etc., not through the BOR; Article 39 requires the ICCPR, ICESCR and international labour conventions to remain in force, and Article 39(2) allows restrictions prescribed by law that do not contravene 39(1). Basic Law Chapter III, the covenants and local statutes together form the framework.",
     trap: "ICCPR vs ICESCR is a frequent mix-up; also the BOR binds the Government and public authorities, not private parties generally — often overlooked."
   },
   {
-    id: "q32", cat: "Rights & Rule of Law", type: "tf",
-    q: "Courts apply a rights-friendly presumption when interpreting statutes, but clear and unambiguous statutory language can displace that presumption.",
-    opts: ["True", "False"], answer: 0,
-    exp: "Courts adopt rights-friendly interpretation and a presumption against unclear abridgement of fundamental rights; but the presumption is an interpretive tool and cannot override clear statutory language (subject to Article 39's limitation requirements).",
-    trap: "High scorers write 'the rights presumption always prevails and can override statute' — that confuses an interpretive presumption with constitutional invalidation. They are different stages."
+    id: "q32", cat: "Rights & Rule of Law", type: "single",
+    q: "Which statement about interpreting statutes that affect fundamental rights is correct?",
+    opts: [
+      "Courts apply a rights-friendly presumption, but clear and unambiguous statutory language can displace it",
+      "Statutes are always read so as to override fundamental rights",
+      "The presumption is absolute and can never be displaced",
+      "Only the NPCSC may interpret statutes affecting rights"
+    ], answer: 0,
+    exp: "Courts apply a rights-friendly presumption when interpreting statutes, but clear and unambiguous statutory language can displace that presumption; Article 39 allows restrictions prescribed by law that do not contravene Article 39(1).",
+    trap: "The presumption is an interpretive aid, not an absolute rule — clear words prevail."
   },
   {
     id: "q33", cat: "Rights & Rule of Law", type: "single",
@@ -423,15 +497,15 @@ const QUESTIONS = [
 
   /* ---------- G. Legislature ---------- */
   {
-    id: "q34", cat: "Legislature", type: "multi",
-    q: "Which of the following are correct about members' bills (Article 74) and the enactment of bills (Article 76)?",
+    id: "q34", cat: "Legislature", type: "single",
+    q: "Which of the following statements about members' bills (Article 74) and the enactment of bills (Article 76) is NOT correct?",
     opts: [
       "Bills relating to public expenditure, political structure or the operation of the government may not be introduced by members individually or jointly",
       "Bills relating to government policies require the written consent of the Chief Executive",
       "Members may propose amendments to any bill without restriction",
       "Government bills are introduced by the government",
       "A bill passed by LegCo takes effect only after it is signed and promulgated by the Chief Executive"
-    ], answer: [0, 1, 3, 4],
+    ], answer: 2,
     exp: "Article 74: members may introduce bills not relating to public expenditure, political structure or the operation of the government; bills relating to government policies need the CE's written consent. Article 76: a bill takes effect only after signature and promulgation by the CE.",
     trap: "'Members can introduce any bill' is wrong; and the three prohibited subject areas are separate from the 'government policy' consent requirement — many answers give only one."
   },
@@ -448,32 +522,41 @@ const QUESTIONS = [
     trap: "'Automatic effect' is wrong; Article 50 says may dissolve, not must; Article 52 is where a must-resign rule appears."
   },
   {
-    id: "q36", cat: "Legislature", type: "tf",
-    q: "If LegCo is dissolved after the CE has twice refused to sign a bill, and the new LegCo again passes the original bill by a two-thirds majority while the CE still refuses to sign, the CE must resign.",
-    opts: ["True", "False"], answer: 0,
-    exp: "Article 52(2): where LegCo is dissolved because the CE has twice refused to sign a bill, and the new LegCo again passes the original bill by a two-thirds majority of all members but the CE still refuses to sign, the CE must resign; Article 52(3) deals with the budget/important bill scenario.",
-    trap: "Article 50 (may dissolve) → Article 52 (must resign) is a sequence; many answers write 'may' for both."
+    id: "q36", cat: "Legislature", type: "single",
+    q: "If the CE has twice refused to sign a bill, dissolves LegCo, and the new LegCo again passes the original bill by a two-thirds majority of all members while the CE still refuses to sign, the CE must:",
+    opts: [
+      "Resign",
+      "Dissolve LegCo a second time",
+      "Refer the bill to the NPCSC for approval",
+      "Withhold assent until the courts decide"
+    ], answer: 0,
+    exp: "Article 52: the CE must resign if, after a dissolution, the new LegCo again passes the original bill by a two-thirds majority of all members and the CE still refuses to sign.",
+    trap: "Article 50 (dissolution) and Article 52 (must resign) are a sequence; the common mistake is answering 'may' for both."
   },
 
   /* ---------- H. Tribunals & Legal Profession ---------- */
   {
-    id: "q37", cat: "Tribunals & Legal Profession", type: "multi",
-    q: "Which of the following are correct about tribunals in Hong Kong?",
+    id: "q37", cat: "Tribunals & Legal Profession", type: "single",
+    q: "Which of the following statements about tribunals in Hong Kong is correct?",
     opts: [
       "The Labour Tribunal and the Small Claims Tribunal generally do not allow legal representation",
-      "The Lands Tribunal deals with New Territories land, rates, tenancy and compensation matters",
-      "Tribunal decisions are subject to judicial review by the courts",
       "Tribunal decisions are not subject to any appeal or review",
-      "All tribunal proceedings require lawyers to appear"
-    ], answer: [0, 1, 2],
+      "All tribunal proceedings require lawyers to appear",
+      "The Lands Tribunal deals only with family matters"
+    ], answer: 0,
     exp: "The Labour Tribunal and Small Claims Tribunal are low-cost, informal forums where lawyers generally do not appear; the Lands Tribunal handles statutory land matters; tribunals form part of the judicial architecture and are subject to judicial review and statutory appeal routes.",
     trap: "'Tribunals are outside court supervision' is wrong; but note they are not the 'courts' enumerated in Article 81, and their procedure is more flexible."
   },
   {
-    id: "q38", cat: "Tribunals & Legal Profession", type: "tf",
-    q: "Hong Kong has a fused legal profession, so a lawyer may appear in all courts.",
-    opts: ["True", "False"], answer: 1,
-    exp: "Hong Kong has a split profession: solicitors (Law Society of Hong Kong) and barristers (Hong Kong Bar Association); barristers have rights of audience in the High Court and above, while solicitors mainly appear in Magistrates' Courts, tribunals and handle non-contentious work; both are regulated under the Legal Practitioners Ordinance (Cap 159).",
+    id: "q38", cat: "Tribunals & Legal Profession", type: "single",
+    q: "Which statement about the legal profession in Hong Kong is correct?",
+    opts: [
+      "Hong Kong has a fused profession",
+      "A lawyer may be admitted as both solicitor and barrister and practise both at the same time",
+      "Hong Kong has a split profession: solicitors and barristers are admitted and regulated separately",
+      "Barristers are regulated by the Law Society of Hong Kong"
+    ], answer: 2,
+    exp: "Hong Kong has a split profession: solicitors (Law Society of Hong Kong) and barristers (Hong Kong Bar Association); a lawyer cannot be both at the same time; both are regulated under the Legal Practitioners Ordinance (Cap 159); Article 94 preserves the pre-1997 system.",
     trap: "'Solicitors can appear in all courts' is wrong; and do not assume one regulator — the Law Society and the Bar Association are separate."
   },
 
@@ -903,7 +986,7 @@ const QUESTIONS = [
 ];
 
 const CATS = [...new Set(QUESTIONS.map(q => q.cat))];
-const TYPES = ["single", "multi", "tf", "short"];
+const TYPES = ["single", "multi", "tf", "short"].filter(t => QUESTIONS.some(q => q.type === t));
 const STORE_KEY = "hku-hls-en-best-v1";
 
 const state = {
@@ -963,7 +1046,7 @@ function renderHome() {
       <p class="sub">Built around the places where even strong candidates drop marks: article numbers, who does what, timing, procedure, and paired concepts. Not a memory dump — practice at not losing marks on details.</p>
       <div class="stats">
         <div class="stat"><b>${QUESTIONS.length}</b><span>questions (${QUESTIONS.filter(q => q.type === "short").length} short answers)</span></div>
-        <div class="stat"><b>${trapCount}</b><span>objective: ${QUESTIONS.filter(q => q.type === "single").length} single choice · ${QUESTIONS.filter(q => q.type === "multi").length} multiple answers · ${QUESTIONS.filter(q => q.type === "tf").length} true/false</span></div>
+        <div class="stat"><b>${trapCount}</b><span>single-answer MCQs · exam format</span></div>
         <div class="stat"><b>${b ? b.pct + "%" : "—"}</b><span>best accuracy</span></div>
       </div>
 
