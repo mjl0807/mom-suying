@@ -618,6 +618,218 @@ const QUESTIONS = [
     trap: "Barristers may share chambers and costs, but that is not a partnership. Rights of audience differ: solicitors do not appear in all courts."
   },
 
+  /* ---------- Extra single-choice (statutory interpretation + court jurisdiction) ---------- */
+  {
+    id: "q51", cat: "Statutory Interpretation", type: "single",
+    q: "Under the literal rule of statutory interpretation, a court will:",
+    opts: [
+      "Give the words their ordinary and natural meaning, even if that leads to an absurd or unforeseen result",
+      "Reject the ordinary meaning whenever it produces an absurd result",
+      "Always prefer the purpose of the statute over its wording",
+      "Admit preparatory materials to establish the legislature's intention"
+    ], answer: 0,
+    exp: "Literal rule (also called the grammatical approach): where the words are clear and unambiguous they must be given their ordinary and natural meaning, even if this leads to absurdity or unforeseen consequences (Vacher & Sons Ltd v London Society of Compositors [1913] AC 107; Re Law Kin Man [1994] 2 HKC 118). Technical words are given their technical meaning. The rule does not set out to find the legislature's intention.",
+    trap: "Literal rule ≠ seeking intention. Absurdity is the business of the golden rule, not a reason to rewrite plain words under the literal rule."
+  },
+  {
+    id: "q52", cat: "Statutory Interpretation", type: "single",
+    q: "Which approach allows a court to reject an absurd literal meaning and adopt a more sensible one?",
+    opts: ["The golden rule", "The literal rule", "The mischief rule", "The ejusdem generis rule"], answer: 0,
+    exp: "Golden rule: where the words are ambiguous, the court may reject a meaning that produces a manifestly absurd or repugnant result and adopt a more sensible meaning, to give effect to the legislature's intention — to avoid the absurdity, but no more. Example: Re Sigworth [1935] Ch 89 (a murderer could not inherit from his victim).",
+    trap: "The golden rule is limited to avoiding absurdity; it is not a general licence to substitute the court's own view of what is fair."
+  },
+  {
+    id: "q53", cat: "Statutory Interpretation", type: "single",
+    q: "Under the mischief rule, the court:",
+    opts: [
+      "Construes the words so as to suppress the mischief and advance the remedy intended by the legislature, and may look at preparatory materials to identify that mischief",
+      "Gives the words their plain meaning regardless of the legislature's purpose",
+      "Rewrites the statute to achieve a just result in the case",
+      "May look only at the words of the statute and nothing else"
+    ], answer: 0,
+    exp: "Mischief rule: the court identifies the mischief the legislature sought to remedy and the intended remedy, and construes the legislation to suppress the mischief and advance the remedy. It may look at preparatory materials (e.g. statements by promoters, explanatory statements, Hansard) only to ascertain the mischief. Examples: Smith v Hughes [1960] 1 WLR 830; Cheng Chung-Wai [1980] HKLR 593.",
+    trap: "Under the mischief rule preparatory materials are admissible to find the mischief, not to override clear words."
+  },
+  {
+    id: "q54", cat: "Statutory Interpretation", type: "single",
+    q: "Which statement reflects the purposive approach applied by the Hong Kong courts?",
+    opts: [
+      "The relevant provisions are read together as a purposive unity in their legal and social setting, and materials outside the statute may be considered",
+      "The court is confined to the ordinary meaning of the words used",
+      "The court may disregard the statutory text if it conflicts with the purpose",
+      "It applies only to criminal statutes"
+    ], answer: 0,
+    exp: "Medical Council of Hong Kong v Chow Siu Shek (2000) 3 HKCFAR 144 (Bokhary J): read all relevant provisions together in the context of the whole statute as a purposive unity in its appropriate legal and social setting; identify the interpretative considerations and, if they conflict, weigh and balance them. Section 19 of the Interpretation and General Clauses Ordinance (Cap 1) ('fair, large and liberal construction') is regarded as the first principle and points towards the purposive approach.",
+    trap: "Purposive approach does not allow the court to ignore the text — it reads the text in its purpose and context."
+  },
+  {
+    id: "q55", cat: "Statutory Interpretation", type: "single",
+    q: "Where the Chinese and English texts of an ordinance differ in meaning, s.10B(3) of the Interpretation and General Clauses Ordinance requires the court to:",
+    opts: [
+      "Adopt the meaning which best reconciles the texts, having regard to the object and purposes of the ordinance",
+      "Prefer the Chinese text in all cases",
+      "Prefer the English text in all cases",
+      "Declare the provision void for uncertainty"
+    ], answer: 0,
+    exp: "Section 10B(2) presumes that the two authentic texts have the same meaning; s.10B(3): where a comparison discloses a difference of meaning which the ordinary rules do not resolve, the meaning which best reconciles the texts, having regard to the object and purposes of the ordinance, shall be adopted. Section 10C(1): a common law expression in the English text is construed in accordance with its common law meaning.",
+    trap: "Neither language version prevails. The bilingual text is one statute, and the court reconciles the two texts."
+  },
+  {
+    id: "q56", cat: "Courts & Judiciary", type: "single",
+    q: "When sentencing for a single offence, a magistrate generally cannot impose more than:",
+    opts: [
+      "2 years' imprisonment and a fine of HK$100,000",
+      "7 years' imprisonment and an unlimited fine",
+      "3 years' imprisonment for a single offence and a fine of HK$500,000",
+      "Life imprisonment"
+    ], answer: 0,
+    exp: "Magistrates' Courts: generally a maximum of 2 years' imprisonment for an individual offence, or a total of 3 years for a combination of two or more offences, or a fine of HK$100,000; certain offences carry greater sentencing powers. Special magistrates deal with more routine matters and have less sentencing power.",
+    trap: "2 years is per offence; 3 years is the aggregate for multiple offences. 7 years is the District Court's limit."
+  },
+  {
+    id: "q57", cat: "Courts & Judiciary", type: "single",
+    q: "Which of the following is correct about the District Court?",
+    opts: [
+      "It has civil jurisdiction over monetary claims up to HK$3 million and criminal sentencing power up to 7 years' imprisonment; it sits without a jury",
+      "It has unlimited civil jurisdiction and sits with a jury in serious criminal cases",
+      "Its civil limit is HK$75,000 and its criminal sentencing limit is 2 years",
+      "It hears appeals from the Court of First Instance"
+    ], answer: 0,
+    exp: "District Court: civil monetary claims up to HK$3 million (a plaintiff may abandon the excess); land claims where annual rent/rateable value is up to HK$320,000; criminal jurisdiction covers most indictable offences except murder, manslaughter and rape; sentencing up to 7 years; no jury; matrimonial causes and adoptions must be commenced there.",
+    trap: "HK$75,000 belongs to the Small Claims Tribunal; 2 years to magistrates; 'unlimited original jurisdiction' to the CFI."
+  },
+  {
+    id: "q58", cat: "Courts & Judiciary", type: "single",
+    q: "Which is a condition for an appeal from the Court of Appeal to the Court of Final Appeal in a civil matter?",
+    opts: [
+      "The question of law involved is of great general or public importance",
+      "The amount in dispute exceeds HK$3 million",
+      "The Court of Appeal certifies that its judgment was unanimous",
+      "The Chief Executive grants leave to appeal"
+    ], answer: 0,
+    exp: "Appeals to the CFA require leave. Civil appeals from the CA: the question of law involved must be of great general or public importance. Criminal appeals: a point of law of great and general importance is involved, or substantial and grave injustice has been done. Article 82: the CFA may invite judges from other common law jurisdictions to sit.",
+    trap: "Leave is required in both civil and criminal appeals; the criminal test has an alternative limb (substantial and grave injustice), the civil test does not."
+  },
+  {
+    id: "q59", cat: "Tribunals & Legal Profession", type: "single",
+    q: "Which of the following is correct about the Small Claims Tribunal?",
+    opts: [
+      "It handles monetary claims not exceeding HK$75,000, and legal representation is generally not allowed",
+      "It handles claims up to HK$3 million, and lawyers may appear",
+      "It handles only employment disputes",
+      "It is a division of the Court of First Instance"
+    ], answer: 0,
+    exp: "Small Claims Tribunal: minor monetary claims not exceeding HK$75,000; informal hearing; no legal representation is allowed. Employment disputes go to the Labour Tribunal, which also does not allow legal representation.",
+    trap: "Do not confuse the $75,000 Small Claims limit with the $3 million District Court limit."
+  },
+  {
+    id: "q60", cat: "Courts & Judiciary", type: "single",
+    q: "Juvenile Courts hear criminal cases against children and young persons aged:",
+    opts: ["10 to 16, except homicide", "7 to 14, except homicide", "10 to 18, including homicide", "12 to 16, including all offences"], answer: 0,
+    exp: "Juvenile Courts sit within Magistrates' Courts and hear criminal cases against children and young persons aged 10 to 16, with the exception of homicide. Proceedings are less formal, the defendant is not required to sit in the dock and is normally accompanied by parents; proceedings are not open to the public. More serious cases are transferred to the District Court or committed to the CFI.",
+    trap: "Homicide is the exception, and the upper age is 16 — not 18."
+  },
+
+  /* ---------- Extra single-choice (legal research, litigation, legal aid, judiciary) ---------- */
+  {
+    id: "q61", cat: "Legal Research", type: "single",
+    q: "In the Government Gazette, the text of bills is published in:",
+    opts: ["Legal Supplement No 3", "Legal Supplement No 1", "Legal Supplement No 2", "Legal Supplement No 4"], answer: 0,
+    exp: "Legal Supplement No 1 (LS No 1) contains the official authorised text of ordinances; Legal Supplement No 2 (LS No 2) contains subsidiary legislation and commencement notices; Legal Supplement No 3 (LS No 3) contains bills. Bills are printed on blue paper and ordinances on white paper.",
+    trap: "LS numbers: 1 = ordinances, 2 = subsidiary legislation, 3 = bills. Do not mix them."
+  },
+  {
+    id: "q62", cat: "Legal Research", type: "single",
+    q: "A case is reported in both the Authorised Hong Kong Court of Final Appeal Reports (HKCFAR) and the Authorised Hong Kong Law Reports and Digest (HKLRD). Which should be cited?",
+    opts: ["HKCFAR", "HKLRD", "Hong Kong Cases (HKC)", "The unreported judgment"], answer: 0,
+    exp: "Citation preference: cite an authorised report where possible; if the case is in HKCFAR, cite HKCFAR in preference to other series; if it is in HKLRD but not HKCFAR, cite HKLRD; if in neither, cite any report rather than the unreported judgment. 'Authorised' means the headnote and judgment were verified before publication.",
+    trap: "HKCFAR is the authorised CFA series and outranks HKLRD; HKC and unreported judgments come last."
+  },
+  {
+    id: "q63", cat: "Litigation", type: "single",
+    q: "Which of the following describes the adversarial system used in Hong Kong?",
+    opts: [
+      "The judge acts as an umpire while the parties present their cases, though the judge may put supplementary questions or call a witness if the interests of justice require",
+      "The judge takes the primary role in investigating the facts and questioning witnesses",
+      "The judge decides the case without hearing the parties",
+      "There is no cross-examination of witnesses"
+    ], answer: 0,
+    exp: "Hong Kong uses the adversarial system, not the inquisitorial system. The judge is akin to an umpire between the parties; the judge's main role is not questioning the parties, but the judge may put supplementary questions to witnesses, or even call a witness not called by either party, if necessary in the interests of justice, and rules on admissibility of evidence and points of law.",
+    trap: "The Hong Kong judge is not purely passive — supplementary questioning and calling a witness are permitted — but the primary fact-finding role belongs to the parties."
+  },
+  {
+    id: "q64", cat: "Litigation", type: "single",
+    q: "Which statement about the burden and standard of proof is correct?",
+    opts: [
+      "In a criminal case the prosecution bears the legal burden and must prove guilt beyond reasonable doubt; in a civil case the plaintiff bears it on a balance of probabilities",
+      "In a criminal case the defendant must prove innocence on a balance of probabilities",
+      "Both criminal and civil cases require proof beyond reasonable doubt",
+      "The evidential burden and the legal burden are always borne by the same party"
+    ], answer: 0,
+    exp: "Legal burden: normally the party commencing proceedings — the prosecution in criminal cases, the plaintiff in civil cases. Evidential burden: sufficient evidence to raise a prima facie case for the trier of fact. Standard: criminal — beyond reasonable doubt; civil — on a balance of probabilities (more likely than not).",
+    trap: "The accused does not bear the legal burden of proving innocence; evidential and legal burdens are distinct and may rest on different parties."
+  },
+  {
+    id: "q65", cat: "Litigation", type: "single",
+    q: "Which of the following is correct about mediation in Hong Kong?",
+    opts: [
+      "It is voluntary; the mediator's suggestions are not binding unless and until a settlement agreement is made; the Mediation Ordinance (Cap 620) has been in force since 1 January 2013",
+      "The mediator imposes a binding decision on the parties",
+      "A mediated settlement is automatically enforceable as a court judgment",
+      "Mediation is mandatory in all civil proceedings"
+    ], answer: 0,
+    exp: "Mediation is assisted negotiation: voluntary, with an impartial and independent mediator; the solution is not binding unless and until the parties enter into a settlement agreement. The Mediation Ordinance (Cap 620) provides a regulatory framework and has been in force since 1 January 2013. It may arise by party initiation, contractual obligation, court suggestion (with power to adjourn), or court-induced incentives.",
+    trap: "Do not confuse mediation with arbitration: a mediator suggests, an arbitrator decides; only an arbitral award is final and binding."
+  },
+  {
+    id: "q66", cat: "Litigation", type: "single",
+    q: "Which of the following is correct about arbitration in Hong Kong?",
+    opts: [
+      "An arbitral award is final and binding and is enforceable in the same manner as a judgment under s 73 of the Arbitration Ordinance (Cap 609); parties cannot exclude the court's jurisdiction by agreement",
+      "Arbitral awards are routinely appealable on the merits",
+      "An arbitration clause can completely exclude the court's jurisdiction",
+      "Arbitration proceedings are conducted in public"
+    ], answer: 0,
+    exp: "Arbitration is private judicial resolution by a neutral arbitrator chosen by the parties. Awards are final and binding and enforceable in the same manner as a judgment (s 73, Arbitration Ordinance (Cap 609)). A Scott v Avery clause makes an award a condition precedent to litigation; the defendant may seek a stay, but the parties cannot exclude the court's jurisdiction by agreement, and the court has a discretion to refuse a stay on limited grounds. Arbitration is confidential.",
+    trap: "An arbitration agreement does not oust the court's jurisdiction; it grounds a stay application."
+  },
+  {
+    id: "q67", cat: "Access to Justice", type: "single",
+    q: "To obtain ordinary legal aid under the Legal Aid Ordinance, an applicant must satisfy:",
+    opts: [
+      "Both a means test (financial resources within the eligibility limit) and a merits test (reasonable grounds for the proceedings)",
+      "Only a means test",
+      "Only a merits test",
+      "Neither test — legal aid is automatic for all civil cases"
+    ], answer: 0,
+    exp: "Ordinary Legal Aid Scheme: (1) means test under the Legal Aid (Assessment of Resources and Contributions) Regulations (Cap 91B) — financial resources limit of HK$452,320 as of 1 June 2026, adjusted by LegCo resolution; and (2) merits test under s 10(3) LAO — the applicant must show reasonable grounds for taking, defending, opposing or continuing the proceedings. A rejected applicant may appeal in writing to the Registrar of the High Court within 14 days.",
+    trap: "Passing the means test is not enough: s 10(3) requires reasonable grounds. The financial limit is a moving figure — know that LegCo adjusts it."
+  },
+  {
+    id: "q68", cat: "Access to Justice", type: "single",
+    q: "The Supplementary Legal Aid Scheme (SLAS) is designed for:",
+    opts: [
+      "The 'sandwich class' with a higher financial eligibility limit; it operates as a self-financing fund",
+      "Applicants who fail the merits test",
+      "Criminal cases only",
+      "Company and partnership disputes only"
+    ], answer: 0,
+    exp: "SLAS caters for the 'sandwich class' with a higher financial eligibility limit (HK$2,261,600 as of 1 June 2026, s 5A LAO) and operates as a self-financing legal aid fund (s 29 LAO), recovering costs from successful cases and taking a fixed percentage of property recovered. The merits test is the same as under the Ordinary Legal Aid Scheme (s 10(3) LAO).",
+    trap: "SLAS is not free money: the aided person pays an interim contribution and a final contribution plus a percentage of property recovered."
+  },
+  {
+    id: "q69", cat: "Courts & Judiciary", type: "single",
+    q: "In Valente v The Queen [1985] 2 SCR 673, the three essential criteria for judicial independence are:",
+    opts: [
+      "Security of tenure, financial security and institutional independence",
+      "Separation of powers, jury trial and the right of appeal",
+      "Appointment by the Chief Executive, removal by LegCo and an oath of office",
+      "Judicial immunity, seniority and Chinese nationality"
+    ], answer: 0,
+    exp: "Valente v The Queen [1985] 2 SCR 673 laid down three essential criteria: security of tenure, financial security and institutional independence. In Hong Kong, judicial independence is constitutionally guaranteed by Article 85 of the Basic Law, and members of the judiciary are immune from legal action in the performance of their judicial functions.",
+    trap: "Do not substitute the appointment/removal mechanics (Articles 88–90) for the three Valente criteria."
+  },
+
   /* ---------- Short Answers ---------- */
   {
     id: "s1", cat: "Short Answers", type: "short",
@@ -670,11 +882,13 @@ const QUESTIONS = [
 ];
 
 const CATS = [...new Set(QUESTIONS.map(q => q.cat))];
+const TYPES = ["single", "multi", "tf", "short"];
 const STORE_KEY = "hku-hls-en-best-v1";
 
 const state = {
   screen: "home",
   cats: new Set(CATS),
+  types: new Set(TYPES),
   shuffle: true,
   ids: [],
   i: 0,
@@ -737,6 +951,11 @@ function renderHome() {
         ${CATS.map(c => `<button class="chip on" data-cat="${esc(c)}">${esc(c)}<small>${QUESTIONS.filter(q => q.cat === c).length}</small></button>`).join("")}
       </div>
 
+      <div class="section-label">Question types</div>
+      <div class="chips" id="typeChips">
+        ${TYPES.map(t => `<button class="chip on" data-type="${t}">${TYPE_LABEL[t]}<small>${QUESTIONS.filter(q => q.type === t).length}</small></button>`).join("")}
+      </div>
+
       <div class="row">
         <label class="switch"><input type="checkbox" id="shuffle" checked> Shuffle question order</label>
         <span class="sub" id="countHint"></span>
@@ -747,7 +966,7 @@ function renderHome() {
       </div>
 
       <details class="traps">
-        <summary>Top 10 mark-losing traps (tap to review)</summary>
+        <summary>Top 12 mark-losing traps (tap to review)</summary>
         <ol>
           <li>Art 8 (continuation) vs Art 160 (NPCSC declares laws not adopted) — do not mix their functions.</li>
           <li>High degree of autonomy ≠ full autonomy; but independent judicial power and final adjudication (Art 19) are real.</li>
@@ -759,22 +978,32 @@ function renderHome() {
           <li>Art 89: 3-judge tribunal appointed by the CJ for ordinary judges; 5-judge tribunal appointed by the CE for the CJ. Art 90 adds LegCo endorsement.</li>
           <li>Jury: CFI 7 or 9; coroner 5; majority verdicts allowed; no prosecution appeal against acquittal (but sentence review is possible).</li>
           <li>Post-1997 UK Privy Council/UKSC precedents are persuasive only (Art 84 'may refer'); shared common law ≠ binding authority.</li>
+          <li>Statutory interpretation: literal (ordinary meaning even if absurd) vs golden (avoid absurdity only) vs mischief (suppress the mischief) vs purposive (read as a purposive unity in context).</li>
+          <li>Legal aid: both means test and merits test; OLAS limit HK$452,320 vs SLAS HK$2,261,600 (as of 1 Jun 2026); magistrates' criminal trials go to the Duty Lawyer Scheme, not criminal legal aid.</li>
         </ol>
       </details>
     </div>
   `;
 
-  const chips = [...document.querySelectorAll("#chips .chip")];
+  const chips = [...document.querySelectorAll(".chip")];
   const hint = document.getElementById("countHint");
   const update = () => {
-    chips.forEach(c => c.classList.toggle("on", state.cats.has(c.dataset.cat)));
-    const n = QUESTIONS.filter(q => state.cats.has(q.cat)).length;
-    hint.textContent = n ? n + " selected" : "Select at least one topic";
+    chips.forEach(c => {
+      if (c.dataset.cat) c.classList.toggle("on", state.cats.has(c.dataset.cat));
+      else c.classList.toggle("on", state.types.has(c.dataset.type));
+    });
+    const n = QUESTIONS.filter(q => state.cats.has(q.cat) && state.types.has(q.type)).length;
+    hint.textContent = n ? n + " selected" : "Select at least one topic and type";
     document.getElementById("startBtn").disabled = n === 0;
   };
   chips.forEach(c => c.addEventListener("click", () => {
-    const cat = c.dataset.cat;
-    if (state.cats.has(cat)) state.cats.delete(cat); else state.cats.add(cat);
+    if (c.dataset.cat) {
+      const cat = c.dataset.cat;
+      if (state.cats.has(cat)) state.cats.delete(cat); else state.cats.add(cat);
+    } else {
+      const t = c.dataset.type;
+      if (state.types.has(t)) state.types.delete(t); else state.types.add(t);
+    }
     update();
   }));
   document.getElementById("shuffle").addEventListener("change", e => { state.shuffle = e.target.checked; });
@@ -787,7 +1016,7 @@ function startQuiz(onlyIds) {
   if (onlyIds && onlyIds.length) {
     ids = onlyIds.slice();
   } else {
-    ids = QUESTIONS.filter(q => state.cats.has(q.cat)).map(q => q.id);
+    ids = QUESTIONS.filter(q => state.cats.has(q.cat) && state.types.has(q.type)).map(q => q.id);
     if (state.shuffle) ids = shuffleArr(ids);
   }
   state.ids = ids;
