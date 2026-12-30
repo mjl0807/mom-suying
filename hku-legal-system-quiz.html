@@ -984,6 +984,7 @@ function renderHome() {
 
       <div class="btnrow">
         <button class="btn primary wide" id="startBtn">开始测试</button>
+        <button class="btn ghost wide" id="examBtn">模拟考：只考单选题（${QUESTIONS.filter(q => q.type === "single").length}）</button>
       </div>
 
       <details class="traps">
@@ -1029,6 +1030,12 @@ function renderHome() {
   }));
   document.getElementById("shuffle").addEventListener("change", e => { state.shuffle = e.target.checked; });
   document.getElementById("startBtn").addEventListener("click", () => startQuiz());
+  document.getElementById("examBtn").addEventListener("click", () => {
+    state.types = new Set(["single"]);
+    state.cats = new Set(CATS);
+    update();
+    startQuiz();
+  });
   update();
 }
 
