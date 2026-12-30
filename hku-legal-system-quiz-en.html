@@ -114,8 +114,7 @@ const QUESTIONS = [
       "The power of amendment is vested in the National People's Congress",
       "Amendment bills may be proposed by the NPCSC, the State Council or the HKSAR",
       "An amendment bill from the HKSAR requires the consent of two-thirds of the deputies from the Region, two-thirds of all LegCo members, and the Chief Executive",
-      "LegCo may amend the Basic Law on its own by a two-thirds majority",
-      "No amendment may contravene the established basic policies of the PRC regarding Hong Kong"
+      "LegCo may amend the Basic Law on its own by a two-thirds majority"
     ], answer: 3,
     exp: "Article 159: amendment power belongs to the NPC; bills may be proposed by the NPCSC, the State Council and the HKSAR; a HKSAR bill needs 2/3 of the Region's NPC deputies, 2/3 of all LegCo members and the CE's consent; no amendment may contravene the established basic policies. LegCo has no power to amend the Basic Law on its own.",
     trap: "Don't confuse Article 159 (amendment) with Article 158 (interpretation); and it is two-thirds of the Hong Kong NPC deputies, not of all NPC deputies."
@@ -136,8 +135,7 @@ const QUESTIONS = [
       "Where common law and equity conflict, equity prevails",
       "Equitable remedies (e.g. injunction, specific performance) are discretionary",
       "Hong Kong courts may refer to precedents of other common law jurisdictions",
-      "Decisions of the UK Supreme Court are binding on Hong Kong courts",
-      "Equity follows the law"
+      "Decisions of the UK Supreme Court are binding on Hong Kong courts"
     ], answer: 3,
     exp: "Article 8 maintains the common law and rules of equity; equity prevails, its remedies are discretionary and subject to the maxims; Article 84: courts apply the laws applicable under Article 18 and may refer to precedents of other common law jurisdictions. Post-1997 UK Supreme Court decisions are persuasive only.",
     trap: "Article 84 says may refer, not must. After 1997, Privy Council and UK Supreme Court decisions are persuasive only — a shared common law heritage does not make them binding."
@@ -146,11 +144,11 @@ const QUESTIONS = [
     id: "q9", cat: "Sources of Law", type: "single",
     q: "In Hong Kong, an 'Ordinance' (primary legislation) may be enacted by:",
     opts: [
+      "A magistrate",
       "The Legislative Council",
       "The Chief Executive in Council",
-      "The Department of Justice",
-      "A magistrate"
-    ], answer: 0,
+      "The Department of Justice"
+    ], answer: 1,
     exp: "Primary legislation (ordinances) is enacted by the Legislative Council under Article 73(1) of the Basic Law. The Chief Executive in Council makes subsidiary legislation; the Department of Justice drafts bills; magistrates exercise judicial power.",
     trap: "'Ordinance' is not made by the Chief Executive in Council — that body makes subsidiary legislation (e.g. regulations, orders)."
   },
@@ -235,8 +233,7 @@ const QUESTIONS = [
       "There are two conflicting CA decisions and it must choose between them",
       "The earlier decision was given per incuriam (a relevant statute or binding precedent was overlooked)",
       "The earlier decision cannot stand with a later decision of a higher court",
-      "The judge personally disagrees with the conclusion",
-      "The earlier decision is plainly wrong"
+      "The judge personally disagrees with the conclusion"
     ], answer: 3,
     exp: "Young v Bristol Aeroplane exceptions: conflicting decisions; per incuriam; and a decision that cannot stand with a later decision of a higher court. Cheung Lai Wah confirmed the rule continues in Hong Kong; Solicitor (24/07) v Law Society confirmed the Court of Appeal may depart where satisfied the earlier decision is plainly wrong. Personal disagreement is never a ground.",
     trap: "'Earlier date' and 'personal disagreement' are not grounds; and the Hong Kong CA is bound by CFA decisions and cannot decline to follow them."
@@ -271,11 +268,11 @@ const QUESTIONS = [
     id: "q19", cat: "The Judiciary", type: "single",
     q: "Under Article 63 of the Basic Law, criminal prosecutions in the HKSAR are controlled by:",
     opts: [
-      "The Department of Justice, free from any interference",
-      "The Chief Executive",
       "The Legislative Council",
-      "The NPCSC"
-    ], answer: 0,
+      "The NPCSC",
+      "The Department of Justice, free from any interference",
+      "The Chief Executive"
+    ], answer: 2,
     exp: "Article 63: the Department of Justice of the HKSAR shall control criminal prosecutions, free from any interference.",
     trap: "The Secretary for Justice decides whether to prosecute (Article 63); the CE and LegCo do not direct prosecutions."
   },
@@ -285,10 +282,9 @@ const QUESTIONS = [
     opts: [
       "Judges are appointed by the Chief Executive on the recommendation of an independent commission (the Judicial Officers Recommendation Commission)",
       "A judge may be removed only for inability to discharge duties or for misbehaviour",
-      "For the removal of a judge other than the Chief Justice, the CE acts on the recommendation of a tribunal of not fewer than 3 local judges appointed by the Chief Justice",
       "The Chief Justice and the Chief Judge of the High Court must be Chinese citizens and permanent residents with no right of abode in any foreign country",
       "CFA judges are appointed by the CE alone, without LegCo endorsement"
-    ], answer: 4,
+    ], answer: 3,
     exp: "Article 88: appointment by the CE on the recommendation of an independent commission; Article 89: removal only for inability or misbehaviour — for ordinary judges, a tribunal of not fewer than 3 local judges appointed by the CJ; for the CJ himself, a tribunal of not fewer than 5 local judges appointed by the CE; Article 90: appointment/removal of CFA judges and the Chief Judge of the High Court requires LegCo endorsement and reporting to the NPCSC for the record.",
     trap: "The two Article 89 tribunals (3 judges appointed by the CJ / 5 judges appointed by the CE) are easy to mix up; the Article 90 extra requirements apply only to CFA judges and the Chief Judge of the High Court, not to all judges."
   },
@@ -303,11 +299,11 @@ const QUESTIONS = [
     id: "q22", cat: "Courts & Tribunals", type: "single",
     q: "Under Article 19(3), where a question of fact concerning an act of state (such as defence or foreign affairs) arises in proceedings, the court must obtain a certificate from:",
     opts: [
-      "The Chief Executive",
       "The NPCSC",
       "The Court of Final Appeal",
-      "The Secretary for Justice"
-    ], answer: 0,
+      "The Secretary for Justice",
+      "The Chief Executive"
+    ], answer: 3,
     exp: "Article 19(3): Hong Kong courts have no jurisdiction over acts of state such as defence and foreign affairs; where a question of fact concerning such matters arises, the court must obtain a certificate from the Chief Executive, which is binding on the court.",
     trap: "The certifying authority is the Chief Executive, not the NPCSC or the Secretary for Justice."
   },
@@ -315,11 +311,11 @@ const QUESTIONS = [
     id: "q23", cat: "Courts & Tribunals", type: "single",
     q: "Article 19(2) provides that the jurisdiction of Hong Kong courts is subject to:",
     opts: [
+      "Only Article 158 of the Basic Law",
       "The restrictions previously in force under the legal system and principles of Hong Kong",
       "The prior approval of the NPCSC in every case",
-      "The discretion of the Chief Executive",
-      "Only Article 158 of the Basic Law"
-    ], answer: 0,
+      "The discretion of the Chief Executive"
+    ], answer: 1,
     exp: "Article 19(2): the jurisdiction of the courts of the HKSAR shall be subject to the restrictions previously in force under the legal system and principles of Hong Kong.",
     trap: "Article 19(2) is about pre-existing restrictions on jurisdiction; Article 19(3) separately excludes acts of state."
   },
@@ -343,10 +339,9 @@ const QUESTIONS = [
     opts: [
       "It must be made before the court makes its final judgment which is not appealable",
       "It applies only to provisions concerning affairs for which the Central People's Government is responsible, or the relationship between the Central Authorities and the Region",
-      "It requires that the interpretation will affect the judgment in the case",
       "Every question about any provision of the Basic Law must be referred to the NPCSC",
       "The reference is made to the NPCSC through the Court of Final Appeal"
-    ], answer: 3,
+    ], answer: 2,
     exp: "Article 158(3): where a court, in adjudicating a case, needs to interpret a provision concerning CPG affairs or the central-region relationship, and the interpretation will affect the judgment, it shall, before making its final non-appealable judgment, seek an interpretation from the NPCSC through the CFA. The NPCSC's interpretation must be followed; judgments previously rendered are not affected. Provisions within the Region's autonomy are interpreted by the courts themselves under Article 158(2).",
     trap: "All three conditions are required (which category of provision + need to interpret + effect on the judgment); timing is 'before final, non-appealable judgment'; provisions within autonomy are interpreted by the courts themselves (158(2))."
   },
@@ -361,11 +356,11 @@ const QUESTIONS = [
     id: "q27", cat: "Sources of Law", type: "single",
     q: "In Ng Ka Ling v Director of Immigration, the Court of Final Appeal asserted that:",
     opts: [
-      "It had jurisdiction to review whether an NPCSC interpretation was consistent with the Basic Law",
-      "The NPCSC had no power to interpret the Basic Law",
       "The 1999 NPCSC interpretation was automatically void",
-      "It would refer every question on the Basic Law to the NPCSC"
-    ], answer: 0,
+      "It would refer every question on the Basic Law to the NPCSC",
+      "It had jurisdiction to review whether an NPCSC interpretation was consistent with the Basic Law",
+      "The NPCSC had no power to interpret the Basic Law"
+    ], answer: 2,
     exp: "In Ng Ka Ling v Director of Immigration (1999) 2 HKCFAR 4 the CFA asserted that it had jurisdiction to review whether an NPCSC interpretation was consistent with the Basic Law; that position could no longer be maintained after the 1999 NPCSC interpretation.",
     trap: "Ng Ka Ling did not deny the NPCSC's power to interpret; it claimed a power to review the consistency of an interpretation with the Basic Law."
   },
@@ -385,11 +380,11 @@ const QUESTIONS = [
     id: "q29", cat: "Sources of Law", type: "single",
     q: "Which of the following is correct about judicial review of legislation in Hong Kong?",
     opts: [
-      "Hong Kong courts may review whether an Ordinance is consistent with the Basic Law and declare the inconsistent part invalid",
       "Hong Kong courts have no power to review legislation",
       "Hong Kong courts may review subsidiary legislation only, not ordinances",
-      "Only the NPCSC may declare an Ordinance invalid"
-    ], answer: 0,
+      "Only the NPCSC may declare an Ordinance invalid",
+      "Hong Kong courts may review whether an Ordinance is consistent with the Basic Law and declare the inconsistent part invalid"
+    ], answer: 3,
     exp: "Hong Kong courts may review whether an Ordinance is consistent with the Basic Law and declare the inconsistent part invalid; Article 11 provides that no law enacted by the LegCo shall contravene the Basic Law, and Article 158(2) gives the courts the power of interpretation within the limits of the Region's autonomy.",
     trap: "This power of review does not extend to reviewing NPCSC interpretations; and it applies to both ordinances and subsidiary legislation."
   },
@@ -397,11 +392,11 @@ const QUESTIONS = [
     id: "q30", cat: "Sources of Law", type: "single",
     q: "Under Article 158(2), the courts of the HKSAR interpret provisions of the Basic Law:",
     opts: [
+      "By referring every question to the Committee for the Basic Law",
       "On their own, within the limits of the Region's autonomy, under an authorisation from the NPCSC",
       "Only after obtaining the NPCSC's consent in each case",
-      "Only in criminal cases",
-      "By referring every question to the Committee for the Basic Law"
-    ], answer: 0,
+      "Only in criminal cases"
+    ], answer: 1,
     exp: "Article 158(2): the courts of the HKSAR shall be authorised to interpret, on their own, the provisions of the Basic Law which are within the limits of the Region's autonomy.",
     trap: "Article 158(2) covers autonomy provisions (courts interpret themselves); Article 158(3) covers central-affairs/central-region provisions (reference to the NPCSC)."
   },
@@ -411,11 +406,11 @@ const QUESTIONS = [
     id: "q31", cat: "Sources of Law", type: "single",
     q: "Which of the following statements about the Hong Kong Bill of Rights Ordinance (Cap 383) and Article 39 is correct?",
     opts: [
-      "The Bill of Rights Ordinance localises the ICCPR provisions as applied to Hong Kong",
-      "The Bill of Rights Ordinance includes the ICESCR economic, social and cultural rights",
       "The Bill of Rights Ordinance is the only source of human rights protection in Hong Kong",
-      "Article 39 does not require the ICCPR to remain in force in Hong Kong"
-    ], answer: 0,
+      "Article 39 does not require the ICCPR to remain in force in Hong Kong",
+      "The Bill of Rights Ordinance localises the ICCPR provisions as applied to Hong Kong",
+      "The Bill of Rights Ordinance includes the ICESCR economic, social and cultural rights"
+    ], answer: 2,
     exp: "The Bill of Rights localises the ICCPR; ICESCR rights are implemented through local laws on education, housing, social welfare etc., not through the BOR; Article 39 requires the ICCPR, ICESCR and international labour conventions to remain in force, and Article 39(2) allows restrictions prescribed by law that do not contravene 39(1). Basic Law Chapter III, the covenants and local statutes together form the framework.",
     trap: "ICCPR vs ICESCR is a frequent mix-up; also the BOR binds the Government and public authorities, not private parties generally — often overlooked."
   },
@@ -423,11 +418,11 @@ const QUESTIONS = [
     id: "q32", cat: "Sources of Law", type: "single",
     q: "Which statement about interpreting statutes that affect fundamental rights is correct?",
     opts: [
-      "Courts apply a rights-friendly presumption, but clear and unambiguous statutory language can displace it",
       "Statutes are always read so as to override fundamental rights",
       "The presumption is absolute and can never be displaced",
-      "Only the NPCSC may interpret statutes affecting rights"
-    ], answer: 0,
+      "Only the NPCSC may interpret statutes affecting rights",
+      "Courts apply a rights-friendly presumption, but clear and unambiguous statutory language can displace it"
+    ], answer: 3,
     exp: "Courts apply a rights-friendly presumption when interpreting statutes, but clear and unambiguous statutory language can displace that presumption; Article 39 allows restrictions prescribed by law that do not contravene Article 39(1).",
     trap: "The presumption is an interpretive aid, not an absolute rule — clear words prevail."
   },
@@ -461,11 +456,11 @@ const QUESTIONS = [
     id: "q36", cat: "Legislation", type: "single",
     q: "If the CE has twice refused to sign a bill, dissolves LegCo, and the new LegCo again passes the original bill by a two-thirds majority of all members while the CE still refuses to sign, the CE must:",
     opts: [
+      "Withhold assent until the courts decide",
       "Resign",
       "Dissolve LegCo a second time",
-      "Refer the bill to the NPCSC for approval",
-      "Withhold assent until the courts decide"
-    ], answer: 0,
+      "Refer the bill to the NPCSC for approval"
+    ], answer: 1,
     exp: "Article 52: the CE must resign if, after a dissolution, the new LegCo again passes the original bill by a two-thirds majority of all members and the CE still refuses to sign.",
     trap: "Article 50 (dissolution) and Article 52 (must resign) are a sequence; the common mistake is answering 'may' for both."
   },
@@ -475,11 +470,11 @@ const QUESTIONS = [
     id: "q37", cat: "Courts & Tribunals", type: "single",
     q: "Which of the following statements about tribunals in Hong Kong is correct?",
     opts: [
-      "The Labour Tribunal and the Small Claims Tribunal generally do not allow legal representation",
-      "Tribunal decisions are not subject to any appeal or review",
       "All tribunal proceedings require lawyers to appear",
-      "The Lands Tribunal deals only with family matters"
-    ], answer: 0,
+      "The Lands Tribunal deals only with family matters",
+      "The Labour Tribunal and the Small Claims Tribunal generally do not allow legal representation",
+      "Tribunal decisions are not subject to any appeal or review"
+    ], answer: 2,
     exp: "The Labour Tribunal and Small Claims Tribunal are low-cost, informal forums where lawyers generally do not appear; the Lands Tribunal handles statutory land matters; tribunals form part of the judicial architecture and are subject to judicial review and statutory appeal routes.",
     trap: "'Tribunals are outside court supervision' is wrong; but note they are not the 'courts' enumerated in Article 81, and their procedure is more flexible."
   },
@@ -501,11 +496,11 @@ const QUESTIONS = [
     id: "q39", cat: "Origins of HK Legal System", type: "single",
     q: "Which of the following is correct about the Sino-British Joint Declaration?",
     opts: [
-      "Signed in Beijing on 19 December 1984 and ratified on 27 May 1985",
       "Signed in Beijing on 19 December 1984 and in force from 1 July 1997",
       "Signed in London in December 1984 and never ratified",
-      "Signed on 1 July 1997 and registered with the UN in 1985"
-    ], answer: 0,
+      "Signed on 1 July 1997 and registered with the UN in 1985",
+      "Signed in Beijing on 19 December 1984 and ratified on 27 May 1985"
+    ], answer: 3,
     exp: "The Joint Declaration was signed in Beijing on 19 December 1984 and the instruments of ratification were exchanged on 27 May 1985; it was registered with the UN on 12 June 1985. Article 3 contains the 12 basic policies, elaborated in Annex I; Britain administered Hong Kong until 1 July 1997.",
     trap: "Keep four dates apart: signature (19 Dec 1984), ratification (27 May 1985), UN registration (12 Jun 1985), handover (1 Jul 1997)."
   },
@@ -513,11 +508,11 @@ const QUESTIONS = [
     id: "q41", cat: "Origins of HK Legal System", type: "single",
     q: "Which of the following is correct about the Application of English Law Ordinance 1966 (AELO)?",
     opts: [
+      "It abolished the reception of English common law in Hong Kong",
       "It deleted the 5 April 1843 cut-off date; common law and equity continue to apply where applicable, subject to applicable UK statutes and local legislation",
       "It made every Act of the UK Parliament automatically applicable in Hong Kong",
-      "It was adopted as a law of the HKSAR in 1997 and remains in force",
-      "It abolished the reception of English common law in Hong Kong"
-    ], answer: 0,
+      "It was adopted as a law of the HKSAR in 1997 and remains in force"
+    ], answer: 1,
     exp: "Section 3, AELO: common law rules and rules of equity continue to apply in Hong Kong where applicable, subject to amendments by applicable UK statutes and local legislation. Section 4: UK Acts apply only if listed in the schedule or expressly/implicitly applicable to Hong Kong. The AELO was not adopted as a law of the HKSAR in 1997, but it still helps identify the pre-existing laws preserved by Articles 8 and 18.",
     trap: "AELO is not part of HKSAR law, yet its text matters because it explains what the 'laws previously in force' were."
   },
@@ -525,11 +520,11 @@ const QUESTIONS = [
     id: "q44", cat: "Case Law & Stare Decisis", type: "single",
     q: "Which statement about House of Lords decisions in Hong Kong is correct?",
     opts: [
-      "Before 1 July 1997 they were not strictly binding but could be treated as a reference where statutory wording was the same; after 1 July 1997 they ceased to be binding under Article 84",
-      "They were strictly binding before 1997 and remain strictly binding after 1997",
       "They were never of any persuasive value in Hong Kong",
-      "They became binding only after 1 July 1997"
-    ], answer: 0,
+      "They became binding only after 1 July 1997",
+      "Before 1 July 1997 they were not strictly binding but could be treated as a reference where statutory wording was the same; after 1 July 1997 they ceased to be binding under Article 84",
+      "They were strictly binding before 1997 and remain strictly binding after 1997"
+    ], answer: 2,
     exp: "de Lasala v de Lasala [1980] AC 546: pre-1997 House of Lords decisions were not strictly binding on Hong Kong courts, but might be treated as a reference on the interpretation of legislation with identical wording. Westco Air-conditioning Ltd v Sui Chong Construction & Engineering Co Ltd (1998) 1 HKC 254: by effect of Article 84, previous House of Lords decisions are no longer binding after the handover.",
     trap: "Distinguish Privy Council decisions on appeal from Hong Kong (binding before 1997 and continued by Articles 8 and 18) from House of Lords decisions (reference only)."
   },
@@ -537,11 +532,11 @@ const QUESTIONS = [
     id: "q45", cat: "The Judiciary", type: "single",
     q: "Which of the following is correct about the Judicial Officers Recommendation Commission (JORC)?",
     opts: [
-      "It is chaired by the Chief Justice and includes the Secretary for Justice, 2 judges, 1 barrister, 1 solicitor and 3 persons not connected with the practice of law",
       "It is chaired by the Chief Executive and consists only of judges",
       "Its recommendations bind the Chief Executive, who must appoint the person recommended",
-      "It is chaired by the Chief Judge of the High Court and includes 5 LegCo members"
-    ], answer: 0,
+      "It is chaired by the Chief Judge of the High Court and includes 5 LegCo members",
+      "It is chaired by the Chief Justice and includes the Secretary for Justice, 2 judges, 1 barrister, 1 solicitor and 3 persons not connected with the practice of law"
+    ], answer: 3,
     exp: "Section 3(1), Judicial Officers Recommendation Commission Ordinance (Cap 92): the Chief Justice is Chairman, the Secretary for Justice is a member, and the Chief Executive appoints 2 judges, 1 barrister, 1 solicitor and 3 persons not connected with legal practice. Under Article 88 the Chief Executive appoints judges on the recommendation of this independent commission; decisions on appointment or promotion do not pass if more than two attending members dissent or abstain (s 3(3A)).",
     trap: "The CE appoints, the JORC recommends — but the recommendation is not a legally binding command to appoint."
   },
@@ -549,18 +544,23 @@ const QUESTIONS = [
     id: "q46", cat: "The Judiciary", type: "single",
     q: "Which judges must be Chinese nationals with no right of abode overseas?",
     opts: [
+      "All judges of the CFA and the Court of Appeal",
       "Only the Chief Justice and the Chief Judge of the High Court",
       "All judges of the Court of Final Appeal",
-      "All judges of the High Court",
-      "All judges of the CFA and the Court of Appeal"
-    ], answer: 0,
+      "All judges of the High Court"
+    ], answer: 1,
     exp: "Article 90(1): the Chief Justice of the CFA and the Chief Judge of the High Court shall be Chinese citizens who are permanent residents of the Region with no right of abode in any foreign country. Other judges may be appointed from other common law jurisdictions; Article 90(2) permits such appointments.",
     trap: "Do not generalise this to all CFA judges. Also compare Article 61 (principal officials) and Article 67 (80% of LegCo members): 90(1) is deliberately narrower."
   },
   {
     id: "q47", cat: "Courts & Tribunals", type: "single",
     q: "A coroner's inquest into a reportable death usually sits with a jury of how many persons?",
-    opts: ["5 persons", "7 persons", "9 persons", "12 persons"], answer: 0,
+    opts: [
+      "9 persons",
+      "12 persons",
+      "5 persons",
+      "7 persons"
+    ], answer: 2,
     exp: "Coroner's Court: inquests are usually held with a jury of 5 persons (in some cases the coroner may sit without a jury). By contrast, criminal trials in the Court of First Instance sit with 7 or 9 jurors.",
     trap: "Do not import the 7/9 CFI criminal jury figure into the Coroner's Court; the five-person figure applies to inquests."
   },
@@ -568,11 +568,11 @@ const QUESTIONS = [
     id: "q48", cat: "Legislation", type: "single",
     q: "After the 2021 electoral system amendments, the 90 members of the Legislative Council are returned as follows:",
     opts: [
-      "40 by the Election Committee, 30 by functional constituencies, 20 by geographical constituencies",
       "35 by the Election Committee, 30 by functional constituencies, 25 by geographical constituencies",
       "50 by the Election Committee, 20 by functional constituencies, 20 by geographical constituencies",
-      "30 by the Election Committee, 30 by functional constituencies, 30 by geographical constituencies"
-    ], answer: 0,
+      "30 by the Election Committee, 30 by functional constituencies, 30 by geographical constituencies",
+      "40 by the Election Committee, 30 by functional constituencies, 20 by geographical constituencies"
+    ], answer: 3,
     exp: "Amended Annex II (Improving Electoral System (Consolidated Amendments) Ordinance 2021): 40 members returned by the Election Committee, 30 by functional constituencies and 20 by geographical constituencies, making 90 in total.",
     trap: "The 90-seat figure is often paired with wrong splits; remember 40/30/20 (EC/FC/GC), not 35/30/25 (the old 70-seat formula)."
   },
@@ -580,11 +580,11 @@ const QUESTIONS = [
     id: "q49", cat: "Legislation", type: "single",
     q: "What is the 'negative vetting' procedure for subsidiary legislation?",
     opts: [
+      "Subsidiary legislation must be approved by the NPCSC before it takes effect",
       "Subsidiary legislation is laid before LegCo after publication in Legal Supplement No 2; LegCo may amend or repeal it by resolution within the scrutiny period (normally 28 days)",
       "Subsidiary legislation takes effect only after LegCo passes a motion approving it",
-      "Subsidiary legislation must be approved by the Chief Executive before publication",
-      "Subsidiary legislation must be approved by the NPCSC before it takes effect"
-    ], answer: 0,
+      "Subsidiary legislation must be approved by the Chief Executive before publication"
+    ], answer: 1,
     exp: "Negative vetting: routine subsidiary legislation is laid before LegCo immediately after publication in Legal Supplement No 2; any objecting legislator must take the initiative to move an amendment, normally within 28 days after the sitting at which it was laid. Positive vetting requires the subsidiary legislation to be subject to the approval of LegCo.",
     trap: "Positive = LegCo must approve; negative = it takes effect unless LegCo acts against it. Do not reverse the two labels."
   },
@@ -592,11 +592,11 @@ const QUESTIONS = [
     id: "q50", cat: "Legal Profession", type: "single",
     q: "Which of the following is correct about the legal profession in Hong Kong?",
     opts: [
-      "A lawyer practises as either a solicitor or a barrister, not both at the same time; barristers must practise alone",
-      "A lawyer may be admitted as both solicitor and barrister and practise in partnership",
       "Solicitors have rights of audience in all courts",
-      "Barristers are regulated by the Law Society of Hong Kong"
-    ], answer: 0,
+      "Barristers are regulated by the Law Society of Hong Kong",
+      "A lawyer practises as either a solicitor or a barrister, not both at the same time; barristers must practise alone",
+      "A lawyer may be admitted as both solicitor and barrister and practise in partnership"
+    ], answer: 2,
     exp: "Article 94 preserves the pre-1997 system. A lawyer cannot be both a solicitor and a barrister at the same time. Barristers specialise in litigation and advocacy, must practise alone (not in partnership), and are regulated by the Bar Association; solicitors are regulated by the Law Society under the Legal Practitioners Ordinance (Cap 159).",
     trap: "Barristers may share chambers and costs, but that is not a partnership. Rights of audience differ: solicitors do not appear in all courts."
   },
@@ -606,18 +606,23 @@ const QUESTIONS = [
     id: "q51", cat: "Legislation", type: "single",
     q: "Under the literal rule of statutory interpretation, a court will:",
     opts: [
-      "Give the words their ordinary and natural meaning, even if that leads to an absurd or unforeseen result",
       "Reject the ordinary meaning whenever it produces an absurd result",
       "Always prefer the purpose of the statute over its wording",
-      "Admit preparatory materials to establish the legislature's intention"
-    ], answer: 0,
+      "Admit preparatory materials to establish the legislature's intention",
+      "Give the words their ordinary and natural meaning, even if that leads to an absurd or unforeseen result"
+    ], answer: 3,
     exp: "Literal rule (also called the grammatical approach): where the words are clear and unambiguous they must be given their ordinary and natural meaning, even if this leads to absurdity or unforeseen consequences (Vacher & Sons Ltd v London Society of Compositors [1913] AC 107; Re Law Kin Man [1994] 2 HKC 118). Technical words are given their technical meaning. The rule does not set out to find the legislature's intention.",
     trap: "Literal rule ≠ seeking intention. Absurdity is the business of the golden rule, not a reason to rewrite plain words under the literal rule."
   },
   {
     id: "q52", cat: "Legislation", type: "single",
     q: "Which approach allows a court to reject an absurd literal meaning and adopt a more sensible one?",
-    opts: ["The golden rule", "The literal rule", "The mischief rule", "The ejusdem generis rule"], answer: 0,
+    opts: [
+      "The ejusdem generis rule",
+      "The golden rule",
+      "The literal rule",
+      "The mischief rule"
+    ], answer: 1,
     exp: "Golden rule: where the words are ambiguous, the court may reject a meaning that produces a manifestly absurd or repugnant result and adopt a more sensible meaning, to give effect to the legislature's intention — to avoid the absurdity, but no more. Example: Re Sigworth [1935] Ch 89 (a murderer could not inherit from his victim).",
     trap: "The golden rule is limited to avoiding absurdity; it is not a general licence to substitute the court's own view of what is fair."
   },
@@ -625,11 +630,11 @@ const QUESTIONS = [
     id: "q53", cat: "Legislation", type: "single",
     q: "Under the mischief rule, the court:",
     opts: [
-      "Construes the words so as to suppress the mischief and advance the remedy intended by the legislature, and may look at preparatory materials to identify that mischief",
-      "Gives the words their plain meaning regardless of the legislature's purpose",
       "Rewrites the statute to achieve a just result in the case",
-      "May look only at the words of the statute and nothing else"
-    ], answer: 0,
+      "May look only at the words of the statute and nothing else",
+      "Construes the words so as to suppress the mischief and advance the remedy intended by the legislature, and may look at preparatory materials to identify that mischief",
+      "Gives the words their plain meaning regardless of the legislature's purpose"
+    ], answer: 2,
     exp: "Mischief rule: the court identifies the mischief the legislature sought to remedy and the intended remedy, and construes the legislation to suppress the mischief and advance the remedy. It may look at preparatory materials (e.g. statements by promoters, explanatory statements, Hansard) only to ascertain the mischief. Examples: Smith v Hughes [1960] 1 WLR 830; Cheng Chung-Wai [1980] HKLR 593.",
     trap: "Under the mischief rule preparatory materials are admissible to find the mischief, not to override clear words."
   },
@@ -637,11 +642,11 @@ const QUESTIONS = [
     id: "q54", cat: "Legislation", type: "single",
     q: "Which statement reflects the purposive approach applied by the Hong Kong courts?",
     opts: [
-      "The relevant provisions are read together as a purposive unity in their legal and social setting, and materials outside the statute may be considered",
       "The court is confined to the ordinary meaning of the words used",
       "The court may disregard the statutory text if it conflicts with the purpose",
-      "It applies only to criminal statutes"
-    ], answer: 0,
+      "It applies only to criminal statutes",
+      "The relevant provisions are read together as a purposive unity in their legal and social setting, and materials outside the statute may be considered"
+    ], answer: 3,
     exp: "Medical Council of Hong Kong v Chow Siu Shek (2000) 3 HKCFAR 144 (Bokhary J): read all relevant provisions together in the context of the whole statute as a purposive unity in its appropriate legal and social setting; identify the interpretative considerations and, if they conflict, weigh and balance them. Section 19 of the Interpretation and General Clauses Ordinance (Cap 1) ('fair, large and liberal construction') is regarded as the first principle and points towards the purposive approach.",
     trap: "Purposive approach does not allow the court to ignore the text — it reads the text in its purpose and context."
   },
@@ -649,11 +654,11 @@ const QUESTIONS = [
     id: "q55", cat: "Legislation", type: "single",
     q: "Where the Chinese and English texts of an ordinance differ in meaning, s.10B(3) of the Interpretation and General Clauses Ordinance requires the court to:",
     opts: [
+      "Declare the provision void for uncertainty",
       "Adopt the meaning which best reconciles the texts, having regard to the object and purposes of the ordinance",
       "Prefer the Chinese text in all cases",
-      "Prefer the English text in all cases",
-      "Declare the provision void for uncertainty"
-    ], answer: 0,
+      "Prefer the English text in all cases"
+    ], answer: 1,
     exp: "Section 10B(2) presumes that the two authentic texts have the same meaning; s.10B(3): where a comparison discloses a difference of meaning which the ordinary rules do not resolve, the meaning which best reconciles the texts, having regard to the object and purposes of the ordinance, shall be adopted. Section 10C(1): a common law expression in the English text is construed in accordance with its common law meaning.",
     trap: "Neither language version prevails. The bilingual text is one statute, and the court reconciles the two texts."
   },
@@ -661,11 +666,11 @@ const QUESTIONS = [
     id: "q56", cat: "Courts & Tribunals", type: "single",
     q: "When sentencing for a single offence, a magistrate generally cannot impose more than:",
     opts: [
-      "2 years' imprisonment and a fine of HK$100,000",
-      "7 years' imprisonment and an unlimited fine",
       "3 years' imprisonment for a single offence and a fine of HK$500,000",
-      "Life imprisonment"
-    ], answer: 0,
+      "Life imprisonment",
+      "2 years' imprisonment and a fine of HK$100,000",
+      "7 years' imprisonment and an unlimited fine"
+    ], answer: 2,
     exp: "Magistrates' Courts: generally a maximum of 2 years' imprisonment for an individual offence, or a total of 3 years for a combination of two or more offences, or a fine of HK$100,000; certain offences carry greater sentencing powers. Special magistrates deal with more routine matters and have less sentencing power.",
     trap: "2 years is per offence; 3 years is the aggregate for multiple offences. 7 years is the District Court's limit."
   },
@@ -673,11 +678,11 @@ const QUESTIONS = [
     id: "q57", cat: "Courts & Tribunals", type: "single",
     q: "Which of the following is correct about the District Court?",
     opts: [
-      "It has civil jurisdiction over monetary claims up to HK$3 million and criminal sentencing power up to 7 years' imprisonment; it sits without a jury",
       "It has unlimited civil jurisdiction and sits with a jury in serious criminal cases",
       "Its civil limit is HK$75,000 and its criminal sentencing limit is 2 years",
-      "It hears appeals from the Court of First Instance"
-    ], answer: 0,
+      "It hears appeals from the Court of First Instance",
+      "It has civil jurisdiction over monetary claims up to HK$3 million and criminal sentencing power up to 7 years' imprisonment; it sits without a jury"
+    ], answer: 3,
     exp: "District Court: civil monetary claims up to HK$3 million (a plaintiff may abandon the excess); land claims where annual rent/rateable value is up to HK$320,000; criminal jurisdiction covers most indictable offences except murder, manslaughter and rape; sentencing up to 7 years; no jury; matrimonial causes and adoptions must be commenced there.",
     trap: "HK$75,000 belongs to the Small Claims Tribunal; 2 years to magistrates; 'unlimited original jurisdiction' to the CFI."
   },
@@ -685,11 +690,11 @@ const QUESTIONS = [
     id: "q58", cat: "Courts & Tribunals", type: "single",
     q: "Which is a condition for an appeal from the Court of Appeal to the Court of Final Appeal in a civil matter?",
     opts: [
+      "The Chief Executive grants leave to appeal",
       "The question of law involved is of great general or public importance",
       "The amount in dispute exceeds HK$3 million",
-      "The Court of Appeal certifies that its judgment was unanimous",
-      "The Chief Executive grants leave to appeal"
-    ], answer: 0,
+      "The Court of Appeal certifies that its judgment was unanimous"
+    ], answer: 1,
     exp: "Appeals to the CFA require leave. Civil appeals from the CA: the question of law involved must be of great general or public importance. Criminal appeals: a point of law of great and general importance is involved, or substantial and grave injustice has been done. Article 82: the CFA may invite judges from other common law jurisdictions to sit.",
     trap: "Leave is required in both civil and criminal appeals; the criminal test has an alternative limb (substantial and grave injustice), the civil test does not."
   },
@@ -697,18 +702,23 @@ const QUESTIONS = [
     id: "q59", cat: "Courts & Tribunals", type: "single",
     q: "Which of the following is correct about the Small Claims Tribunal?",
     opts: [
-      "It handles monetary claims not exceeding HK$75,000, and legal representation is generally not allowed",
-      "It handles claims up to HK$3 million, and lawyers may appear",
       "It handles only employment disputes",
-      "It is a division of the Court of First Instance"
-    ], answer: 0,
+      "It is a division of the Court of First Instance",
+      "It handles monetary claims not exceeding HK$75,000, and legal representation is generally not allowed",
+      "It handles claims up to HK$3 million, and lawyers may appear"
+    ], answer: 2,
     exp: "Small Claims Tribunal: minor monetary claims not exceeding HK$75,000; informal hearing; no legal representation is allowed. Employment disputes go to the Labour Tribunal, which also does not allow legal representation.",
     trap: "Do not confuse the $75,000 Small Claims limit with the $3 million District Court limit."
   },
   {
     id: "q60", cat: "Courts & Tribunals", type: "single",
     q: "Juvenile Courts hear criminal cases against children and young persons aged:",
-    opts: ["10 to 16, except homicide", "7 to 14, except homicide", "10 to 18, including homicide", "12 to 16, including all offences"], answer: 0,
+    opts: [
+      "7 to 14, except homicide",
+      "10 to 18, including homicide",
+      "12 to 16, including all offences",
+      "10 to 16, except homicide"
+    ], answer: 3,
     exp: "Juvenile Courts sit within Magistrates' Courts and hear criminal cases against children and young persons aged 10 to 16, with the exception of homicide. Proceedings are less formal, the defendant is not required to sit in the dock and is normally accompanied by parents; proceedings are not open to the public. More serious cases are transferred to the District Court or committed to the CFI.",
     trap: "Homicide is the exception, and the upper age is 16 — not 18."
   },
