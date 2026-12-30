@@ -108,45 +108,6 @@
 const QUESTIONS = [
   /* ---------- A. Constitutional & History ---------- */
   {
-    id: "q1", cat: "Origins of HK Legal System", type: "single",
-    q: "Which of the following pairings of territory and treaty/arrangement is correct?",
-    opts: [
-      "Hong Kong Island — Convention of Peking 1860",
-      "Kowloon peninsula — Treaty of Nanking 1842",
-      "New Territories and outlying islands — Convention of Peking 1898, under a 99-year lease",
-      "New Territories — ceded to Britain in perpetuity by the Treaty of Nanking"
-    ], answer: 2,
-    exp: "Treaty of Nanking (signed 1842, ratified 1843) ceded Hong Kong Island to Britain in perpetuity; the Convention of Peking 1860 ceded the Kowloon peninsula in perpetuity; the Convention of Peking 1898 leased the New Territories and outlying islands for 99 years (expiring 30 June 1997).",
-    trap: "Three different instruments: 1842 Hong Kong Island, 1860 Kowloon, 1898 New Territories lease."
-  },
-  {
-    id: "q2", cat: "Origins of HK Legal System", type: "single",
-    q: "The direct basis for the continuation of pre-existing laws after 1997 is:",
-    opts: ["The Sino-British Joint Declaration", "Article 8 of the Basic Law", "Article 160 of the Basic Law", "The Hong Kong Reunification Ordinance 1997"], answer: 1,
-    exp: "Article 8: the common law, rules of equity, ordinances, subordinate legislation and customary law are maintained, except for any that contravene the Basic Law or are subsequently amended by the Legislature. Article 160 is the NPCSC mechanism for adopting (or declaring in contravention) pre-existing laws; the Reunification Ordinance handled adaptation.",
-    trap: "Article 8 (maintenance) vs Article 160 (adoption and vetting) do different jobs. High scorers often cite the wrong Article."
-  },
-  {
-    id: "q3", cat: "Origins of HK Legal System", type: "single",
-    q: "Under Article 2 of the Basic Law, the Hong Kong Special Administrative Region enjoys:",
-    opts: ["Full autonomy", "A high degree of autonomy, and executive, legislative and independent judicial power, including that of final adjudication", "All powers except defence", "Residual powers granted by the Central Authorities"], answer: 1,
-    exp: "Article 2: the NPC authorises the HKSAR to exercise a high degree of autonomy and to enjoy executive, legislative and independent judicial power, including that of final adjudication, in accordance with the Basic Law. Article 12: the HKSAR is a local administrative region directly under the Central People's Government.",
-    trap: "Full autonomy is the wrong phrase. But independent judicial power and final adjudication are genuinely conferred by Article 19 — do not mark them wrong just because they sound strong."
-  },
-  {
-    id: "q4", cat: "Origins of HK Legal System", type: "single",
-    q: "Which of the following statements about Article 18 of the Basic Law is NOT correct?",
-    opts: [
-      "National laws may be applied in Hong Kong only if listed in Annex III",
-      "Annex III laws are applied locally by promulgation or legislation by the Region",
-      "Annex III is confined to defence, foreign affairs and matters outside the limits of the Region's autonomy",
-      "The Central People's Government may order the application of relevant national laws in a state of war or emergency",
-      "All national laws apply automatically in Hong Kong"
-    ], answer: 4,
-    exp: "Article 18(2): national laws shall not be applied except those listed in Annex III; 18(3): Annex III laws are applied by promulgation or local legislation and are confined to defence, foreign affairs and matters outside autonomy; 18(4): in a state of war or turmoil/emergency, the Central People's Government may order the application of relevant national laws. National laws do not apply automatically.",
-    trap: "Under 18(4) the actor is the Central People's Government, not the NPCSC; adding to or deleting from Annex III is for the NPCSC (after consulting the Basic Law Committee and the SAR Government)."
-  },
-  {
     id: "q5", cat: "Origins of HK Legal System", type: "single",
     q: "Which of the following statements about the amendment procedure in Article 159 is NOT correct?",
     opts: [
@@ -158,18 +119,6 @@ const QUESTIONS = [
     ], answer: 3,
     exp: "Article 159: amendment power belongs to the NPC; bills may be proposed by the NPCSC, the State Council and the HKSAR; a HKSAR bill needs 2/3 of the Region's NPC deputies, 2/3 of all LegCo members and the CE's consent; no amendment may contravene the established basic policies. LegCo has no power to amend the Basic Law on its own.",
     trap: "Don't confuse Article 159 (amendment) with Article 158 (interpretation); and it is two-thirds of the Hong Kong NPC deputies, not of all NPC deputies."
-  },
-  {
-    id: "q6", cat: "Origins of HK Legal System", type: "single",
-    q: "Under Article 160 of the Basic Law, pre-1997 laws which contravene the Basic Law are:",
-    opts: [
-      "Automatically repealed by the HKSAR Legislative Council",
-      "Declared not to be adopted by the NPCSC",
-      "Amended by the Central People's Government",
-      "Void because they were never validly enacted"
-    ], answer: 1,
-    exp: "Article 160: upon the establishment of the HKSAR, the laws previously in force shall be adopted except those which the NPCSC declares to be in contravention of the Basic Law; if any such laws are later discovered, they shall be amended or cease to have force in accordance with the prescribed procedure.",
-    trap: "The declaring body is the NPCSC, not the HKSAR Legislative Council."
   },
 
   /* ---------- B. Sources of Law ---------- */
@@ -497,19 +446,6 @@ const QUESTIONS = [
 
   /* ---------- G. Legislature ---------- */
   {
-    id: "q34", cat: "Legislation", type: "single",
-    q: "Which of the following statements about members' bills (Article 74) and the enactment of bills (Article 76) is NOT correct?",
-    opts: [
-      "Bills relating to public expenditure, political structure or the operation of the government may not be introduced by members individually or jointly",
-      "Bills relating to government policies require the written consent of the Chief Executive",
-      "Members may propose amendments to any bill without restriction",
-      "Government bills are introduced by the government",
-      "A bill passed by LegCo takes effect only after it is signed and promulgated by the Chief Executive"
-    ], answer: 2,
-    exp: "Article 74: members may introduce bills not relating to public expenditure, political structure or the operation of the government; bills relating to government policies need the CE's written consent. Article 76: a bill takes effect only after signature and promulgation by the CE.",
-    trap: "'Members can introduce any bill' is wrong; and the three prohibited subject areas are separate from the 'government policy' consent requirement — many answers give only one."
-  },
-  {
     id: "q35", cat: "Legislation", type: "single",
     q: "After the CE returns a bill to LegCo and LegCo passes it again by a two-thirds majority of all members, what happens next?",
     opts: [
@@ -574,18 +510,6 @@ const QUESTIONS = [
     trap: "Keep four dates apart: signature (19 Dec 1984), ratification (27 May 1985), UN registration (12 Jun 1985), handover (1 Jul 1997)."
   },
   {
-    id: "q40", cat: "Origins of HK Legal System", type: "single",
-    q: "When was the Basic Law of the HKSAR adopted, and when did it come into force?",
-    opts: [
-      "Adopted on 4 April 1990; in force on 1 July 1997",
-      "Adopted on 19 December 1984; in force on 27 May 1985",
-      "Adopted and in force on 1 July 1997",
-      "Adopted and in force on 4 April 1990"
-    ], answer: 0,
-    exp: "The NPC adopted the third and final draft of the Basic Law on 4 April 1990; it came into force on 1 July 1997 when China resumed exercise of sovereignty over Hong Kong.",
-    trap: "Enactment date (1990) is not the commencement date (1997) — and the Basic Law was not drafted by the Sino-British Joint Liaison Group."
-  },
-  {
     id: "q41", cat: "Origins of HK Legal System", type: "single",
     q: "Which of the following is correct about the Application of English Law Ordinance 1966 (AELO)?",
     opts: [
@@ -596,30 +520,6 @@ const QUESTIONS = [
     ], answer: 0,
     exp: "Section 3, AELO: common law rules and rules of equity continue to apply in Hong Kong where applicable, subject to amendments by applicable UK statutes and local legislation. Section 4: UK Acts apply only if listed in the schedule or expressly/implicitly applicable to Hong Kong. The AELO was not adopted as a law of the HKSAR in 1997, but it still helps identify the pre-existing laws preserved by Articles 8 and 18.",
     trap: "AELO is not part of HKSAR law, yet its text matters because it explains what the 'laws previously in force' were."
-  },
-  {
-    id: "q42", cat: "Origins of HK Legal System", type: "single",
-    q: "What is the constitutional basis for the enactment of the Basic Law?",
-    opts: [
-      "Article 31 of the PRC Constitution (read with Article 62(14))",
-      "Article 8 of the Basic Law",
-      "The Sino-British Joint Declaration alone",
-      "Article 160 of the Basic Law"
-    ], answer: 0,
-    exp: "Article 31 of the 1982 PRC Constitution allows the state to establish special administrative regions whose systems are prescribed by laws enacted by the NPC; Article 62(14) gives the NPC power to decide on their establishment and systems. The NPC Decision of 4 April 1990 stated that the Basic Law is consistent with the PRC Constitution.",
-    trap: "The Joint Declaration supplied the policies, not the legal authority to enact the Basic Law. The PRC Constitution is not a 'listed' source under the Basic Law, but Article 31 is the enabling provision."
-  },
-  {
-    id: "q43", cat: "Origins of HK Legal System", type: "single",
-    q: "Under Article 11 of the Basic Law, the systems and policies practised in the HKSAR are based on:",
-    opts: [
-      "The provisions of the Basic Law itself",
-      "The 1982 PRC Constitution",
-      "The Sino-British Joint Declaration",
-      "The Hong Kong Reunification Ordinance"
-    ], answer: 0,
-    exp: "Article 11: in accordance with Article 31 of the PRC Constitution, the systems and policies practised in the HKSAR shall be based on the provisions of the Basic Law; no law enacted by the LegCo shall contravene it.",
-    trap: "The PRC Constitution is not listed as a source of HKSAR law; most of its provisions address the mainland system and would conflict with the Basic Law."
   },
   {
     id: "q44", cat: "Case Law & Stare Decisis", type: "single",
@@ -1103,6 +1003,451 @@ const QUESTIONS = [
     ], answer: 2,
     exp: "Article 74: members may introduce bills that do not relate to public expenditure, political structure or the operation of the government; bills relating to government policy require the written consent of the Chief Executive before introduction.",
     trap: "B omits the CE's written consent for government-policy bills; D wrongly requires consent for all four categories instead of prohibiting three."
+  },
+
+  {
+    id: "q86", cat: "Access to Justice", type: "single",
+    q: "Legal aid in Hong Kong is provided by the Legal Aid Department under which principal source of law?",
+    opts: [
+      "The Legal Aid Services Council Ordinance (Cap 489)",
+      "The Legal Aid in Criminal Cases Rules (Cap 221D)",
+      "The Legal Aid Ordinance (Cap 91)",
+      "The Legal Aid Regulations (Cap 91A)"
+    ], answer: 2,
+    exp: "Legal aid is assistance and/or representation by lawyers in court proceedings provided by the Legal Aid Department under the Legal Aid Ordinance (Cap 91). Cap 91A (Legal Aid Regulations) and Cap 91B (Assessment of Resources and Contributions Regulations) are subsidiary legislation made under it; Cap 221D governs criminal legal aid under the Criminal Procedure Ordinance (Cap 221); Cap 489 establishes the Legal Aid Services Council.",
+    trap: "Do not confuse the umbrella Ordinance (Cap 91) with its subsidiary regulations (91A/91B) or with the criminal rules (221D); only Cap 489 belongs to the Council."
+  },
+  {
+    id: "q87", cat: "Access to Justice", type: "single",
+    q: "An application for ordinary legal aid is rejected by the Director of Legal Aid. To whom, and within what time, may the applicant appeal in writing?",
+    opts: [
+      "To the Legal Aid Review Committee, within 14 days",
+      "To the Registrar of the High Court, within 14 days of the notice of rejection",
+      "To the Court of Appeal, within 28 days",
+      "To the Chief Executive, within 30 days"
+    ], answer: 1,
+    exp: "Under s 26(1) LAO an unsuccessful applicant may appeal in writing to the Registrar of the High Court, and s 26(2) LAO requires this within 14 days of the notice rejecting the application. In criminal cases a judge or District Judge may also order that legal aid be granted to an applicant rejected by the LAD (r 8(3) LACCR).",
+    trap: "The 14-day written appeal to the Registrar is the ordinary route; the Legal Aid Review Committee is used only where what was refused was legal aid for an appeal or leave to appeal to the CFA."
+  },
+  {
+    id: "q88", cat: "Access to Justice", type: "single",
+    q: "Where the Director of Legal Aid refuses legal aid for an appeal, or an application for leave to appeal, to the Court of Final Appeal, the correct avenue of challenge is:",
+    opts: [
+      "an appeal in writing to the Registrar of the High Court within 14 days under s 26(2) LAO",
+      "an application for judicial review to the Court of First Instance",
+      "a personal review of the file by the Director of Legal Aid",
+      "an appeal to the Legal Aid Review Committee under s 26A(1) LAO"
+    ], answer: 3,
+    exp: "For refusals in respect of appeals or applications for leave to appeal to the CFA, s 26(1A) LAO provides that a different appeal procedure applies: an appeal lies to the Legal Aid Review Committee under s 26A(1) LAO. As described in the course materials, the Committee comprises the Registrar of the High Court, one barrister chosen by the Bar Association and one solicitor chosen by the Law Society.",
+    trap: "Remember the split: ordinary refusals = Registrar, 14 days; CFA appeal refusals = Legal Aid Review Committee."
+  },
+  {
+    id: "q89", cat: "Access to Justice", type: "single",
+    q: "A defendant is to be tried in the Magistrates' Courts on a criminal charge. Where should he seek legal representation for the trial?",
+    opts: [
+      "The Duty Lawyer Scheme, administered by the Duty Lawyer Service",
+      "The Legal Aid in Criminal Cases Scheme under rule 4(1) LACCR",
+      "The Supplementary Legal Aid Scheme",
+      "The Free Legal Advice Scheme"
+    ], answer: 0,
+    exp: "The Legal Aid in Criminal Cases Scheme (r 4(1) LACCR) covers practically all criminal proceedings in the District Court, CFI, CA and CFA, plus committal proceedings in the magistrates' courts (r 4(1)(j)), but it is NOT available for trials in the magistrates' courts. Trials there are covered by the Duty Lawyer Scheme, run by the Duty Lawyer Service, a company jointly administered by the Hong Kong Bar Association and the Law Society.",
+    trap: "Committal proceedings in the magistrates' courts ARE covered by criminal legal aid; summary trials there are NOT — they go to the Duty Lawyer Scheme."
+  },
+  {
+    id: "q90", cat: "Access to Justice", type: "single",
+    q: "Which statement about the financial test and charges under the Duty Lawyer Scheme is correct?",
+    opts: [
+      "Legal representation is free of charge on every appearance, however many appearances there are",
+      "The means test applies on the first appearance and requires a sliding-scale interim contribution",
+      "The first occasion on which a defendant appears before a magistrates' court on a particular charge is free; later appearances are subject to a means test on gross annual income (limit HK$236,430 as of 1 June 2026) with one fixed handling charge of HK$670",
+      "The means test uses the same HK$452,320 limit as the Ordinary Legal Aid Scheme and the same deductions"
+    ], answer: 2,
+    exp: "Under the Duty Lawyer Scheme representation is free on the first occasion a defendant appears before a magistrates' court on a particular charge; subsequent appearances (and representation elsewhere, except before a juvenile court) are subject to a means test based on the defendant's gross annual income with no deductions, up to HK$236,430 as of 1 June 2026, plus a single fixed handling charge of HK$670 regardless of how long the trial lasts.",
+    trap: "Note three differences from OLAS: gross income with no deductions, a much lower limit, and a flat handling charge instead of a sliding-scale contribution."
+  },
+  {
+    id: "q91", cat: "Access to Justice", type: "single",
+    q: "Which statement about the merits test for legal aid in criminal cases is correct?",
+    opts: [
+      "The s 10(3) 'reasonable grounds' test applies to every criminal case",
+      "There is no merits test for charges of murder, treason or piracy with violence; for other offences the Director must be satisfied that legal aid is desirable in the interests of justice",
+      "There is no merits test in any criminal case, so every applicant who passes the means test receives legal aid",
+      "The merits test is applied more strictly to trials than to applications for legal aid for an appeal"
+    ], answer: 1,
+    exp: "Rule 13(1) LACCR removes the merits test for proceedings relating to murder, treason or piracy with violence, so legal aid is granted to all such defendants who pass the means test. For all other criminal cases, rule 6 LACCR provides that the Director shall not grant the application unless satisfied that legal aid is desirable in the interests of justice. For appeals the test is applied more strictly: aid normally only where there is a substantial matter of law or fact amounting to a reasonable, arguable ground (R v Fu Yan).",
+    trap: "The civil s 10(3) formula does not govern criminal cases; and note the direction of strictness — appeals, not trials, are treated more strictly."
+  },
+  {
+    id: "q92", cat: "Access to Justice", type: "single",
+    q: "Which statement about who may apply for legal aid in Hong Kong is correct?",
+    opts: [
+      "An applicant must have resided in Hong Kong for at least three years immediately before applying",
+      "Only Hong Kong permanent residents may apply",
+      "A Hong Kong resident may obtain legal aid for proceedings in any jurisdiction",
+      "Non-residents such as refugees and foreign domestic helpers may apply — there is no residency requirement (reflecting the ICCPR) — but legal aid covers only proceedings in Hong Kong"
+    ], answer: 3,
+    exp: "The course materials state that persons who are not Hong Kong residents may also apply (for example refugees and domestic helpers), since the ICCPR requires that no residency requirement be imposed, and that legal aid is available only for proceedings in Hong Kong. The Legal Aid Department administers all schemes for cases in the District Court, CFI, CA and CFA.",
+    trap: "Legal aid has no residency rule at all, but it is strictly territorial: foreign proceedings are outside the schemes."
+  },
+  {
+    id: "q93", cat: "Access to Justice", type: "single",
+    q: "Which of the following civil proceedings is expressly excluded from ordinary legal aid by Schedule 2, Part 2 of the Legal Aid Ordinance?",
+    opts: [
+      "Recovery of business loans",
+      "Employees' compensation claims",
+      "Matrimonial proceedings",
+      "Negligence claims"
+    ], answer: 0,
+    exp: "Schedule 2 Part 2 LAO excludes, among others, defamation (except defending a counterclaim in defamation), money claims in derivatives of securities, currency futures and other futures contracts (unless fraud, misrepresentation or deception is involved), recovery of business loans, most company and partnership disputes, and claims in the Small Claims and Labour Tribunals (where legal representation is not allowed). Employees' compensation, matrimonial proceedings, contract, negligence, landlord and tenant and inquests fall within Schedule 2 Part 1.",
+    trap: "The defamation exclusion is qualified: aid may be granted to defend a counterclaim of defamation."
+  },
+  {
+    id: "q94", cat: "Access to Justice", type: "single",
+    q: "Which statement about the Free Legal Advice Scheme is correct?",
+    opts: [
+      "It provides free court representation for persons who fail the means test",
+      "An applicant may return for follow-up appointments on the same matter",
+      "It is operated by the Duty Lawyer Service: after referral, one single interview of about 20-30 minutes giving general advice; there is no means test and no charge, and neither follow-up advice nor formal representation is available",
+      "It is operated by the Legal Aid Department and confined to applicants within the HK$452,320 limit"
+    ], answer: 2,
+    exp: "The Free Legal Advice Scheme is also operated by the Duty Lawyer Service: the applicant needs a referral to book an appointment at a Legal Advice Centre staffed by volunteer lawyers, and receives one single interview of about 20 to 30 minutes giving general advice on the case. There is no means test and no charge, but follow-up advice and formal legal representation cannot be obtained through the scheme.",
+    trap: "Free legal advice is not legal representation; the recorded-information scheme is Tel-Law (80 topics in 8 groups), a different animal."
+  },
+  {
+    id: "q95", cat: "Access to Justice", type: "single",
+    q: "Which of the following is correct about the Legal Aid Services Council?",
+    opts: [
+      "It is established by the Legal Aid Ordinance (Cap 91) and hears appeals against refusals of legal aid",
+      "It is established by s 3(1) of the Legal Aid Services Council Ordinance (Cap 489) to supervise the provision of legal aid services by the LAD and advise the Chief Executive on legal aid policy, but it has no power over the day-to-day administration of the schemes",
+      "It administers the Supplementary Legal Aid Fund and sets its financial eligibility limit",
+      "It reviews decisions of the Director of Legal Aid in criminal cases"
+    ], answer: 1,
+    exp: "The Legal Aid Services Council is established under s 3(1) of the Legal Aid Services Council Ordinance (Cap 489) to supervise the provision of legal aid services in Hong Kong by the Legal Aid Department, oversee its administration and advise the Chief Executive on legal aid policy; it has no power over the day-to-day administration of the various schemes. Appeals and reviews lie elsewhere: s 26/26A LAO and r 8(3) LACCR.",
+    trap: "The Council is a supervisory and policy-advisory body; the Director of Legal Aid runs the schemes day to day, and the Registrar/Review Committee handle refusals."
+  },
+  {
+    id: "q96", cat: "Access to Justice", type: "single",
+    q: "Which statement about recovering costs after a successful aided civil action is correct?",
+    opts: [
+      "The Director of Legal Aid's first charge under s 18A LAO extends only to money recovered in Hong Kong, not to property overseas",
+      "An aided person who wins is never liable to contribute to costs once the other side is ordered to pay",
+      "Where the recovered asset is the aided person's home, the Department will insist that it be sold to satisfy the charge",
+      "The Director has a first charge under s 18A LAO over sums or property recovered (in Hong Kong or overseas), but where the property is the aided person's home the Department will normally not insist on a sale, though a charge may be registered with interest; the first HK$9,790 of monthly maintenance is exempt"
+    ], answer: 3,
+    exp: "Under s 18A LAO the Director normally has a first charge on everything recovered through the action to the extent necessary to repay the costs of providing legal aid, including any sums payable or property, whether in Hong Kong or overseas, with interim contributions and costs recovered from the other party taken into account. Where the recovered property is used as a home, s 18A(3B) means the Department will normally not insist on a sale, but will register a charge on the property plus interest; exemptions include the first HK$9,790 of monthly maintenance for a spouse or former spouse.",
+    trap: "Two easy traps: the charge reaches overseas assets, and a home is charged rather than forcibly sold (s 18A(3B))."
+  },
+  {
+    id: "q97", cat: "Legal Profession", type: "single",
+    q: "Which statement about solicitors' rights of audience in Hong Kong is correct?",
+    opts: [
+      "Solicitors have unrestricted rights of audience in all courts and tribunals",
+      "Solicitors may appear in the Court of Final Appeal only with the leave of the Chief Justice",
+      "Solicitors have full rights of audience in the magistrates' courts, the District Court and the tribunals, and limited rights at chamber hearings in the CFI and CA, but otherwise no rights of audience in the higher courts",
+      "Solicitors have no rights of audience in any court and must always brief counsel to appear"
+    ], answer: 2,
+    exp: "Solicitors have full rights of audience in the magistrates' courts, the District Court and in tribunals, and limited rights to appear at chamber hearings in the CFI and CA, but otherwise no rights of audience in the higher courts (CFI, CA, CFA). Barristers, by contrast, have unrestricted rights of audience wherever legal representation is permitted.",
+    trap: "Do not generalise from the magistrates' courts: in the High Court and above a solicitor needs higher rights, otherwise a barrister must be briefed."
+  },
+  {
+    id: "q98", cat: "Legal Profession", type: "single",
+    q: "Under section 39I(2) of the Legal Practitioners Ordinance, the 'requisite experience' for an application for higher rights of audience requires:",
+    opts: [
+      "At least 5 years of post-qualification experience as a lawyer within the 7 years immediately before the application, including at least 2 years practising in Hong Kong",
+      "At least 7 years of post-qualification experience within the 10 years immediately before the application, including at least 5 years practising in Hong Kong",
+      "At least 2 years of post-qualification experience within the 5 years immediately before the application, including at least 1 year practising in Hong Kong",
+      "At least 10 years of practice in any jurisdiction, with no requirement of practice in Hong Kong"
+    ], answer: 0,
+    exp: "Section 39I(2)(b) requires at least 5 years of post-qualification experience practising as a lawyer within the 7 years immediately before the application, and s.39I(2)(a) requires at least 2 years of that experience to be gained practising in Hong Kong. In addition the applicant must show sufficient litigation experience within the 3 years before applying, in both written and oral advocacy (s.39L), and must hold a current practising certificate (s.39I(1)(a)).",
+    trap: "The 5 years, the 7-year window and the 2-year Hong Kong minimum are easy to swap; the application regime sits in s.39I, not in the general admission provisions."
+  },
+  {
+    id: "q99", cat: "Legal Profession", type: "single",
+    q: "Which statement about the cab-rank rule in Hong Kong is correct?",
+    opts: [
+      "It applies to both solicitors and barristers, requiring both to accept any client who can pay the fee",
+      "It binds a practising barrister to accept any instruction to appear before a court in a field in which the barrister professes to practise, at the usual fee, and it does not apply to solicitors",
+      "It obliges a barrister to accept every instruction offered, with no exception even where there is a conflict of interest",
+      "It requires barristers to charge a fixed fee set by the Bar Association"
+    ], answer: 1,
+    exp: "A practising barrister is bound to accept any instruction to appear before a court in the field in which he professes to practise, at his usual fee having regard to the type, nature, length and difficulty of the case. Special circumstances such as a conflict of interest may justify refusing a particular instruction, and the rule does not apply to solicitors.",
+    trap: "The cab-rank rule is a duty of the Bar alone and is not absolute; conflict of interest is a recognised ground of refusal."
+  },
+  {
+    id: "q100", cat: "Legal Profession", type: "single",
+    q: "By whom may a practising barrister normally be instructed?",
+    opts: [
+      "Directly by the lay client in all matters",
+      "Only by the Department of Justice",
+      "Only by another barrister",
+      "Normally only by a solicitor, so the client must first consult a solicitor, though barristers may also be instructed by professionals or bodies listed in Annexes 3 and 4 to the Code of Conduct, such as certified public accountants, arbitrators, the Department of Justice and the Duty Lawyer Service"
+    ], answer: 3,
+    exp: "A barrister may normally only be instructed by a solicitor and not directly by a lay client; a prospective client must therefore first consult a solicitor. Barristers may also be instructed by professionals or bodies listed in Annexes 3 and 4 to the Code of Conduct, for example certified public accountants, arbitrators, the Department of Justice and the Duty Lawyer Service.",
+    trap: "Direct instructions are the exception, not the rule, and the authorised bodies are a closed list in Annexes 3 and 4 — not 'any professional'."
+  },
+  {
+    id: "q101", cat: "Legal Profession", type: "single",
+    q: "Which statement about the immunity of advocates from negligence actions in Hong Kong is correct?",
+    opts: [
+      "It was abolished by the Court of Final Appeal following Arthur JS Hall & Co v Simons",
+      "It applies only to solicitors and not to barristers",
+      "It covers only work done in open court and never out-of-court work connected with the proceedings",
+      "Hong Kong courts have considered whether to abolish it but left the question undecided, so the immunity remains for the time being, although it was abolished in England in Arthur JS Hall & Co (a firm) v Simons"
+    ], answer: 3,
+    exp: "Solicitors and barristers were immune from negligence actions for the way they conduct a case in court (Rondel v Worsley) and for out-of-court work so intimately connected with the conduct of the proceedings as to be a preliminary decision affecting how the case would be conducted (Saif Ali v Sydney Mitchell & Co). England abolished the immunity in Arthur JS Hall & Co v Simons [2002] 1 AC 615; Hong Kong courts considered the question in HKSAR v Hung Chan Wa and Lam Chi Kong v Tai Siu Ching but left it undecided, so immunity remains for the time being.",
+    trap: "An English abolition does not automatically change Hong Kong law, and the Hong Kong courts expressly declined to decide the point."
+  },
+  {
+    id: "q102", cat: "Legal Profession", type: "single",
+    q: "Which of the following is an argument AGAINST fusing the solicitors' and barristers' professions in Hong Kong?",
+    opts: [
+      "Hong Kong has no Inns of Court to support a separate bar",
+      "Fusion would reduce duplication of work and litigation costs",
+      "Fusion would remove the benefit of a second opinion and risk the ethical foundation of practice at the Bar, including the loss of the cab-rank principle",
+      "Solicitors and barristers receive a similar legal education"
+    ], answer: 2,
+    exp: "Arguments against fusion include that it would not necessarily reduce costs, would cause the loss of specialist skills and advice, would remove the benefit of a second opinion, would risk the ethical foundation of practice at the Bar and its close relationship with the judiciary, and would lose the benefits of the cab-rank principle. The absence of Inns of Court and the similarity of legal education are arguments in favour of fusion.",
+    trap: "Both lists are examinable: 'no Inns of Court' and 'similar education' support fusion, so they cannot be answers to an 'against' question."
+  },
+  {
+    id: "q103", cat: "Legal Profession", type: "single",
+    q: "A solicitor or barrister is found guilty of professional misconduct by the relevant disciplinary tribunal. What appellate route is available?",
+    opts: [
+      "Appeal to the Chief Executive in Council",
+      "Appeal to the Court of Appeal, and thereafter to the Court of Final Appeal",
+      "Appeal to the Court of First Instance, and thereafter to the Court of Appeal",
+      "No appeal lies against a decision of a disciplinary tribunal"
+    ], answer: 1,
+    exp: "Appeals against decisions of the Solicitors Disciplinary Tribunal (s.13(1), LPO) and the Barristers Disciplinary Tribunal (s.37B(1), LPO) lie to the Court of Appeal, and thereafter to the Court of Final Appeal. The tribunals' powers include striking a name off the roll, suspension, censure, a penalty not exceeding HK$500,000, and orders for costs and payment to the complainant.",
+    trap: "Do not route disciplinary appeals through the Court of First Instance; the first appellate court is the Court of Appeal."
+  },
+  {
+    id: "q104", cat: "Legal Profession", type: "single",
+    q: "Which statement about a solicitor's retainer is correct?",
+    opts: [
+      "A solicitor may act on an oral instruction and need not prove authority to act",
+      "A solicitor may terminate the retainer at any time on telling the client, without any notice period",
+      "A retainer is presumed to be a series of separate contracts for each step in the litigation",
+      "No solicitor may act without a retainer, and the burden is on the solicitor to prove authority; in criminal matters written confirmation of instructions is required under Rule 5D of the Solicitors' Practice Rules"
+    ], answer: 3,
+    exp: "The retainer is the agreement setting out the terms of the solicitor-client relationship; it should be reduced to writing and, absent agreement to the contrary, is an 'entire contract' to conduct the case until the action is finished. No solicitor may act without a retainer, and the burden is on the solicitor to prove authority (Shing Hai Doing v Shing Ho Yung); for criminal matters Rule 5D of the Solicitors' Practice Rules requires written confirmation of instructions.",
+    trap: "Termination needs proper grounds, reasonable notice to the client and the court, and a proper accounting — not merely telling the client."
+  },
+  {
+    id: "q105", cat: "Legal Profession", type: "single",
+    q: "Solicitors and barristers are both admitted as officers of the court. Which statement is correct?",
+    opts: [
+      "Solicitors are admitted by the Law Society and barristers by the Bar Association",
+      "Both are admitted by the Court of Appeal under the Legal Practitioners Ordinance",
+      "Both are admitted as officers of the court by the Court of First Instance under sections 3 and 27 of the Legal Practitioners Ordinance, while the professional bodies primarily decide who is qualified for admission",
+      "Both are admitted by the Chief Justice sitting with the Judicial Officers Recommendation Commission"
+    ], answer: 2,
+    exp: "Solicitors and barristers are admitted as officers of the court by the Court of First Instance under s.3 and s.27 of the Legal Practitioners Ordinance respectively. Sections 4 and 27 leave the task of deciding who is qualified for admission primarily to the Law Society and the Bar Association (see also Article 142(3) of the Basic Law), which also issue practising certificates and set professional standards.",
+    trap: "The professional bodies decide qualification and issue practising certificates, but the admitting court is the Court of First Instance, not the Court of Appeal."
+  },
+  {
+    id: "q106", cat: "Legal Profession", type: "single",
+    q: "Which statement about advertising and practice promotion by lawyers in Hong Kong is correct?",
+    opts: [
+      "Barristers were traditionally prohibited from advertising, but after the Bar Council reviewed the ban they have been permitted to advertise from 2009, subject to the Code of Conduct",
+      "Barristers have always been free to advertise without restriction",
+      "Solicitors have never been permitted to promote their practices in any form",
+      "Both professions remain barred from all forms of practice promotion"
+    ], answer: 0,
+    exp: "Barristers were traditionally not allowed to engage in any form of advertising. In Kwok-Hay Kwong v Medical Council of Hong Kong [2008] 3 HKLRD 524 a ban on doctors' advertising was held to violate freedom of expression under Article 27 of the Basic Law; the Bar Council then reviewed its ban and, from 2009, barristers may advertise within the Code of Conduct. Solicitors have been permitted to promote their practice since 1992 under the Solicitors' Practice Promotion Code.",
+    trap: "Both professions may now promote themselves; what differs is the governing code, and claims about success rates or earnings remain prohibited."
+  },
+  {
+    id: "q107", cat: "Litigation & ADR", type: "single",
+    q: "In expert determination, which of the following is correct about the expert's decision and the nature of the process?",
+    opts: [
+      "The expert's decision is final and binding, but it is enforced as a contractual term rather than as a judgment or an arbitral award, and the process is inquisitorial rather than adversarial",
+      "The expert's decision is enforceable in the same manner as a judgment under s 73 of the Arbitration Ordinance (Cap 609)",
+      "The expert's authority derives from the court's procedural rules, and the process is adversarial",
+      "Expert determination may only be used where a dispute has already arisen between the parties"
+    ], answer: 0,
+    exp: "In expert determination the issue is determined by an expert whose decision is final and binding, but it is enforced as a contractual term rather than as a judgment or arbitral award: the expert's powers and duties derive from the contract appointing him. There is no need for a dispute to exist, and the process is inquisitorial, the expert conducting his own investigations; he owes a duty of reasonable care and skill to both parties and may be liable in negligence.",
+    trap: "Only an arbitral award is enforceable in the same manner as a judgment; expert determination is purely contractual and is not an 'expert arbitration'."
+  },
+  {
+    id: "q108", cat: "Litigation & ADR", type: "single",
+    q: "Which of the following statements about the ways in which mediation may arise in Hong Kong is correct?",
+    opts: [
+      "Mediation can arise only where the parties agreed in advance to refer future disputes to mediation",
+      "A judge has no role in promoting mediation; the parties must agree between themselves and apply to the court",
+      "A judge may suggest mediation at any point during the proceedings and may adjourn the proceedings for that purpose, and the litigation process also offers incentives such as sanctioned payments and sanctioned offers",
+      "Sanctioned payments and sanctioned offers form part of the court's sentencing discretion in criminal cases"
+    ], answer: 2,
+    exp: "The lecture identifies four routes to mediation: initiation by one of the disputing parties; a contractual obligation to mediate (for example a clause in the contract); court-related mediation, where a judge may suggest mediation at any point in the proceedings and may exercise the power to adjourn for that purpose; and 'court-induced' ADR, meaning mechanisms inside the litigation process that incentivise settlement, such as sanctioned payments and sanctioned offers. Procedural rules also require mediation to be considered in matrimonial proceedings concerning children or ancillary relief.",
+    trap: "A judge's power to suggest mediation and adjourn is procedural; it does not make mediation compulsory, and a mediator's suggestion binds nobody until a settlement agreement is signed."
+  },
+  {
+    id: "q109", cat: "Litigation & ADR", type: "single",
+    q: "Adjudication requires the court to decide the legal consequences of past happenings by making findings on disputed questions of fact, identifying the relevant law and applying it to the facts. In the theft example used in the course (s 10, Theft Ordinance (Cap 210)), which of the following is an issue of LAW?",
+    opts: [
+      "Whether the defendant placed the carton of milk in his shopping bag",
+      "What the word 'appropriates' in s 10 of the Theft Ordinance (Cap 210) means",
+      "Whether the defendant walked out of the supermarket without paying",
+      "Whether the defendant had enough money with him to pay before he left"
+    ], answer: 1,
+    exp: "Issues of fact concern what actually happened; issues of law concern the meaning and effect of legal rules, such as how the words of s 10 of the Theft Ordinance are to be construed. Issues of application of law to facts form a third category, for example whether the facts found satisfy the elements of theft. The judge decides issues of law and rules on admissibility; the jury (or magistrate) finds the facts.",
+    trap: "'Whether what he did amounts to theft' is an issue of applying the law to the facts, not a pure issue of law; the three categories in the lecture must be kept apart."
+  },
+  {
+    id: "q110", cat: "Litigation & ADR", type: "single",
+    q: "Which of the following correctly states the four types of originating process by which civil proceedings may be commenced in Hong Kong?",
+    opts: [
+      "Statement of claim, defence, reply and counterclaim",
+      "Information, complaint, summons and indictment",
+      "Notice of motion, summons, order and judgment",
+      "Writ of summons, originating summons, motion and petition"
+    ], answer: 3,
+    exp: "An originating process is a document issued or filed with the court by one party requiring another person to appear before the court for the purpose specified in it. The four types are the writ of summons, the originating summons, the motion and the petition, although today mainly the first two are used. A statement of claim, defence, reply and counterclaim are pleadings, which come after the originating process and do not themselves commence proceedings.",
+    trap: "Pleadings do not commence an action, and an information, complaint or indictment belongs to criminal procedure, not to civil originating process."
+  },
+  {
+    id: "q111", cat: "Litigation & ADR", type: "single",
+    q: "A clause in a contract provides that any dispute must first be referred to arbitration and that the arbitrator's award is a condition precedent to any court action. Which of the following is correct?",
+    opts: [
+      "This is a Scott v Avery clause; if an action is nevertheless brought, the defendant may apply for a stay of proceedings, but the parties cannot exclude the court's jurisdiction by agreement",
+      "This is a Scott v Avery clause; it ousts the jurisdiction of the Hong Kong courts, so any action brought must be dismissed for want of jurisdiction",
+      "The clause is void, because any clause that purports to exclude the court's jurisdiction is contrary to public policy",
+      "The clause renders the arbitrator's award liable to review by the court on the merits if either party is dissatisfied"
+    ], answer: 0,
+    exp: "A Scott v Avery clause makes the arbitrator's award a condition precedent to litigation: the parties are bound by the arbitration agreement and no action may be brought unless an arbitrator has first determined liability. If an action is brought, the defendant may seek an order staying the proceedings on the ground that the agreement should be kept, but the parties cannot take away the court's jurisdiction by agreement, and the court has a discretion to refuse to refer the parties to arbitration and grant a stay, but only on limited grounds. Arbitral awards are final and are not usually reviewed on the merits.",
+    trap: "An arbitration clause is not void and does not oust jurisdiction: it grounds an application for a stay, which the court may refuse on limited grounds."
+  },
+  {
+    id: "q112", cat: "The Judiciary", type: "single",
+    q: "In Hong Kong, which of the following is correct about judicial immunity and the level of court?",
+    opts: [
+      "A judge of the Court of First Instance may be sued in a civil action for words spoken in court if the plaintiff alleges malice",
+      "Judges of the superior courts enjoy absolute immunity from civil action for anything said or done within their jurisdiction, even if they act maliciously, corruptly or oppressively, whereas magistrates and District Court judges have a more limited immunity",
+      "Judicial immunity applies only to the Chief Justice and the judges of the Court of Final Appeal, since Article 85 refers only to them",
+      "Magistrates are completely immune from civil action for any act done in the execution of their duty, even if the act was done maliciously and without reasonable and probable cause"
+    ], answer: 1,
+    exp: "Article 85 of the Basic Law provides that members of the judiciary shall be immune from legal action in the performance of their judicial functions. Judges of the 'superior' courts have long enjoyed absolute immunity from civil action for anything said or done within their jurisdiction, even if they act in a malicious, corrupt or oppressive manner (Anderson v Gome [1895] 1 QB 668); this now covers all judges of the Court of First Instance and above. Judges of inferior courts have only a more limited immunity at common law, reflected in s 125 of the Magistrates Ordinance and s 71 of the District Court Ordinance, which is subject to exceptions such as acts 'done maliciously and without reasonable and probable cause'.",
+    trap: "The Article 85 wording is general; whether immunity is absolute or qualified depends on the level of the court, and the statutory immunity of magistrates and District Court judges is expressly qualified."
+  },
+  {
+    id: "q113", cat: "The Judiciary", type: "single",
+    q: "Which of the following is correct about the financial security of judges in Hong Kong?",
+    opts: [
+      "The Basic Law prohibits any reduction of judicial remuneration in all circumstances",
+      "Judicial salaries are determined by the Judicial Officers Recommendation Commission, and are therefore beyond the government's influence",
+      "Article 93 of the Basic Law protects the remuneration of those serving in the judiciary before 1 July 1997 from being reduced below the level on that date, and although the government accepted a separate 'standing appropriation' for judicial pay, it rejected legislation absolutely prohibiting any reduction in judicial remuneration",
+      "The judiciary's budget is protected by a fund exempt from the approval of the Legislative Council, as is the case in some other common law jurisdictions"
+    ], answer: 2,
+    exp: "In Valente v The Queen [1985] 2 SCR 673 financial security means security of salary or other remuneration and, where appropriate, of pension, the right to which should be established by law and not subject to arbitrary interference by the executive. In Hong Kong judicial salaries are ultimately decided by the government, advised by the Standing Committee on Judicial Salaries and Conditions of Service (5 members appointed by the CE). There is no general prohibition against reducing judicial remuneration; Article 93 protects only those in judicial service before 1 July 1997. The Mason consultancy report recommended an absolute prohibition by legislation, but the government rejected that proposal and instead accepted a separate 'standing appropriation' for judicial pay (not other remuneration).",
+    trap: "Article 93 protects only pre-handover judges, and the absolute prohibition recommended in the Mason report was never enacted; the 'standing appropriation' covers pay, not other forms of remuneration."
+  },
+  {
+    id: "q114", cat: "The Judiciary", type: "single",
+    q: "Which of the following is correct about the institutional independence and administration of the Hong Kong judiciary?",
+    opts: [
+      "The Judiciary Administrator is appointed by the Chief Justice and is accountable only to the judiciary",
+      "The judiciary's budget is determined and approved by the Chief Justice under the Hong Kong Court of Final Appeal Ordinance",
+      "The Chief Justice is appointed by the Judicial Officers Recommendation Commission and may be removed by the Chief Executive acting alone",
+      "Under s 6(2) of the Hong Kong Court of Final Appeal Ordinance the Chief Justice is the head of the Judiciary and is charged with its administration, and the Judiciary Administrator, although formally appointed by the Chief Executive, reports to the Chief Justice"
+    ], answer: 3,
+    exp: "Section 6(2) of the Hong Kong Court of Final Appeal Ordinance provides that the Chief Justice shall be the head of the Judiciary and shall be charged with the administration of the Judiciary and such other functions as may lawfully be conferred on him, which gives the judiciary a large degree of institutional administration. The Judiciary Administrator handles day-to-day administration: formally appointed by the CE, but reports to the Chief Justice. The judiciary has no control over its own budget: it is set annually by the executive (with consultation since July 2005), and the government rejected suggestions of a protected budget or a separate fund exempt from annual approval by legislators. In Valente, institutional independence means independence in matters of administration bearing directly on the exercise of the judicial function, such as assignment of judges, sittings of the court and court lists.",
+    trap: "Appointment by the Chief Executive does not place the Judiciary Administrator in the executive chain of command (he reports to the CJ), and control of the budget remains with the executive and the legislature."
+  },
+  {
+    id: "q115", cat: "Case Law & Stare Decisis", type: "single",
+    q: "For a system of binding precedent (stare decisis) to operate, which three elements are required?",
+    opts: [
+      "A written constitution, a supreme court and a codified civil code",
+      "A system of law reports, a hierarchy of courts, and rules of precedent determining when one court is bound by another",
+      "A jury system, an elected legislature and a unified legal profession",
+      "A court of final appeal, a published statute book and a separation of powers"
+    ], answer: 1,
+    exp: "The lecture identifies three requirements: a system of law reports (so that precedents can be found systematically), a hierarchy of courts, and the rules of precedent which determine when one court is bound by another within the same judicial hierarchy.",
+    trap: "The hierarchy of courts is a structural element; the rules of precedent are the separate element that says when a court is bound — the two are distinct requirements."
+  },
+  {
+    id: "q116", cat: "Case Law & Stare Decisis", type: "single",
+    q: "A magistrate hearing a summary case finds that two decisions of a higher court conflict on the point of law in issue. What is the magistrate required to do?",
+    opts: [
+      "Follow the earlier decision, because it was decided first",
+      "Disregard both and decide the point as he or she thinks fit",
+      "Follow the more recent of the two decisions",
+      "Adjourn the case and refer the question to the Court of Final Appeal"
+    ], answer: 2,
+    exp: "Attorney-General v Gardiner [1987] HKLR 22: where a higher court has given conflicting decisions, the magistrates' court should follow the more recent of the two. If the magistrate believes the binding precedent was wrongly decided, the proper course is to follow it but explain why it may need review and state the order he or she would otherwise have made (R v Pau Chi Keung [1987] HKLR 1148).",
+    trap: "A magistrate cannot pick and choose between binding decisions or refer the point to the CFA; the duty is to follow the more recent higher-court decision."
+  },
+  {
+    id: "q117", cat: "Classification & Legal Research", type: "single",
+    q: "Which of the following is correctly classified as belonging to equity rather than the common law?",
+    opts: [
+      "The law of trusts",
+      "The law of tort",
+      "The law of contract",
+      "An award of damages"
+    ], answer: 0,
+    exp: "Equity developed in the English Courts of Chancery as a supplement to the common law: the law of trusts, specific performance, injunctions and rescission are equitable, whereas contract, tort and damages originated in the common law courts.",
+    trap: "Damages are the ordinary common law remedy; equitable remedies such as injunctions and specific performance are discretionary, so a claimant who proves the case may still be refused a remedy."
+  },
+  {
+    id: "q118", cat: "Classification & Legal Research", type: "single",
+    q: "Which of the following is a secondary source of Hong Kong law?",
+    opts: [
+      "A decision reported in the Hong Kong Law Reports and Digest (HKLRD)",
+      "An ordinance as published in Legal Supplement No 1 of the Government Gazette",
+      "A regulation made under an ordinance and published in Legal Supplement No 2",
+      "Halsbury's Laws of Hong Kong"
+    ], answer: 3,
+    exp: "Secondary sources are commentaries about the law: textbooks, encyclopedias such as Halsbury's Laws of Hong Kong and Annotated Ordinances, journal articles, and preparatory materials such as Hansard and Law Reform Commission papers. Case law (reported or unreported) and legislation (ordinances and subsidiary legislation) are primary sources.",
+    trap: "Hansard and Law Reform Commission papers look authoritative but are secondary sources and only persuasive aids to interpretation, not law."
+  },
+  {
+    id: "q119", cat: "Sources of Law", type: "single",
+    q: "In HKSAR v Ma Wai Kwan David & Ors [1997] HKLRD 761, the Court of Appeal held that:",
+    opts: [
+      "the common law of England ceased to apply in Hong Kong on 1 July 1997 because the Application of English Law Ordinance was repealed",
+      "the common law of Hong Kong continued after the handover, and the word 'shall' in Article 160 of the Basic Law did not require any formal act of adoption — adoption was automatic",
+      "only statute law previously in force survived the handover, so common law offences had to be re-enacted by the Legislative Council",
+      "the common law was replaced in the New Territories by Chinese law and custom"
+    ], answer: 1,
+    exp: "The defendants, charged with the common law offence of conspiracy, argued that the common law had not survived the handover. The Court of Appeal confirmed the continuation of the common law of Hong Kong, treating 30 June 1997 as the cut-off date for 'laws previously in force'; 'shall' in Article 160 required no formal act of adoption, adoption being automatic (s 7(1) of the Hong Kong Reunification Ordinance had already reiterated this).",
+    trap: "The word 'adopted' in Article 160 does not mean the NPCSC adopts laws item by item — continuation is automatic, and the NPCSC's role is only to declare which pre-existing laws are not adopted as contravening the Basic Law."
+  },
+  {
+    id: "q120", cat: "Sources of Law", type: "single",
+    q: "Which of the following is correct about customary law in the Hong Kong Special Administrative Region?",
+    opts: [
+      "It means the current law of the People's Republic of China, so PRC legislation may be applied directly by Hong Kong courts",
+      "It was abolished in 1997 because Article 8 of the Basic Law mentions only the common law and rules of equity",
+      "Because it is unwritten, Hong Kong courts have never applied it",
+      "It means the Chinese law and custom that existed in Hong Kong at the time of the British acquisition in 1841, and where it applies it must be established by expert evidence"
+    ], answer: 3,
+    exp: "Suen Toi Lee v Yau Yee Ping (2001) 4 HKCFAR 474: Chinese law and custom means the law and custom that existed in Hong Kong when it was taken over by the British in 1841 (originally preserved for Chinese domiciliaries by Captain Elliot's Proclamation), proved by expert evidence. Article 8 expressly preserves customary law; its importance has greatly diminished — concubinage was abolished by s 5(1) of the Marriage Reform Ordinance from October 1971 (s 5(2) saving rights of concubines lawfully taken before then), and s 13 of the New Territories Ordinance allows the CFI and District Court to recognise Chinese custom over New Territories land.",
+    trap: "Customary law is frozen as at 1841 and is not the law of the PRC today; and Article 8 of the Basic Law does expressly preserve 'customary law'."
+  },
+  {
+    id: "q121", cat: "Sources of Law", type: "single",
+    q: "In April 1998 the Hong Kong Adaptation of Laws (Interpretative Provisions) Ordinance amended the Interpretation and General Clauses Ordinance. As a result, for Hong Kong purposes 'common law' now means:",
+    opts: [
+      "the common law in force in Hong Kong",
+      "the common law of England as it stood on 30 June 1997",
+      "the common law of England as it develops from time to time",
+      "only those common law rules codified into ordinance by the Legislative Council"
+    ], answer: 0,
+    exp: "Originally the Interpretation and General Clauses Ordinance provided that 'common law' meant the common law of England. The April 1998 adaptation changed this so that it means the common law in force in Hong Kong, consistent with Article 8 (laws previously in force maintained) and Article 84 (courts may refer to precedents of other common law jurisdictions). Decisions of English or other common law courts are now persuasive only.",
+    trap: "The 30 June 1997 cut-off defines 'laws previously in force'; it does not freeze the common law, which continues to be applied and developed by Hong Kong courts."
+  },
+  {
+    id: "q122", cat: "Interface between Two Systems", type: "single",
+    q: "Which of the following is correct about the Record of Meeting on Mutual Recognition of and Assistance to Bankruptcy (Insolvency) Proceedings signed on 14 May 2021?",
+    opts: [
+      "It is a formal bilateral treaty concluded under Article 96 of the Basic Law and applies to all mainland courts",
+      "It was implemented in Hong Kong by the Mainland Judgments in Matrimonial and Family Cases (Reciprocal Recognition and Enforcement) Ordinance (Cap 639)",
+      "It provides that a HKSAR liquidator may apply to a relevant Intermediate People's Court in a mainland pilot area, and a mainland bankruptcy administrator may apply to the High Court, for recognition of and assistance to insolvency proceedings",
+      "It cannot be used unless a formal rendition agreement between Hong Kong and the mainland is in force"
+    ], answer: 2,
+    exp: "The Record of Meeting (signed by the Supreme People's Court and the HKSAR Government on 14 May 2021) sits within the Article 95 framework for mutual legal assistance: it allows a HKSAR liquidator to apply to the relevant Intermediate People's Court in a pilot area designated by the SPC for recognition of and assistance to insolvency and debt restructuring proceedings in Hong Kong, and a mainland bankruptcy administrator to apply to the HKSAR High Court; the Department of Justice issued a Practical Guide. Cap 639 implements the 2017 matrimonial and family judgments arrangement instead.",
+    trap: "'Record of Meeting' is not one of the 1999/2019 'Arrangements', its mainland reach is limited to pilot areas designated by the SPC rather than every mainland court, and it has nothing to do with rendition."
   },
 
   /* ---------- Short Answers ---------- */
